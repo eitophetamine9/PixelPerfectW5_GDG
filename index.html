@@ -8,7 +8,7 @@
 <html lang="en" data-theme="gold" data-lights="on" data-guides="on">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta
     name="description"
     content="GDG x Christmas — A cozy pixel-art holiday tribute featuring warm lights, a glowing Christmas tree, family gathering around gifts, and community wishes for Pixel Perfect Week 5."
@@ -126,7 +126,7 @@
 
   <main id="main-content" class="relative z-10">
     <!-- SECTION 1: HERO & INTERACTIVE PIXEL TREE STAGE -->
-    <section id="scene" class="hero-section min-h-[calc(100vh-5rem)] flex items-center py-10 sm:py-14">
+    <section id="scene" class="hero-section min-h-[calc(100vh-5.75rem)] flex items-start lg:items-center pt-6 sm:pt-8 lg:pt-6">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Editorial Copy Column -->
@@ -188,7 +188,7 @@
               </div>
 
               <!-- Cozy Room & Layered Sprites Stage -->
-              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-12 pb-6 sm:pt-14 sm:pb-8">
+              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-10 pb-5 sm:pt-11 sm:pb-6">
                 <!-- Scene Pixel String Lights Row (steps() blink timing) -->
                 <div class="scene-string-lights light-source" aria-hidden="true">
                   <div class="sprite-slot sprite-string-lights" data-sprite-slot="string-lights">
@@ -605,7 +605,7 @@
   </main>
 
   <!-- FOOTER: LICENSING, AUDIO CREDITS & CONTEST AI DISCLOSURE -->
-  <footer id="credits" class="relative z-10 border-t border-white/10 bg-midnight-950/90 py-14 pb-28 sm:pb-24">
+  <footer id="credits" class="site-footer relative z-10 border-t border-white/10 bg-midnight-950/90 py-14">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
         <div class="space-y-2.5">
@@ -648,15 +648,15 @@
     data-muted="false"
     data-collapsed="false"
     aria-label="Christmas background music miniplayer"
-    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[22.5rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3"
+    class="music-dock fixed pixel-frame bg-midnight-900/95 backdrop-blur-md p-2.5"
   >
-    <!-- Always-Visible Top Bar (Play/Pause + Track Info + Collapse Toggle) -->
+    <!-- Always-Visible Top Bar (Play/Pause + Track Title + Collapse/Expand Toggle) -->
     <div class="flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0 flex-1">
         <button
           type="button"
           id="audio-play-btn"
-          class="icon-btn icon-btn-primary"
+          class="icon-btn icon-btn-primary focus-ring"
           aria-pressed="false"
           aria-label="Play Christmas background music"
           title="Play / Pause"
@@ -679,7 +679,7 @@
               Silent Night
             </p>
           </div>
-          <p id="audio-track-meta" class="font-mono text-[10px] text-cream-300 truncate">
+          <p id="audio-track-meta" class="miniplayer-meta font-mono text-[10px] text-cream-300 truncate">
             1/4 · Kevin MacLeod (CC BY 4.0)
           </p>
         </div>
@@ -688,7 +688,7 @@
       <button
         type="button"
         id="audio-collapse-btn"
-        class="icon-btn icon-btn-quiet"
+        class="icon-btn icon-btn-quiet focus-ring"
         aria-expanded="true"
         aria-controls="music-player-drawer"
         aria-label="Collapse music miniplayer"
@@ -705,77 +705,78 @@
       </button>
     </div>
 
-    <!-- Collapsible Transport & Volume Drawer -->
-    <div
-      id="music-player-drawer"
-      class="miniplayer-drawer mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2"
-    >
-      <div class="flex items-center gap-1.5">
-        <button
-          type="button"
-          id="audio-prev-btn"
-          class="icon-btn"
-          aria-label="Previous Christmas track"
-          title="Previous track"
-        >
-          <!-- Lucide: skip-back (ISC License) -->
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="19 20 9 12 19 4 19 20"></polygon>
-            <line x1="5" y1="19" x2="5" y2="5"></line>
-          </svg>
-        </button>
+    <!-- Smoothly Collapsible Transport & Volume Drawer -->
+    <div id="music-player-drawer" class="miniplayer-drawer-wrap">
+      <div class="miniplayer-drawer-inner">
+        <div class="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              id="audio-prev-btn"
+              class="icon-btn focus-ring"
+              aria-label="Previous Christmas track"
+              title="Previous track"
+            >
+              <!-- Lucide: skip-back (ISC License) -->
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                <line x1="5" y1="19" x2="5" y2="5"></line>
+              </svg>
+            </button>
 
-        <button
-          type="button"
-          id="audio-next-btn"
-          class="icon-btn"
-          aria-label="Next Christmas track"
-          title="Next track"
-        >
-          <!-- Lucide: skip-forward (ISC License) -->
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="5 4 15 12 5 20 5 4"></polygon>
-            <line x1="19" y1="5" x2="19" y2="19"></line>
-          </svg>
-        </button>
+            <button
+              type="button"
+              id="audio-next-btn"
+              class="icon-btn focus-ring"
+              aria-label="Next Christmas track"
+              title="Next track"
+            >
+              <!-- Lucide: skip-forward (ISC License) -->
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
 
-        <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 pl-1">
-          Ready
-        </span>
-      </div>
+            <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 pl-1">
+              Ready
+            </span>
+          </div>
 
-      <div class="flex items-center gap-1.5 flex-1 min-w-0 max-w-[9.5rem]">
-        <button
-          type="button"
-          id="audio-mute-btn"
-          class="icon-btn icon-btn-quiet"
-          aria-pressed="false"
-          aria-label="Mute background music"
-          title="Mute / Unmute"
-        >
-          <!-- Lucide: volume-2 (ISC License) -->
-          <svg id="icon-vol-on" class="icon-svg icon-only-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-          </svg>
-          <!-- Lucide: volume-x (ISC License) -->
-          <svg id="icon-vol-off" class="icon-svg icon-only-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="22" y1="9" x2="16" y2="15"></line>
-            <line x1="16" y1="9" x2="22" y2="15"></line>
-          </svg>
-        </button>
+          <div class="flex items-center gap-1.5 flex-1 min-w-0 max-w-[9.5rem]">
+            <button
+              type="button"
+              id="audio-mute-btn"
+              class="icon-btn icon-btn-quiet focus-ring"
+              aria-pressed="false"
+              aria-label="Mute background music"
+              title="Mute / Unmute"
+            >
+              <!-- Lucide: volume-2 (ISC License) -->
+              <svg id="icon-vol-on" class="icon-svg icon-only-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <!-- Lucide: volume-x (ISC License) -->
+              <svg id="icon-vol-off" class="icon-svg icon-only-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="22" y1="9" x2="16" y2="15"></line>
+                <line x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+            </button>
 
-        <input
-          id="audio-volume"
-          type="range"
-          min="0"
-          max="100"
-          value="45"
-          aria-label="Music volume"
-          class="volume-slider flex-1 w-full min-w-0"
-        />
+            <input
+              id="audio-volume"
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              aria-label="Music volume"
+              class="volume-slider flex-1 w-full min-w-0 focus-ring"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </aside>

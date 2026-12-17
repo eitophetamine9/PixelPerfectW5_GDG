@@ -307,6 +307,11 @@
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
       document.body.classList.add("book-open");
+      const musicPlayer = document.getElementById("music-player");
+      if (musicPlayer) {
+        musicPlayer.setAttribute("aria-hidden", "true");
+        musicPlayer.inert = true;
+      }
       playSfxFile(openSfxPath, 0.68);
 
       requestAnimationFrame(() => {
@@ -321,6 +326,11 @@
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
       document.body.classList.remove("book-open");
+      const musicPlayer = document.getElementById("music-player");
+      if (musicPlayer) {
+        musicPlayer.removeAttribute("aria-hidden");
+        musicPlayer.inert = false;
+      }
       playSfxFile(closeSfxPath, 0.62);
 
       closeTimer = window.setTimeout(() => {
@@ -457,6 +467,7 @@
     const prevBtn = document.getElementById("audio-prev-btn");
     const nextBtn = document.getElementById("audio-next-btn");
     const collapseBtn = document.getElementById("audio-collapse-btn");
+    const drawerEl = document.getElementById("music-player-drawer");
     const volumeSlider = document.getElementById("audio-volume");
     const muteBtn = document.getElementById("audio-mute-btn");
     const trackTitle = document.getElementById("audio-track-title");
@@ -543,16 +554,74 @@
       muteBtn.setAttribute("aria-label", muted ? "Unmute background music" : "Mute background music");
     };
 
-    collapseBtn.addEventListener("click", () => {
-      const collapsed = playerEl.getAttribute("data-collapsed") === "true";
-      const nextCollapsed = !collapsed;
-      playerEl.setAttribute("data-collapsed", String(nextCollapsed));
-      collapseBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+    const SESSION_KEY = "gdg_player_collapsed_v1";
+
+    const readSessionCollapsed = () => {
+      try {
+        const stored = window.sessionStorage.getItem(SESSION_KEY);
+        if (stored === "true") return true;
+        if (stored === "false") return false;
+      } catch (_err) {
+        // Storage unavailable — fall back to viewport default
+      }
+      return null;
+    };
+
+    const writeSessionCollapsed = (collapsed) => {
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, String(collapsed));
+      } catch (_err) {
+        // Ignore when sessionStorage is blocked or unavailable
+      }
+    };
+
+    const syncPlayerHeight = () => {
+      const rect = playerEl.getBoundingClientRect();
+      if (rect.height > 0) {
+        root.style.setProperty("--player-h", `${Math.ceil(rect.height)}px`);
+      }
+    };
+
+    const applyCollapsedState = (collapsed, persist) => {
+      playerEl.setAttribute("data-collapsed", String(collapsed));
+      collapseBtn.setAttribute("aria-expanded", String(!collapsed));
       collapseBtn.setAttribute(
         "aria-label",
-        nextCollapsed ? "Expand music miniplayer" : "Collapse music miniplayer"
+        collapsed ? "Expand music miniplayer" : "Collapse music miniplayer"
       );
+      if (drawerEl) {
+        drawerEl.setAttribute("aria-hidden", String(collapsed));
+        drawerEl.inert = collapsed;
+      }
+      if (persist) {
+        writeSessionCollapsed(collapsed);
+      }
+      requestAnimationFrame(syncPlayerHeight);
+      window.setTimeout(syncPlayerHeight, 250);
+    };
+
+    // Start collapsed into compact pill under 768px unless user already toggled this session
+    const savedState = readSessionCollapsed();
+    const initialCollapsed = savedState !== null ? savedState : window.innerWidth < 768;
+    applyCollapsedState(initialCollapsed, false);
+
+    collapseBtn.addEventListener("click", () => {
+      const currentlyCollapsed = playerEl.getAttribute("data-collapsed") === "true";
+      applyCollapsedState(!currentlyCollapsed, true);
     });
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(syncPlayerHeight);
+      ro.observe(playerEl);
+    }
+    window.addEventListener("resize", () => {
+      if (readSessionCollapsed() === null) {
+        applyCollapsedState(window.innerWidth < 768, false);
+      } else {
+        syncPlayerHeight();
+      }
+    });
+    playerEl.addEventListener("transitionend", syncPlayerHeight);
 
     const stopSynth = () => {
       if (synthTimer) {
