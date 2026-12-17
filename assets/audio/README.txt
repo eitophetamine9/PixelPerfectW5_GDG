@@ -1,8 +1,7 @@
-# Drop your free-to-use Christmas BGM from Pixabay here:
-# - christmas-bgm.mp3
+# Free-to-Use Christmas Background Music (CC BY 4.0 — Kevin MacLeod / Incompetech)
+# - silent-night.mp3
+# - jingle-bells-calm.mp3
+# - it-came-upon-a-midnight-clear.ogg
+# - jingle-bells-festive.ogg
 #
-# Recommended source: https://pixabay.com/music/search/christmas/
-# (e.g., "Cozy Christmas" by SOULFULJAMTRACKS or "Christmas Background Music" by MagpieMusic)
-# Update the exact track title & artist in CREDITS.md once downloaded.
-# Until christmas-bgm.mp3 is added, the built-in original Web Audio API chiptune
-# fallback plays automatically so the player works immediately.
+# Full CC BY 4.0 attributions are documented in CREDITS.md and the page footer.

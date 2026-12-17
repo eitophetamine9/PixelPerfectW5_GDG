@@ -7,7 +7,7 @@ A static holiday webpage built for **GDGoC-CITU Pixel Perfect Week 5**, celebrat
 ## Features
 - **Interactive Pixel Tree Stage:** Layered scene with exact-ratio drop-in slots for hand-drawn Aseprite sprites (`christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`, and optional `gdg-ornament.gif`).
 - **Clickable Tree-Top Star Modal:** Clicking the star opens an accessible, source-attributed civic briefing modal on the December 2026 impeachment proceedings of Vice President Sara Duterte.
-- **Christmas BGM Player:** Single compact player wired to a free-to-use Pixabay track (`assets/audio/christmas-bgm.mp3`) with an automatic built-in original Web Audio API chiptune fallback.
+- **Christmas BGM Miniplayer:** Icon-driven miniplayer (Lucide Icons, ISC License) with 4 bundled free-to-use Christmas tracks by Kevin MacLeod (CC BY 4.0), auto-advance, volume control, and mute.
 - **Dynamic Cozy Controls:** `Lights: ON / Cozy Dim` toggle, 3 room glow moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*), smooth dynamic scrolling & reveals, and a `localStorage`-backed Holiday Wish Wall with add & remove support.
 
 ---
@@ -32,8 +32,11 @@ PixelPerfectW5/
     │   ├── family-opening-gifts.gif  (160×96 or 192×112)
     │   ├── gifts-pile.png            (128×48)
     │   └── gdg-ornament.gif          (32×32, optional)
-    └── audio/                  # Free-to-use Christmas BGM from Pixabay (.mp3)
-        └── christmas-bgm.mp3
+    └── audio/                  # 4 free-to-use Christmas BGM tracks (CC BY 4.0)
+        ├── silent-night.mp3
+        ├── jingle-bells-calm.mp3
+        ├── it-came-upon-a-midnight-clear.ogg
+        └── jingle-bells-festive.ogg
 ```
 
 ---
@@ -43,8 +46,8 @@ PixelPerfectW5/
 ### 1. Pixel Art Sprites (Aseprite)
 Export each sprite at **`100%` (1× native resolution)** with a **transparent background** into `assets/sprites/` using the exact filenames above. Refresh `index.html` and the page automatically replaces the mockup placeholders with your pixel art (scaled sharply via `image-rendering: pixelated`).
 
-### 2. Free-to-Use Christmas BGM (Pixabay)
-Download a free-to-use Christmas background track from [Pixabay Music](https://pixabay.com/music/search/christmas/), save it as `assets/audio/christmas-bgm.mp3`, and record the track name and artist in [CREDITS.md](./CREDITS.md). Until the `.mp3` is placed there, the player automatically uses its built-in original Web Audio API fallback.
+### 2. Free-to-Use Christmas BGM Tracks (Already Included)
+Four Creative Commons (`CC BY 4.0`) Christmas tracks by Kevin MacLeod (`incompetech.com`) are bundled in `assets/audio/` and credited in [CREDITS.md](./CREDITS.md). You can swap any file with another licensed track (e.g., from Pixabay Music) and update `CREDITS.md` accordingly.
 
 ---
 

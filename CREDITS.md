@@ -17,7 +17,14 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 
 ---
 
-## 2. Typography (Google Fonts)
+## 2. Icons & Typography
+
+### Icons (Free to Use)
+| Asset | Source | License |
+| :--- | :--- | :--- |
+| Miniplayer SVG Icons (`music`, `play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`) | [Lucide Icons](https://lucide.dev/) | ISC License |
+
+### Typography (Google Fonts)
 
 | Font Family | Source | License |
 | :--- | :--- | :--- |
@@ -27,20 +34,31 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 
 ---
 
-## 3. Background Music & Free-to-Use Audio Licensing
+## 3. Background Music (4 Free-to-Use CC BY 4.0 Tracks)
 
-### Primary Free-to-Use BGM Slot (`assets/audio/christmas-bgm.mp3`)
-- **Source:** [Pixabay Music — Christmas](https://pixabay.com/music/search/christmas/)
-- **License:** [Pixabay Content License](https://pixabay.com/service/license-summary/) (free for personal and non-commercial/web use; no copyright claims when properly sourced).
-- **Recommended Cozy Tracks on Pixabay:**
-  - *"Cozy Christmas"* by SOULFULJAMTRACKS
-  - *"Christmas Background Music"* by Yevgeniy Sorokin (MagpieMusic)
-  - *"Jazz Christmas Theme"* by MickeysCat
-- **Selected Track Attribution (fill in after downloading `christmas-bgm.mp3`):**
-  > Music: `<Track Title>` by `<Artist>` via Pixabay (`pixabay.com/music/search/christmas/`) — Pixabay Content License.
+All four bundled Christmas BGM tracks in `assets/audio/` are composed/arranged by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/)) and licensed under **Creative Commons: By Attribution 4.0 International (`CC BY 4.0`)** — [http://creativecommons.org/licenses/by/4.0/](http://creativecommons.org/licenses/by/4.0/):
 
-### Built-In Original Fallback
-- **Original Web Audio API Chiptune Loop** (`src/main.js`): Synthesized directly in the browser whenever `assets/audio/christmas-bgm.mp3` is not yet present.
+1. **`assets/audio/silent-night.mp3`**
+   > `"Silent Night" Kevin MacLeod (incompetech.com)`
+   > `Licensed under Creative Commons: By Attribution 4.0 License`
+   > `http://creativecommons.org/licenses/by/4.0/`
+
+2. **`assets/audio/jingle-bells-calm.mp3`**
+   > `"Jingle Bells Calm" Kevin MacLeod (incompetech.com)`
+   > `Licensed under Creative Commons: By Attribution 4.0 License`
+   > `http://creativecommons.org/licenses/by/4.0/`
+
+3. **`assets/audio/it-came-upon-a-midnight-clear.ogg`** *(via Wikimedia Commons)*
+   > `"It Came Upon a Midnight Clear" Kevin MacLeod (incompetech.com)`
+   > `Licensed under Creative Commons: By Attribution 4.0 License`
+   > `http://creativecommons.org/licenses/by/4.0/`
+
+4. **`assets/audio/jingle-bells-festive.ogg`** *(via Wikimedia Commons)*
+   > `"Jingle Bells" Kevin MacLeod (incompetech.com)`
+   > `Licensed under Creative Commons: By Attribution 4.0 License`
+   > `http://creativecommons.org/licenses/by/4.0/`
+
+*(A built-in original Web Audio API chiptune loop also exists in `src/main.js` as a graceful fallback if audio files are unavailable offline.)*
 
 ---
 
