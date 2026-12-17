@@ -7,8 +7,8 @@ A static holiday webpage built for **GDGoC-CITU Pixel Perfect Week 5**, celebrat
 ## Features
 - **Interactive Pixel Tree Stage:** Layered scene with exact-ratio drop-in slots for hand-drawn Aseprite sprites (`christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`, and optional `gdg-ornament.gif`).
 - **Clickable Tree-Top Star Modal:** Clicking the star opens an accessible, source-attributed civic briefing modal on the December 2026 impeachment proceedings of Vice President Sara Duterte.
-- **3-Track Holiday Music Player:** Supports free-to-use / licensed local `.mp3` tracks in `assets/audio/` with an automatic built-in original Web Audio API chiptune synthesizer fallback.
-- **Dynamic Cozy Controls:** `Lights: ON / Cozy Dim` toggle, 3 room glow moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*), smooth dynamic scrolling & scroll reveals, and a `localStorage`-backed Holiday Wish Wall.
+- **Christmas BGM Player:** Single compact player wired to a free-to-use Pixabay track (`assets/audio/christmas-bgm.mp3`) with an automatic built-in original Web Audio API chiptune fallback.
+- **Dynamic Cozy Controls:** `Lights: ON / Cozy Dim` toggle, 3 room glow moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*), smooth dynamic scrolling & reveals, and a `localStorage`-backed Holiday Wish Wall with add & remove support.
 
 ---
 
@@ -32,10 +32,8 @@ PixelPerfectW5/
     │   ├── family-opening-gifts.gif  (160×96 or 192×112)
     │   ├── gifts-pile.png            (128×48)
     │   └── gdg-ornament.gif          (32×32, optional)
-    └── audio/                  # Free-to-use / licensed holiday tracks (.mp3)
-        ├── track-1-perfect-christmas.mp3
-        ├── track-2-beginning-to-look.mp3
-        └── track-3-please-dont-call.mp3
+    └── audio/                  # Free-to-use Christmas BGM from Pixabay (.mp3)
+        └── christmas-bgm.mp3
 ```
 
 ---
@@ -45,8 +43,8 @@ PixelPerfectW5/
 ### 1. Pixel Art Sprites (Aseprite)
 Export each sprite at **`100%` (1× native resolution)** with a **transparent background** into `assets/sprites/` using the exact filenames above. Refresh `index.html` and the page automatically replaces the mockup placeholders with your pixel art (scaled sharply via `image-rendering: pixelated`).
 
-### 2. Free-to-Use Audio Tracks
-Place properly licensed / free-to-use `.mp3` holiday tracks in `assets/audio/` using the filenames above and update the track attributions in `CREDITS.md`. Until local `.mp3` files are added, the music player automatically plays its built-in original Web Audio API chiptune fallback.
+### 2. Free-to-Use Christmas BGM (Pixabay)
+Download a free-to-use Christmas background track from [Pixabay Music](https://pixabay.com/music/search/christmas/), save it as `assets/audio/christmas-bgm.mp3`, and record the track name and artist in [CREDITS.md](./CREDITS.md). Until the `.mp3` is placed there, the player automatically uses its built-in original Web Audio API fallback.
 
 ---
 

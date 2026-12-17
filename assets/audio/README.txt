@@ -1,8 +1,8 @@
-# Drop free-to-use / properly licensed holiday audio tracks here (.mp3 or .ogg):
-# - track-1-perfect-christmas.mp3
-# - track-2-beginning-to-look.mp3
-# - track-3-please-dont-call.mp3
+# Drop your free-to-use Christmas BGM from Pixabay here:
+# - christmas-bgm.mp3
 #
-# See CREDITS.md for recommended CC0 / CC BY 4.0 holiday music sources.
-# If no .mp3 files are present yet, the built-in Web Audio API music-box fallback
-# automatically plays so the player works immediately.
+# Recommended source: https://pixabay.com/music/search/christmas/
+# (e.g., "Cozy Christmas" by SOULFULJAMTRACKS or "Christmas Background Music" by MagpieMusic)
+# Update the exact track title & artist in CREDITS.md once downloaded.
+# Until christmas-bgm.mp3 is added, the built-in original Web Audio API chiptune
+# fallback plays automatically so the player works immediately.

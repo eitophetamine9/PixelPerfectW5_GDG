@@ -29,28 +29,18 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 
 ## 3. Background Music & Free-to-Use Audio Licensing
 
-### Active Default Engine (Zero-Copyright Built-In Fallback)
-- **Original Web Audio API Chiptune Synthesizer** (`src/main.js`): Three original holiday-mood arpeggio loops synthesized directly in the browser via the Web Audio API whenever local `.mp3` files are not present in `assets/audio/`.
+### Primary Free-to-Use BGM Slot (`assets/audio/christmas-bgm.mp3`)
+- **Source:** [Pixabay Music — Christmas](https://pixabay.com/music/search/christmas/)
+- **License:** [Pixabay Content License](https://pixabay.com/service/license-summary/) (free for personal and non-commercial/web use; no copyright claims when properly sourced).
+- **Recommended Cozy Tracks on Pixabay:**
+  - *"Cozy Christmas"* by SOULFULJAMTRACKS
+  - *"Christmas Background Music"* by Yevgeniy Sorokin (MagpieMusic)
+  - *"Jazz Christmas Theme"* by MickeysCat
+- **Selected Track Attribution (fill in after downloading `christmas-bgm.mp3`):**
+  > Music: `<Track Title>` by `<Artist>` via Pixabay (`pixabay.com/music/search/christmas/`) — Pixabay Content License.
 
-### Recommended Free-to-Use / Licensed Holiday Tracks for `assets/audio/`
-Do **not** commit unlicensed commercial recordings. Instead, download free-to-use tracks from the verified sources below into `assets/audio/` and fill in the exact track you chose:
-
-1. **Incompetech — Holiday Collection by Kevin MacLeod** ([incompetech.com](https://incompetech.com/music/royalty-free/music.html))
-   - **License:** Creative Commons: By Attribution 4.0 International (`CC BY 4.0`) — [creativecommons.org/licenses/by/4.0](https://creativecommons.org/licenses/by/4.0/)
-   - **Recommended Cozy Holiday Tracks:**
-     - *Silent Night* (calm piano) → great fit for `track-1-perfect-christmas.mp3`
-     - *Deck the Halls B* or *Jingle Bells (Calm)* → great fit for `track-2-beginning-to-look.mp3`
-     - *It Came Upon a Midnight Clear* or *What Child is This* → great fit for `track-3-please-dont-call.mp3`
-   - **Required Attribution Template (replace title if changed):**
-     > `"<Track Title>" Kevin MacLeod (incompetech.com)`
-     > `Licensed under Creative Commons: By Attribution 4.0 License`
-     > `http://creativecommons.org/licenses/by/4.0/`
-
-2. **FreePD** ([freepd.com](https://freepd.com/)) & **Musopen** ([musopen.org](https://musopen.org/))
-   - **License:** Public Domain Dedication (`CC0 1.0`) — free for personal and public web use with no copyright restrictions.
-
-3. **Pixabay Music** ([pixabay.com/music](https://pixabay.com/music/))
-   - **License:** Pixabay Content License (free for non-commercial & web projects; credit the track artist here if used).
+### Built-In Original Fallback
+- **Original Web Audio API Chiptune Loop** (`src/main.js`): Synthesized directly in the browser whenever `assets/audio/christmas-bgm.mp3` is not yet present.
 
 ---
 

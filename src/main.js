@@ -111,7 +111,6 @@
   function initStarModal() {
     const modal = document.getElementById("star-modal");
     const starTrigger = document.getElementById("star-trigger");
-    const heroStarBtn = document.getElementById("hero-star-btn");
     const closeBtn = document.getElementById("star-modal-close");
     const doneBtn = document.getElementById("star-modal-done");
     if (!modal) return;
@@ -155,9 +154,6 @@
 
     if (starTrigger) {
       starTrigger.addEventListener("click", () => openModal(starTrigger));
-    }
-    if (heroStarBtn) {
-      heroStarBtn.addEventListener("click", () => openModal(heroStarBtn));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", closeModal);
@@ -244,45 +240,23 @@
   }
 
   /* ========================================================================
-     5. Background Music Player (Licensed Local MP3 + Original Synth Fallback)
+     5. Background Music Player (Single Free-to-Use BGM + Original Fallback)
      ======================================================================== */
   function initMusicPlayer() {
     const playBtn = document.getElementById("audio-play-btn");
-    const trackSelect = document.getElementById("audio-track-select");
     const volumeSlider = document.getElementById("audio-volume");
     const muteBtn = document.getElementById("audio-mute-btn");
     const sourceBadge = document.getElementById("audio-source-badge");
 
-    if (!playBtn || !trackSelect || !volumeSlider || !muteBtn || !sourceBadge) {
+    if (!playBtn || !volumeSlider || !muteBtn || !sourceBadge) {
       return;
     }
 
-    // 3 tracks mapped to local free-to-use / licensed audio slots + original chiptune mood fallbacks
-    const tracks = [
-      {
-        title: "A Perfect Christmas",
-        src: "./assets/audio/track-1-perfect-christmas.mp3",
-        tempoMs: 420,
-        wave: "triangle",
-        // Original warm major-7th music-box arpeggio (C4, E4, G4, B4, D5, B4, G4, E4)
-        notes: [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 392.0, 329.63]
-      },
-      {
-        title: "It's Beginning to Look a Lot Like Christmas",
-        src: "./assets/audio/track-2-beginning-to-look.mp3",
-        tempoMs: 320,
-        wave: "sine",
-        // Original bright festive chime pattern (G4, B4, D5, E5, D5, B4, A4, F#4)
-        notes: [392.0, 493.88, 587.33, 659.25, 587.33, 493.88, 440.0, 369.99, 392.0, 440.0, 493.88, 587.33, 523.25, 440.0, 392.0, 293.66]
-      },
-      {
-        title: "Merry Christmas, Please Don't Call",
-        src: "./assets/audio/track-3-please-dont-call.mp3",
-        tempoMs: 480,
-        wave: "sine",
-        // Original mellow late-night lo-fi bell pattern (A3, C4, E4, G4, F4, E4, D4, C4)
-        notes: [220.0, 261.63, 329.63, 392.0, 349.23, 329.63, 293.66, 261.63, 196.0, 246.94, 293.66, 392.0, 329.63, 293.66, 261.63, 220.0]
-      }
+    const BGM_SRC = "./assets/audio/christmas-bgm.mp3";
+    const FALLBACK_TEMPO_MS = 400;
+    const FALLBACK_NOTES = [
+      261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63,
+      293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 392.0, 329.63
     ];
 
     const audioEl = new Audio();
@@ -319,7 +293,7 @@
       audioEl.currentTime = 0;
     };
 
-    const startSynthFallback = (track) => {
+    const startSynthFallback = () => {
       stopMp3();
       stopSynth();
 
@@ -343,33 +317,33 @@
       masterGain.gain.setTargetAtTime(Math.max(getTargetVolume() * 0.22, 0.0001), audioCtx.currentTime, 0.18);
       noteIndex = 0;
       activeEngine = "synth";
-      sourceBadge.textContent = "Original Chiptune Synth";
+      sourceBadge.textContent = "Cozy Chiptune";
 
       const playNote = () => {
         if (!audioCtx || !masterGain || !isPlaying) return;
-        const freq = track.notes[noteIndex % track.notes.length];
+        const freq = FALLBACK_NOTES[noteIndex % FALLBACK_NOTES.length];
         noteIndex += 1;
 
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const noteGain = audioCtx.createGain();
 
-        osc.type = track.wave;
+        osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, now);
 
         noteGain.gain.setValueAtTime(0.001, now);
         noteGain.gain.linearRampToValueAtTime(0.45, now + 0.025);
-        noteGain.gain.exponentialRampToValueAtTime(0.001, now + track.tempoMs / 1000 * 0.92);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + (FALLBACK_TEMPO_MS / 1000) * 0.92);
 
         osc.connect(noteGain);
         noteGain.connect(masterGain);
 
         osc.start(now);
-        osc.stop(now + track.tempoMs / 1000);
+        osc.stop(now + FALLBACK_TEMPO_MS / 1000);
       };
 
       playNote();
-      synthTimer = window.setInterval(playNote, track.tempoMs);
+      synthTimer = window.setInterval(playNote, FALLBACK_TEMPO_MS);
     };
 
     const fadeInMp3 = () => {
@@ -387,29 +361,25 @@
       }, 40);
     };
 
-    const playCurrentTrack = async () => {
-      const idx = Number(trackSelect.value) || 0;
-      const track = tracks[idx] || tracks[0];
-
+    const playBgm = async () => {
       stopSynth();
       stopMp3();
 
       isPlaying = true;
       playBtn.textContent = "Pause";
       playBtn.setAttribute("aria-pressed", "true");
-      playBtn.setAttribute("aria-label", "Pause background holiday music");
-      sourceBadge.textContent = "Loading track...";
+      playBtn.setAttribute("aria-label", "Pause Christmas background music");
+      sourceBadge.textContent = "Loading...";
 
       try {
-        audioEl.src = track.src;
+        audioEl.src = BGM_SRC;
         await audioEl.play();
         activeEngine = "mp3";
-        sourceBadge.textContent = "Licensed Local Track";
+        sourceBadge.textContent = "Playing BGM";
         fadeInMp3();
       } catch (_err) {
-        // Local MP3 not dropped in yet — smoothly switch to original Web Audio synth fallback
         if (isPlaying) {
-          startSynthFallback(track);
+          startSynthFallback();
         }
       }
     };
@@ -421,7 +391,7 @@
       stopSynth();
       playBtn.textContent = "Play";
       playBtn.setAttribute("aria-pressed", "false");
-      playBtn.setAttribute("aria-label", "Play background holiday music");
+      playBtn.setAttribute("aria-label", "Play Christmas background music");
       sourceBadge.textContent = "Paused";
     };
 
@@ -439,15 +409,7 @@
       if (isPlaying) {
         pauseAll();
       } else {
-        playCurrentTrack();
-      }
-    });
-
-    trackSelect.addEventListener("change", () => {
-      if (isPlaying) {
-        playCurrentTrack();
-      } else {
-        sourceBadge.textContent = "Track selected · Press Play";
+        playBgm();
       }
     });
 
@@ -469,7 +431,7 @@
   }
 
   /* ========================================================================
-     6. Interactive Holiday Wish Wall (localStorage Persisted, XSS-Safe)
+     6. Interactive Holiday Wish Wall (Clean Empty Start + Working Persistence)
      ======================================================================== */
   function initWishWall() {
     const form = document.getElementById("wish-form");
@@ -482,39 +444,22 @@
 
     if (!form || !authorInput || !messageInput || !wishList || !wishCount) return;
 
-    const STORAGE_KEY = "gdg_christmas_wishes_v1";
-    const seedWishes = [
-      {
-        author: "GDGoC-CITU Crew",
-        message: "Warm lights and strong coffee to everyone wrapping up Week 5!",
-        date: "Dec 17"
-      },
-      {
-        author: "Cebu Night Owls",
-        message: "May the parols stay bright and every sprite render pixel-sharp.",
-        date: "Dec 17"
-      },
-      {
-        author: "Noche Buena Club",
-        message: "Saving a mug of tablea for everyone after the final deploy.",
-        date: "Dec 17"
-      }
-    ];
+    const STORAGE_KEY = "gdg_christmas_wishes_v2";
 
     const loadWishes = () => {
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return seedWishes.slice();
+        if (!raw) return [];
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : seedWishes.slice();
+        return Array.isArray(parsed) ? parsed : [];
       } catch (_err) {
-        return seedWishes.slice();
+        return [];
       }
     };
 
     const saveWishes = (wishes) => {
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes.slice(0, 12)));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes.slice(0, 24)));
       } catch (_err) {
         // Ignore storage quota / private-mode restrictions
       }
@@ -524,12 +469,32 @@
 
     const renderWishes = () => {
       wishList.innerHTML = "";
+
+      if (wishes.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "wish-empty-state space-y-2";
+
+        const emptyTitle = document.createElement("p");
+        emptyTitle.className = "font-pixel text-sm text-cream-200";
+        emptyTitle.textContent = "No pinned notes yet";
+
+        const emptyHint = document.createElement("p");
+        emptyHint.className = "text-xs text-cream-300";
+        emptyHint.textContent = "Write a holiday wish on the left to light up the wall.";
+
+        emptyLi.appendChild(emptyTitle);
+        emptyLi.appendChild(emptyHint);
+        wishList.appendChild(emptyLi);
+        wishCount.textContent = "0 wishes lit";
+        return;
+      }
+
       wishes.forEach((wish) => {
         const li = document.createElement("li");
         li.className = "wish-card";
 
         const msgP = document.createElement("p");
-        msgP.className = "text-sm text-cream-100 leading-relaxed";
+        msgP.className = "text-sm text-cream-100 leading-relaxed break-words";
         msgP.textContent = `"${wish.message}"`;
 
         const metaRow = document.createElement("div");
@@ -539,12 +504,31 @@
         authorSpan.className = "text-parol-warm truncate";
         authorSpan.textContent = wish.author;
 
+        const rightGroup = document.createElement("div");
+        rightGroup.className = "flex items-center gap-2 shrink-0";
+
         const dateSpan = document.createElement("span");
-        dateSpan.className = "text-cream-300 shrink-0";
+        dateSpan.className = "text-cream-300";
         dateSpan.textContent = wish.date;
 
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "wish-delete-btn focus-ring";
+        deleteBtn.textContent = "×";
+        deleteBtn.setAttribute("aria-label", `Remove wish from ${wish.author}`);
+        deleteBtn.addEventListener("click", () => {
+          wishes = wishes.filter((item) => item.id !== wish.id);
+          saveWishes(wishes);
+          renderWishes();
+          if (feedback) {
+            feedback.textContent = "Note removed from the wall.";
+          }
+        });
+
+        rightGroup.appendChild(dateSpan);
+        rightGroup.appendChild(deleteBtn);
         metaRow.appendChild(authorSpan);
-        metaRow.appendChild(dateSpan);
+        metaRow.appendChild(rightGroup);
         li.appendChild(msgP);
         li.appendChild(metaRow);
         wishList.appendChild(li);
@@ -576,8 +560,15 @@
       }
 
       const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      wishes.unshift({ author, message, date: today });
-      wishes = wishes.slice(0, 12);
+      const entry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        author,
+        message,
+        date: today
+      };
+
+      wishes.unshift(entry);
+      wishes = wishes.slice(0, 24);
       saveWishes(wishes);
       renderWishes();
 
