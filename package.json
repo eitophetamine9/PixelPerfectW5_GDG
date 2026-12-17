@@ -1,0 +1,13 @@
+{
+  "name": "pixel-perfect-w5-gdg-christmas",
+  "version": "1.0.0",
+  "description": "GDG x Christmas static webpage for Pixel Perfect Week 5 (GDGoC-CITU)",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
