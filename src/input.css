@@ -1354,6 +1354,15 @@ html[data-guides="off"] .placeholder-meta {
   border: 2px solid #ffd166;
 }
 
+.dish-lechon-shape {
+  width: 44px;
+  height: 20px;
+  border-radius: 10px 10px 6px 6px;
+  background: #c95b1e;
+  border: 2px solid #f5b700;
+  border-bottom: 4px solid #2e7d32;
+}
+
 .dish-queso-shape {
   width: 28px;
   height: 26px;
@@ -1362,28 +1371,12 @@ html[data-guides="off"] .placeholder-meta {
   border: 2px solid #ffd166;
 }
 
-.dish-bibingka-shape {
-  width: 34px;
-  height: 18px;
-  border-radius: 6px;
-  background: #e5a93c;
-  border-bottom: 4px solid #2e7d32;
-}
-
 .dish-puto-shape {
   width: 34px;
   height: 14px;
   background: #6b3a7c;
   border-top: 3px solid #f7f1e3;
   border-bottom: 3px solid #2e7d32;
-}
-
-.dish-choco-shape {
-  width: 22px;
-  height: 24px;
-  background: #5c3a21;
-  border: 2px solid #f7f1e3;
-  border-top: 4px solid #3a1f0d;
 }
 
 /* ==========================================================================
