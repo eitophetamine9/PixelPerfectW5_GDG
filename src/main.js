@@ -10,6 +10,52 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ========================================================================
+     Editable Civic Verdict Record (Tree Star Chronicle — Page 3)
+     ======================================================================== */
+  const VERDICT_RECORD = {
+    outcome: "Convicted and removed from office",
+    article: "Article II",
+    voteTally: {
+      guilty: 15,
+      notGuilty: 4,
+      abstain: 1,
+      abstainNote: "(Sen. Alan Peter Cayetano voted for a mistrial, recorded as an abstention by Presiding Officer Francis Escudero)"
+    },
+    threshold: {
+      required: 14,
+      eligibleJudges: 20,
+      totalSenators: 24,
+      explanation: "14 votes required — two-thirds of the 20 senator-judges able to participate out of the 24-member Senate (4 senators did not participate)."
+    },
+    lastUpdated: "December 17, 2026, 8:50 PM PHT"
+  };
+
+  function hydrateVerdictRecord() {
+    const asOfEl = document.getElementById("verdict-as-of");
+    const outcomeEl = document.getElementById("verdict-outcome-text");
+    const tallyEl = document.getElementById("verdict-tally-text");
+    const abstainNoteEl = document.getElementById("verdict-abstain-note");
+    const thresholdEl = document.getElementById("verdict-threshold-text");
+
+    if (asOfEl) {
+      asOfEl.textContent = `As of ${VERDICT_RECORD.lastUpdated}`;
+    }
+    if (outcomeEl) {
+      outcomeEl.textContent = VERDICT_RECORD.outcome;
+    }
+    if (tallyEl) {
+      const { guilty, notGuilty, abstain } = VERDICT_RECORD.voteTally;
+      tallyEl.textContent = `${guilty} guilty, ${notGuilty} not guilty, ${abstain} abstention`;
+    }
+    if (abstainNoteEl) {
+      abstainNoteEl.textContent = VERDICT_RECORD.voteTally.abstainNote;
+    }
+    if (thresholdEl) {
+      thresholdEl.textContent = VERDICT_RECORD.threshold.explanation;
+    }
+  }
+
+  /* ========================================================================
      1. Automatic Pixel Sprite Drop-In Detector
      ======================================================================== */
   function initSpriteSlots() {
@@ -54,9 +100,17 @@
         const next = isOn ? "off" : "on";
         root.setAttribute("data-lights", next);
         lightsBtn.setAttribute("aria-pressed", String(next === "on"));
-        lightsLabel.textContent = next === "on" ? "Lights: ON" : "Cozy Dim";
+        lightsLabel.textContent = next === "on" ? "Lights: ON" : "Lights: OFF";
       });
     }
+
+    const parolSpriteMap = {
+      gold: "./assets/sprites/parol-gold.gif",
+      "simbang-gabi": "./assets/sprites/parol-simbang-gabi.gif",
+      gdg: "./assets/sprites/parol-gdg.gif"
+    };
+    const parolImg = document.getElementById("parol-sprite-img");
+    const parolSlot = parolImg ? parolImg.closest("[data-sprite-slot]") : null;
 
     const themeButtons = document.querySelectorAll("[data-theme-choice]");
     themeButtons.forEach((btn) => {
@@ -69,6 +123,12 @@
           item.classList.toggle("is-active", active);
           item.setAttribute("aria-pressed", String(active));
         });
+
+        // Swap optional mood-specific parol sprite if available
+        if (parolImg && parolSpriteMap[choice]) {
+          if (parolSlot) parolSlot.classList.remove("is-loaded");
+          parolImg.src = parolSpriteMap[choice];
+        }
       });
     });
 
@@ -246,6 +306,7 @@
 
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      document.body.classList.add("book-open");
       playSfxFile(openSfxPath, 0.68);
 
       requestAnimationFrame(() => {
@@ -259,12 +320,14 @@
     const closeModal = () => {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
+      document.body.classList.remove("book-open");
       playSfxFile(closeSfxPath, 0.62);
 
       closeTimer = window.setTimeout(() => {
         modal.classList.add("hidden");
-        if (lastFocused && typeof lastFocused.focus === "function") {
-          lastFocused.focus();
+        const returnTarget = starTrigger || lastFocused;
+        if (returnTarget && typeof returnTarget.focus === "function") {
+          returnTarget.focus();
         }
       }, prefersReducedMotion.matches ? 0 : 220);
     };
@@ -667,7 +730,96 @@
   }
 
   /* ========================================================================
-     6. Interactive Holiday Wish Wall (Clean Empty Start + Working Persistence)
+     6. Simbang Gabi 9-Night Candle Tracker (Dec 16 - Dec 24)
+     ======================================================================== */
+  function initSimbangGabi() {
+    const grid = document.getElementById("simbang-gabi-grid");
+    const statusEl = document.getElementById("simbang-gabi-status");
+    if (!grid) return;
+
+    const now = new Date();
+    const isDecember = now.getMonth() === 11;
+    const todayDay = now.getDate();
+
+    let litCount = 0;
+    if (isDecember && todayDay >= 16) {
+      litCount = Math.min(9, todayDay - 15);
+    } else if (now.getMonth() > 11) {
+      litCount = 9;
+    }
+
+    grid.innerHTML = "";
+    for (let i = 0; i < 9; i += 1) {
+      const dayNum = 16 + i;
+      const isLit = i < litCount;
+      const isToday = isDecember && todayDay === dayNum;
+
+      const li = document.createElement("li");
+      li.className = `sg-candle-card${isLit ? " is-lit" : ""}${isToday ? " is-today" : ""}`;
+      li.setAttribute(
+        "aria-label",
+        `Simbang Gabi Night ${i + 1}, December ${dayNum}: ${isLit ? "Lit" : "Unlit"}`
+      );
+
+      const slot = document.createElement("div");
+      slot.className = "sprite-slot sprite-candle";
+      slot.setAttribute("data-sprite-slot", `simbang-gabi-candle-${i + 1}`);
+
+      const img = document.createElement("img");
+      img.className = "pixel-art sprite-img";
+      img.width = 24;
+      img.height = 40;
+      img.alt = "";
+      img.src = isLit
+        ? "./assets/sprites/simbang-gabi-candle-lit.gif"
+        : "./assets/sprites/simbang-gabi-candle-unlit.png";
+
+      img.addEventListener("load", () => {
+        if (img.naturalWidth > 0) slot.classList.add("is-loaded");
+      });
+      img.addEventListener("error", () => {
+        slot.classList.remove("is-loaded");
+      });
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "sprite-placeholder candle-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+
+      const flame = document.createElement("span");
+      flame.className = "css-candle-flame";
+      const wick = document.createElement("span");
+      wick.className = "css-candle-wick";
+      const wax = document.createElement("span");
+      wax.className = "css-candle-wax";
+
+      placeholder.appendChild(flame);
+      placeholder.appendChild(wick);
+      placeholder.appendChild(wax);
+      slot.appendChild(img);
+      slot.appendChild(placeholder);
+
+      const dateLabel = document.createElement("span");
+      dateLabel.className = `font-mono text-[10px] ${isLit ? "text-parol-warm" : "text-cream-300"}`;
+      dateLabel.textContent = `Dec ${dayNum}`;
+
+      li.appendChild(slot);
+      li.appendChild(dateLabel);
+      grid.appendChild(li);
+    }
+
+    if (statusEl) {
+      if (litCount === 0) {
+        statusEl.textContent = "0 of 9 nights lit · Begins Dec 16";
+      } else if (litCount === 9) {
+        statusEl.textContent = "All 9 nights lit · Maligayang Pasko";
+      } else {
+        statusEl.textContent = `${litCount} of 9 nights lit · Dec 16–24`;
+      }
+    }
+  }
+
+  /* ========================================================================
+     7. Interactive Holiday Wish Wall (Countdown Empty State + Lantern Tags)
      ======================================================================== */
   function initWishWall() {
     const form = document.getElementById("wish-form");
@@ -681,6 +833,8 @@
     if (!form || !authorInput || !messageInput || !wishList || !wishCount) return;
 
     const STORAGE_KEY = "gdg_christmas_wishes_v2";
+    const TILT_STEPS = [-2.1, 1.5, -1.2, 2.0, -0.8, 1.3];
+    let countdownTimer = null;
 
     const loadWishes = () => {
       try {
@@ -701,33 +855,103 @@
       }
     };
 
+    const getChristmasCountdown = () => {
+      const now = new Date();
+      let targetYear = now.getFullYear();
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        return { isChristmasDay: true, days: 0, hours: 0, mins: 0, secs: 0 };
+      }
+      if (now.getMonth() === 11 && now.getDate() > 25) {
+        targetYear += 1;
+      }
+      const target = new Date(targetYear, 11, 25, 0, 0, 0);
+      const diff = Math.max(0, target.getTime() - now.getTime());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      return { isChristmasDay: false, days, hours, mins, secs };
+    };
+
     let wishes = loadWishes();
 
+    const clearCountdownTimer = () => {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    };
+
     const renderWishes = () => {
+      clearCountdownTimer();
       wishList.innerHTML = "";
 
       if (wishes.length === 0) {
         const emptyLi = document.createElement("li");
-        emptyLi.className = "wish-empty-state space-y-2";
+        emptyLi.className = "wish-empty-state space-y-4";
 
-        const emptyTitle = document.createElement("p");
-        emptyTitle.className = "font-pixel text-sm text-cream-200";
-        emptyTitle.textContent = "No pinned notes yet";
+        const label = document.createElement("p");
+        label.className = "font-mono text-xs uppercase tracking-wider text-parol-warm";
+        label.textContent = "Countdown to December 25";
+
+        const grid = document.createElement("div");
+        grid.className = "countdown-grid";
+
+        const units = [
+          { key: "days", label: "Days" },
+          { key: "hours", label: "Hours" },
+          { key: "mins", label: "Mins" },
+          { key: "secs", label: "Secs" }
+        ];
+        const valueNodes = {};
+
+        units.forEach((u) => {
+          const cell = document.createElement("div");
+          cell.className = "countdown-cell";
+          const valSpan = document.createElement("span");
+          valSpan.className = "countdown-value";
+          valSpan.textContent = "00";
+          const lblSpan = document.createElement("span");
+          lblSpan.className = "countdown-label";
+          lblSpan.textContent = u.label;
+          cell.appendChild(valSpan);
+          cell.appendChild(lblSpan);
+          grid.appendChild(cell);
+          valueNodes[u.key] = valSpan;
+        });
 
         const emptyHint = document.createElement("p");
         emptyHint.className = "text-xs text-cream-300";
-        emptyHint.textContent = "Write a holiday wish on the left to light up the wall.";
+        emptyHint.textContent = "No paper-lantern wishes hung yet. Pin the first holiday note on the left.";
 
-        emptyLi.appendChild(emptyTitle);
+        const updateCountdownUI = () => {
+          const c = getChristmasCountdown();
+          if (c.isChristmasDay) {
+            label.textContent = "December 25 · Merry Christmas";
+          }
+          valueNodes.days.textContent = String(c.days).padStart(2, "0");
+          valueNodes.hours.textContent = String(c.hours).padStart(2, "0");
+          valueNodes.mins.textContent = String(c.mins).padStart(2, "0");
+          valueNodes.secs.textContent = String(c.secs).padStart(2, "0");
+        };
+
+        emptyLi.appendChild(label);
+        emptyLi.appendChild(grid);
         emptyLi.appendChild(emptyHint);
         wishList.appendChild(emptyLi);
         wishCount.textContent = "0 wishes lit";
+
+        updateCountdownUI();
+        countdownTimer = window.setInterval(updateCountdownUI, 1000);
         return;
       }
 
-      wishes.forEach((wish) => {
+      wishes.forEach((wish, idx) => {
         const li = document.createElement("li");
         li.className = "wish-card";
+        const tilt =
+          typeof wish.tilt === "number" ? wish.tilt : TILT_STEPS[idx % TILT_STEPS.length];
+        li.style.setProperty("--tag-tilt", `${tilt}deg`);
 
         const msgP = document.createElement("p");
         msgP.className = "text-sm text-cream-100 leading-relaxed break-words";
@@ -796,11 +1020,13 @@
       }
 
       const today = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      const randomTilt = Number(((Math.random() * 4) - 2).toFixed(1));
       const entry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         author,
         message,
-        date: today
+        date: today,
+        tilt: randomTilt
       };
 
       wishes.unshift(entry);
@@ -821,11 +1047,13 @@
      Bootstrap
      ======================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
+    hydrateVerdictRecord();
     initSpriteSlots();
     initControls();
     initStarModal();
     initScrollDynamics();
     initMusicPlayer();
+    initSimbangGabi();
     initWishWall();
   });
 })();

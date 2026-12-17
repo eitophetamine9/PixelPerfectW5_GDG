@@ -37,6 +37,9 @@
     <div class="snow-layer snow-near"></div>
   </div>
 
+  <!-- Full-Room Dimming Overlay for LIGHTS: OFF Mode -->
+  <div class="room-dim-scrim" aria-hidden="true"></div>
+
   <!-- Top GDG 4-Color Fairy Lights Garland (Pure CSS) -->
   <div class="garland-bar" aria-hidden="true">
     <div class="garland-wire"></div>
@@ -77,6 +80,7 @@
 
       <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
         <a href="#scene" class="nav-link">The Tree</a>
+        <a href="#traditions" class="nav-link">Noche Buena</a>
         <a href="#wish-wall" class="nav-link">Wish Wall</a>
         <a href="#credits" class="nav-link">Credits</a>
       </nav>
@@ -113,6 +117,7 @@
     >
       <div class="flex flex-col gap-1">
         <a href="#scene" class="mobile-nav-link">The Tree</a>
+        <a href="#traditions" class="mobile-nav-link">Noche Buena</a>
         <a href="#wish-wall" class="mobile-nav-link">Wish Wall</a>
         <a href="#credits" class="mobile-nav-link">Credits</a>
       </div>
@@ -183,20 +188,90 @@
               </div>
 
               <!-- Cozy Room & Layered Sprites Stage -->
-              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
-                <!-- Background Cozy Window (Pure CSS) -->
+              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-12 pb-6 sm:pt-14 sm:pb-8">
+                <!-- Scene Pixel String Lights Row (steps() blink timing) -->
+                <div class="scene-string-lights light-source" aria-hidden="true">
+                  <div class="sprite-slot sprite-string-lights" data-sprite-slot="string-lights">
+                    <img
+                      src="./assets/sprites/string-lights.gif"
+                      alt=""
+                      width="320"
+                      height="24"
+                      class="pixel-art sprite-img"
+                    />
+                    <div class="sprite-placeholder string-lights-placeholder">
+                      <span class="string-wire"></span>
+                      <span class="string-bulbs">
+                        <i class="s-bulb sb-1"></i>
+                        <i class="s-bulb sb-2"></i>
+                        <i class="s-bulb sb-3"></i>
+                        <i class="s-bulb sb-4"></i>
+                        <i class="s-bulb sb-1"></i>
+                        <i class="s-bulb sb-2"></i>
+                        <i class="s-bulb sb-3"></i>
+                        <i class="s-bulb sb-4"></i>
+                        <i class="s-bulb sb-1"></i>
+                        <i class="s-bulb sb-2"></i>
+                        <i class="s-bulb sb-3"></i>
+                        <i class="s-bulb sb-4"></i>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Background Cozy Window (Pure CSS + Optional Window Sky Sprite) -->
                 <div class="room-window" aria-hidden="true">
-                  <div class="window-pane"></div>
-                  <div class="window-pane"></div>
-                  <div class="window-pane"></div>
-                  <div class="window-pane"></div>
+                  <div class="sprite-slot sprite-window-sky" data-sprite-slot="window-sky">
+                    <img
+                      src="./assets/sprites/window-sky.gif"
+                      alt=""
+                      width="96"
+                      height="112"
+                      class="pixel-art sprite-img"
+                    />
+                    <div class="sprite-placeholder window-sky-placeholder">
+                      <span class="window-moon"></span>
+                      <span class="window-star ws-1"></span>
+                      <span class="window-star ws-2"></span>
+                      <span class="window-star ws-3"></span>
+                    </div>
+                  </div>
+                  <div class="window-mullion-v"></div>
+                  <div class="window-mullion-h"></div>
+                </div>
+
+                <!-- Hanging 5-Point Filipino Parol Lantern Near the Window (Mood-Reactive) -->
+                <div class="parol-hanging light-source" aria-label="Glowing Filipino parol star lantern">
+                  <span class="parol-cord" aria-hidden="true"></span>
+                  <div class="parol-sway-body">
+                    <span class="parol-glow" aria-hidden="true"></span>
+                    <div class="sprite-slot sprite-parol" data-sprite-slot="parol">
+                      <img
+                        id="parol-sprite-img"
+                        src="./assets/sprites/parol-gold.gif"
+                        alt="Hanging pixel-art Filipino parol star lantern"
+                        width="64"
+                        height="64"
+                        class="pixel-art sprite-img"
+                      />
+                      <div class="sprite-placeholder parol-placeholder" aria-hidden="true">
+                        <span class="parol-star-outer">
+                          <span class="parol-star-inner"></span>
+                        </span>
+                        <span class="parol-tassels">
+                          <i></i><i></i>
+                        </span>
+                        <span class="placeholder-meta parol-meta">parol-*.gif<br />64×64</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <!-- Warm Radial Tree Aura -->
-                <div class="tree-aura" aria-hidden="true"></div>
+                <div class="tree-aura light-source" aria-hidden="true"></div>
 
                 <!-- Modular Layered Pixel Scene -->
-                <div class="scene-assembly relative flex flex-col items-center">
+                <div class="scene-assembly light-source relative flex flex-col items-center">
                   <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> 96x96 display) -->
                   <button
                     type="button"
@@ -303,8 +378,140 @@
       </div>
     </section>
 
-    <!-- SECTION 2: INTERACTIVE HOLIDAY WISH WALL -->
-    <section id="wish-wall" class="py-20 sm:py-28 border-t border-white/10">
+    <!-- SECTION 2: SIMBANG GABI TRACKER & NOCHE BUENA TABLE -->
+    <section id="traditions" class="py-16 sm:py-24 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <!-- Simbang Gabi 9-Night Candle Tracker (Dec 16 - Dec 24) -->
+        <div class="pixel-card p-6 sm:p-7 space-y-5 reveal-item">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="space-y-1">
+              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
+                Simbang Gabi · Dec 16 – 24
+              </p>
+              <h2 class="font-pixel text-xl sm:text-2xl text-cream-100">
+                Nine Dawn Candles
+              </h2>
+            </div>
+            <span id="simbang-gabi-status" class="font-mono text-xs text-parol-warm">
+              2 of 9 nights lit
+            </span>
+          </div>
+
+          <ol
+            id="simbang-gabi-grid"
+            class="grid grid-cols-3 sm:grid-cols-9 gap-2.5 sm:gap-3"
+            aria-label="Simbang Gabi nine-night candle tracker from December 16 to December 24"
+          >
+            <!-- Populated dynamically by src/main.js based on today's date -->
+          </ol>
+        </div>
+
+        <!-- Noche Buena Table (5 Classic Filipino Christmas Dishes) -->
+        <div class="pixel-card p-6 sm:p-7 space-y-6 reveal-item reveal-delay-1">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div class="space-y-1">
+              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
+                Midnight Feast · Hover or Focus a Dish
+              </p>
+              <h2 class="font-pixel text-xl sm:text-2xl text-cream-100">
+                Noche Buena Table
+              </h2>
+            </div>
+            <p class="font-mono text-xs text-cream-300">
+              5 Filipino Christmas staples ready for Aseprite sprites
+            </p>
+          </div>
+
+          <div class="noche-table-surface relative">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+              <!-- 1. Hamon -->
+              <button type="button" class="dish-item group focus-ring" aria-label="Hamon: Sweet pineapple-glazed Christmas ham">
+                <span class="dish-tooltip" role="tooltip">
+                  <strong>Hamon</strong>
+                  <span>Glazed Christmas ham</span>
+                </span>
+                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-hamon">
+                  <img src="./assets/sprites/dish-hamon.png" alt="Pixel art Hamon" width="64" height="48" class="pixel-art sprite-img" />
+                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                    <span class="css-dish dish-hamon-shape"></span>
+                    <span class="placeholder-meta">dish-hamon.png</span>
+                  </div>
+                </div>
+                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Hamon</span>
+              </button>
+
+              <!-- 2. Queso de Bola -->
+              <button type="button" class="dish-item group focus-ring" aria-label="Queso de Bola: Red-waxed Edam holiday cheese">
+                <span class="dish-tooltip" role="tooltip">
+                  <strong>Queso de Bola</strong>
+                  <span>Red-wax Edam cheese</span>
+                </span>
+                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-queso-de-bola">
+                  <img src="./assets/sprites/dish-queso-de-bola.png" alt="Pixel art Queso de Bola" width="64" height="48" class="pixel-art sprite-img" />
+                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                    <span class="css-dish dish-queso-shape"></span>
+                    <span class="placeholder-meta">dish-queso-de-bola.png</span>
+                  </div>
+                </div>
+                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Queso de Bola</span>
+              </button>
+
+              <!-- 3. Bibingka -->
+              <button type="button" class="dish-item group focus-ring" aria-label="Bibingka: Warm clay-pot rice cake on banana leaf">
+                <span class="dish-tooltip" role="tooltip">
+                  <strong>Bibingka</strong>
+                  <span>Banana-leaf rice cake</span>
+                </span>
+                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-bibingka">
+                  <img src="./assets/sprites/dish-bibingka.png" alt="Pixel art Bibingka" width="64" height="48" class="pixel-art sprite-img" />
+                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                    <span class="css-dish dish-bibingka-shape"></span>
+                    <span class="placeholder-meta">dish-bibingka.png</span>
+                  </div>
+                </div>
+                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Bibingka</span>
+              </button>
+
+              <!-- 4. Puto Bumbong -->
+              <button type="button" class="dish-item group focus-ring" aria-label="Puto Bumbong: Bamboo-steamed purple sticky rice with coconut">
+                <span class="dish-tooltip" role="tooltip">
+                  <strong>Puto Bumbong</strong>
+                  <span>Steamed sticky rice</span>
+                </span>
+                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-puto-bumbong">
+                  <img src="./assets/sprites/dish-puto-bumbong.png" alt="Pixel art Puto Bumbong" width="64" height="48" class="pixel-art sprite-img" />
+                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                    <span class="css-dish dish-puto-shape"></span>
+                    <span class="placeholder-meta">dish-puto-bumbong.png</span>
+                  </div>
+                </div>
+                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Puto Bumbong</span>
+              </button>
+
+              <!-- 5. Hot Choco -->
+              <button type="button" class="dish-item group focus-ring col-span-2 sm:col-span-1" aria-label="Hot Choco: Thick Filipino sikwate tablea hot chocolate">
+                <span class="dish-tooltip" role="tooltip">
+                  <strong>Hot Choco</strong>
+                  <span>Warm tablea sikwate</span>
+                </span>
+                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-hot-choco">
+                  <img src="./assets/sprites/dish-hot-choco.gif" alt="Pixel art Hot Choco" width="64" height="48" class="pixel-art sprite-img" />
+                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                    <span class="css-dish dish-choco-shape"></span>
+                    <span class="placeholder-meta">dish-hot-choco.gif</span>
+                  </div>
+                </div>
+                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Hot Choco</span>
+              </button>
+            </div>
+            <div class="noche-tablecloth-edge" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE HOLIDAY WISH WALL -->
+    <section id="wish-wall" class="py-16 sm:py-24 border-t border-white/10">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- Wish Composer -->
@@ -322,10 +529,10 @@
             <div class="flex flex-wrap gap-2" aria-label="Quick holiday wish presets">
               <button
                 type="button"
-                class="preset-chip"
-                data-wish-preset="Maayong Pasko, GDGoC-CITU! Wishing everyone cozy nights and clean deploys."
+                class="preset-chip preset-chip-featured"
+                data-wish-preset="Maayong Pasko! Warm nights, good food, and happy holidays to everyone at GDGoC-CITU."
               >
-                Maayong Pasko
+                Maayong Pasko!
               </button>
               <button
                 type="button"
@@ -412,7 +619,7 @@
           <h3 class="font-pixel text-xs uppercase text-cream-100">Assets &amp; Licensing</h3>
           <ul class="space-y-1.5 text-cream-300 leading-relaxed">
             <li><strong class="text-cream-200">Pixel Sprites:</strong> Hand-drawn in Aseprite by the author (zero AI-generated visual assets).</li>
-            <li><strong class="text-cream-200">Book Portrait &amp; UI:</strong> Official Public Domain portrait by the Office of the Vice President of the Philippines via <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>; book layout &amp; stamp styled in pure CSS.</li>
+            <li><strong class="text-cream-200">Book Portrait &amp; UI:</strong> <em>Vice President Sara Z. Duterte Official Photo</em> by the Office of the Vice President of the Philippines (Public domain, <code class="font-mono text-[11px]">PD-PhilippinesGov</code>, via <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>); book layout styled in pure CSS.</li>
             <li><strong class="text-cream-200">Fonts:</strong> Silkscreen, Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (SIL OFL 1.1).</li>
             <li><strong class="text-cream-200">Icons:</strong> Miniplayer &amp; book navigation icons from <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Lucide Icons</a> (ISC License).</li>
             <li><strong class="text-cream-200">Audio &amp; SFX:</strong> 4 free-to-use Christmas tracks by Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">incompetech.com</a>, CC BY 4.0) &amp; paper page-flip SFX from <a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Kenney RPG Audio</a> (CC0 1.0); full credits in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
@@ -576,27 +783,29 @@
   <!-- STAR CLICK POP-UP: BORDERLESS 3D HARDCOVER FLIP-BOOK -->
   <div
     id="star-modal"
-    class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+    class="modal-backdrop hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     role="dialog"
     aria-modal="true"
     aria-labelledby="star-modal-title"
   >
-    <div class="book-scene relative w-full max-w-[900px] flex flex-col items-center">
-      <!-- Floating Close Button Outside the Book (No Modal Frame) -->
-      <button
-        type="button"
-        id="star-modal-close"
-        class="book-close-btn focus-ring"
-        aria-label="Close the impeachment book"
-        title="Close book (Esc)"
-      >
-        <!-- Lucide: x (ISC License) -->
-        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span>Close Book</span>
-      </button>
+    <div class="book-scene relative w-full max-w-[900px] flex flex-col items-center my-auto">
+      <!-- Visible "Back to the tree" Button Outside the Book -->
+      <div class="w-full flex items-center justify-end mb-3">
+        <button
+          type="button"
+          id="star-modal-close"
+          class="book-close-btn focus-ring"
+          aria-label="Back to the tree"
+          title="Back to the tree (Esc)"
+        >
+          <!-- Lucide: arrow-left (ISC License) -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to the tree</span>
+        </button>
+      </div>
 
       <!-- Physical Open Hardcover Book (3D Double-Sided Flipping Spreads) -->
       <div id="open-book" class="hardcover-book" data-spread="0">
@@ -612,16 +821,16 @@
               <span>Dec 17, 2026</span>
             </div>
 
-            <div class="flex-1 flex flex-col justify-center space-y-4 py-2">
+            <div class="flex-1 flex flex-col justify-center space-y-4 py-2 overflow-y-auto">
               <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8c1d18]">
-                Philippine Civic Archive
+                Philippine Civic Record
               </p>
               <h2 id="star-modal-title" class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
-                Impeachment of Vice President Sara Duterte
+                Impeachment Trial of Vice President Sara Duterte
               </h2>
               <div class="w-16 h-[2px] bg-[#9b6f00]"></div>
               <p class="text-sm text-[#2d2318] leading-relaxed">
-                On <strong>December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, per <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>.
+                On <strong>December 17, 2026</strong>, the Philippine Senate sitting as an impeachment court concluded its trial of Vice President Sara Duterte, according to reporting from <em>ABS-CBN News</em>, <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Philippine News Agency (PNA)</em>, <em>Manila Bulletin</em>, and <em>The Guardian</em>.
               </p>
             </div>
 
@@ -631,26 +840,29 @@
           </div>
         </section>
 
-        <!-- BASE RIGHT PAGE: PAGE 6 (FINAL PAGE — IMPEACHED SARA + MERRY CHRISTMAS :)) -->
-        <section class="book-half book-base-right" data-mobile-page="5" aria-label="Page 6: Epilogue">
+        <!-- BASE RIGHT PAGE: PAGE 6 (FINAL PAGE — PORTRAIT + NEUTRAL CLOSING + MERRY CHRISTMAS) -->
+        <section class="book-half book-base-right" data-mobile-page="5" aria-label="Page 6: Closing">
           <div class="page-surface page-right-surface">
             <div class="page-header-row">
-              <span>Final Page · Epilogue</span>
+              <span>Final Page</span>
               <span>Dec 17, 2026</span>
             </div>
 
             <div class="flex-1 flex flex-col items-center justify-center text-center space-y-3 py-1">
-              <div class="impeached-portrait-frame relative">
+              <div class="impeached-portrait-frame">
                 <img
                   src="./assets/images/sara-duterte-portrait.jpg"
-                  alt="Official Public Domain portrait of Sara Duterte with an archival Impeached stamp"
+                  alt="Official portrait of Vice President Sara Z. Duterte"
                   class="impeached-portrait-img"
                 />
-                <span class="impeached-stamp" aria-hidden="true">IMPEACHED</span>
               </div>
 
-              <h3 class="font-pixel text-lg sm:text-xl text-[#8c1d18] pt-1">
-                Merry Christmas :)
+              <p class="text-xs sm:text-sm text-[#2d2318] max-w-[28ch] leading-relaxed">
+                The Senate impeachment court reached its verdict on December 17, 2026.
+              </p>
+
+              <h3 class="font-pixel text-lg sm:text-xl text-[#8c1d18]">
+                Merry Christmas
               </h3>
             </div>
 
@@ -666,22 +878,22 @@
           <section class="sheet-face sheet-front" data-mobile-page="1" aria-label="Page 2: The House Vote">
             <div class="page-surface page-right-surface">
               <div class="page-header-row">
-                <span>Chapter I · House Vote</span>
+                <span>Chapter I · House of Representatives</span>
                 <span>May 11, 2026</span>
               </div>
 
               <div class="flex-1 space-y-3 py-2 overflow-y-auto">
                 <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
-                  The 257–25 Impeachment Vote
+                  The House Impeachment Vote
                 </h3>
                 <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
-                  Per <em>Inquirer</em> and <em>GMA News</em>, the House voted <strong>257–25</strong> (9 abstentions)—clearing the one-third threshold—to transmit four Articles of Impeachment:
+                  On <strong>May 11, 2026</strong>, the House of Representatives adopted House Resolution No. 989 by a vote of <strong>257 yes, 25 no, and 9 abstentions</strong>, impeaching Vice President Sara Duterte and transmitting four Articles of Impeachment to the Senate (per <em>PNA</em>, <em>GMA News</em>, and <em>Inquirer</em>):
                 </p>
                 <ul class="space-y-1.5 text-xs sm:text-[13px] text-[#2d2318] list-disc pl-4 leading-relaxed">
-                  <li><strong>Article I:</strong> Alleged misuse of ₱612.5M in OVP &amp; DepEd confidential funds.</li>
-                  <li><strong>Article II:</strong> Alleged unexplained wealth &amp; 2022–2024 SALN discrepancies.</li>
-                  <li><strong>Article III:</strong> Alleged DepEd bribery &amp; procurement irregularities.</li>
-                  <li><strong>Article IV:</strong> Alleged grave threats against national officials.</li>
+                  <li><strong>Article I:</strong> Alleged misuse of ₱612.5 million in OVP and DepEd confidential funds.</li>
+                  <li><strong>Article II:</strong> Alleged unexplained wealth, incomplete 2022–2024 SALN disclosures, and alleged failure to divest business interests.</li>
+                  <li><strong>Article III:</strong> Alleged bribery and procurement irregularities at DepEd.</li>
+                  <li><strong>Article IV:</strong> Alleged threats directed against national officials.</li>
                 </ul>
               </div>
 
@@ -692,25 +904,32 @@
           </section>
 
           <!-- Sheet 1 Back: Page 3 -->
-          <section class="sheet-face sheet-back" data-mobile-page="2" aria-label="Page 3: Senate Trial and Verdict">
+          <section class="sheet-face sheet-back" data-mobile-page="2" aria-label="Page 3: The Senate Verdict">
             <div class="page-surface page-left-surface">
               <div class="page-header-row">
-                <span>Chapter II · Senate Trial</span>
-                <span>July – Dec 17, 2026</span>
+                <span>Chapter II · Senate Impeachment Court</span>
+                <span>May 18 – Dec 17, 2026</span>
               </div>
 
-              <div class="flex-1 space-y-3 py-2 overflow-y-auto">
-                <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
-                  Historic 15–5 Verdict
-                </h3>
-                <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
-                  Reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court on <strong>July 6, 2026</strong>, with Senate President Francis Escudero presiding, as prosecutors focused on Articles I, II, and IV.
+              <div class="flex-1 space-y-2.5 py-1.5 overflow-y-auto">
+                <div class="flex flex-wrap items-baseline justify-between gap-1">
+                  <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
+                    The Senate Verdict
+                  </h3>
+                  <span id="verdict-as-of" class="font-mono text-[10px] text-[#7a4f16]">
+                    As of Dec 17, 2026
+                  </span>
+                </div>
+
+                <p class="text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                  The Senate impeachment court convened on <strong>May 18, 2026</strong>, with trial proceedings running from <strong>July 6 to December 17, 2026</strong>, under Presiding Officer Senator Francis &ldquo;Chiz&rdquo; Escudero (per <em>GMA News</em> and <em>Inquirer</em>).
                 </p>
-                <div class="book-callout">
-                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#8c1d18] mb-1">December 17 Decision</p>
-                  <p class="text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
-                    Per <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, <strong>15 of 20</strong> eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (surpassing the 14-vote two-thirds requirement), removing her from office with perpetual disqualification.
-                  </p>
+
+                <!-- Populated from editable VERDICT_RECORD in src/main.js -->
+                <div id="verdict-record-box" class="book-callout space-y-1.5 text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                  <p><strong id="verdict-outcome-text">Convicted and removed from office</strong> under Article II, with perpetual disqualification from holding public office.</p>
+                  <p><strong>Vote tally:</strong> <span id="verdict-tally-text">15 guilty, 4 not guilty, 1 abstention</span> <span id="verdict-abstain-note" class="text-[11px] text-[#5c4934]"></span></p>
+                  <p><strong>Threshold:</strong> <span id="verdict-threshold-text">14 votes required (two-thirds of the 20 participating senator-judges out of the 24-member Senate, with 4 senators unable to participate).</span></p>
                 </div>
               </div>
 
@@ -731,19 +950,31 @@
                 <span>Dec 16 – 17, 2026</span>
               </div>
 
-              <div class="flex-1 space-y-3 py-2 overflow-y-auto">
+              <div class="flex-1 space-y-2.5 py-1.5 overflow-y-auto">
                 <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
-                  The Defense&rsquo;s Stand
+                  The Defense Position
                 </h3>
-                <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
-                  During testimony, Vice President Duterte denied wrongdoing and rejected the financial analysis presented against her, per <em>Inquirer</em>. Lead defense counsel <strong>Sheila Sison</strong> argued in closing that the complaint relied on speculation (<em>&ldquo;haka-haka&rdquo;</em>).
+                <p class="text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                  The defense maintains Sara Duterte&rsquo;s innocence and rejected the financial analysis presented during the trial (per <em>Inquirer</em>).
                 </p>
-                <blockquote class="border-l-4 border-[#9b6f00] pl-3 py-1 text-xs sm:text-[13px] italic text-[#3a2d1f] leading-relaxed">
-                  &ldquo;We should ask everyone to stay calm because we really have to respect our institutions regardless if we agree or disagree on certain things.&rdquo;
-                  <span class="block not-italic font-mono text-[10px] text-[#7a4f16] mt-1">
-                    — Defense lawyer Michael Poa, via The Guardian
-                  </span>
-                </blockquote>
+
+                <div class="space-y-1">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#7a4f16]">
+                    Atty. Sheila Sison · Lead Defense Counsel (Closing, Dec 16 — via Business Times / Inquirer)
+                  </p>
+                  <blockquote class="border-l-4 border-[#9b6f00] pl-3 py-0.5 text-xs italic text-[#3a2d1f] leading-relaxed">
+                    &ldquo;It was built on layers and layers of assumptions stacked one after the other until the bloated figures reached a number shocking enough for a sound bite and a headline.&rdquo;
+                  </blockquote>
+                </div>
+
+                <div class="space-y-1">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#7a4f16]">
+                    Atty. Michael Poa · Defense Lawyer (Post-Verdict, Dec 17 — via The Guardian)
+                  </p>
+                  <blockquote class="border-l-4 border-[#9b6f00] pl-3 py-0.5 text-xs italic text-[#3a2d1f] leading-relaxed">
+                    &ldquo;We should ask everyone to stay calm, because we really have to respect our institutions regardless if we agree or disagree on certain things.&rdquo;
+                  </blockquote>
+                </div>
               </div>
 
               <div class="page-footer-row justify-end">
@@ -753,26 +984,26 @@
           </section>
 
           <!-- Sheet 2 Back: Page 5 -->
-          <section class="sheet-face sheet-back" data-mobile-page="4" aria-label="Page 5: Archival Credits">
+          <section class="sheet-face sheet-back" data-mobile-page="4" aria-label="Page 5: Sources and Attributions">
             <div class="page-surface page-left-surface">
               <div class="page-header-row">
                 <span>Archival Record</span>
-                <span>Credits &amp; Licenses</span>
+                <span>Sources &amp; Licenses</span>
               </div>
 
-              <div class="flex-1 flex flex-col justify-center space-y-3 py-2">
+              <div class="flex-1 flex flex-col justify-center space-y-2.5 py-1 overflow-y-auto">
                 <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
                   Sources &amp; Attributions
                 </h3>
-                <ul class="space-y-2 text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                <ul class="space-y-2 text-[11px] sm:text-xs text-[#2d2318] leading-relaxed">
                   <li>
-                    <strong>Reporting:</strong> Philippine Daily Inquirer, GMA News, Manila Bulletin, Philippine News Agency (PNA), and The Guardian.
+                    <strong>Reporting:</strong> ABS-CBN News, Philippine Daily Inquirer, GMA News, Philippine News Agency (PNA), Manila Bulletin, CNN, Business Times, and The Guardian.
                   </li>
                   <li>
-                    <strong>Portrait:</strong> Office of the Vice President of the Philippines (Public Domain, via Wikimedia Commons).
+                    <strong>Portrait (Wikimedia Commons):</strong> <em>Vice President Sara Z. Duterte Official Photo</em> (2022-07-23). Author: <strong>Office of the Vice President of the Philippines</strong> (source: <code>ovp.gov.ph/biography</code>, extracted from <code>Vice President Sara Duterte.jpg</code>). License: <strong>Public domain</strong> (<code>PD-PhilippinesGov</code>, RA 8293 Sec. 176; subject to Wikimedia <code>personal rights</code> notice).
                   </li>
                   <li>
-                    <strong>Page-Flip Audio SFX:</strong> <em>RPG Audio</em> (<code>bookOpen</code>, <code>bookFlip1–3</code>, <code>bookClose</code>) by <strong>Kenney</strong> (<code>kenney.nl</code>, CC0 1.0 Public Domain).
+                    <strong>Page-Flip SFX:</strong> <em>RPG Audio</em> (<code>bookOpen</code>, <code>bookFlip1–3</code>, <code>bookClose</code>) by <strong>Kenney</strong> (<code>kenney.nl</code>, CC0 1.0 Universal).
                   </li>
                 </ul>
               </div>
@@ -785,8 +1016,8 @@
         </div>
       </div>
 
-      <!-- Clean Navigation Hint Beneath the Book -->
-      <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs font-mono text-cream-200 text-center">
+      <!-- Clean Navigation Hint With Safe Margin Below Hardcover Board -->
+      <div class="book-hint-bar mt-7 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs font-mono text-cream-200 text-center">
         <span id="book-page-indicator" class="text-parol-warm tracking-wide">
           Pages 1–2 / 6
         </span>
