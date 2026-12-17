@@ -1014,6 +1014,8 @@ html[data-guides="off"] .placeholder-meta {
 
 .volume-slider {
   accent-color: var(--accent);
+  width: 100%;
+  min-width: 0;
   height: 4px;
   cursor: pointer;
 }
@@ -1071,6 +1073,8 @@ html[data-guides="off"] .placeholder-meta {
   height: 510px;
   perspective: 2200px;
   transform-style: preserve-3d;
+  cursor: pointer;
+  user-select: none;
 }
 
 /* Deep Crimson Leather Binding Under the Pages */

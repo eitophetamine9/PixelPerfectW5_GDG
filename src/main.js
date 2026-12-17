@@ -113,8 +113,6 @@
     const openBook = document.getElementById("open-book");
     const starTrigger = document.getElementById("star-trigger");
     const closeBtn = document.getElementById("star-modal-close");
-    const prevBtn = document.getElementById("book-prev-btn");
-    const nextBtn = document.getElementById("book-next-btn");
     const indicator = document.getElementById("book-page-indicator");
     const sheets = [
       document.getElementById("book-sheet-1"),
@@ -186,24 +184,10 @@
       if (isMobileBook()) {
         const total = mobilePages.length;
         if (indicator) indicator.textContent = `Page ${mobilePage + 1} / ${total}`;
-        if (prevBtn) prevBtn.disabled = mobilePage === 0;
-        if (nextBtn) {
-          const isLast = mobilePage === total - 1;
-          nextBtn.disabled = isLast;
-          const span = nextBtn.querySelector("span");
-          if (span) span.textContent = isLast ? "Finis" : "Flip Page";
-        }
       } else {
         const leftNum = desktopSpread * 2 + 1;
         const rightNum = leftNum + 1;
         if (indicator) indicator.textContent = `Pages ${leftNum}–${rightNum} / 6`;
-        if (prevBtn) prevBtn.disabled = desktopSpread === 0;
-        if (nextBtn) {
-          const isLast = desktopSpread === sheets.length;
-          nextBtn.disabled = isLast;
-          const span = nextBtn.querySelector("span");
-          if (span) span.textContent = isLast ? "Finis" : "Flip Page";
-        }
       }
     };
 
@@ -266,9 +250,7 @@
 
       requestAnimationFrame(() => {
         modal.classList.add("is-open");
-        if (nextBtn && !nextBtn.disabled) {
-          nextBtn.focus();
-        } else if (closeBtn) {
+        if (closeBtn) {
           closeBtn.focus();
         }
       });
@@ -293,28 +275,8 @@
     if (closeBtn) {
       closeBtn.addEventListener("click", closeModal);
     }
-    if (prevBtn) {
-      prevBtn.addEventListener("click", flipBackward);
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", flipForward);
-    }
 
-    // Inline page corner buttons + clicking left/right halves of the physical book
-    openBook.querySelectorAll("[data-book-action='next']").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        flipForward();
-      });
-    });
-
-    openBook.querySelectorAll("[data-book-action='prev']").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        flipBackward();
-      });
-    });
-
+    // Clicking right half flips forward, left half flips backward
     openBook.addEventListener("click", (event) => {
       if (event.target.closest("button, a")) return;
       const rect = openBook.getBoundingClientRect();

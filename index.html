@@ -537,7 +537,7 @@
         </span>
       </div>
 
-      <div class="flex items-center gap-2 flex-1 max-w-[9.5rem]">
+      <div class="flex items-center gap-1.5 flex-1 min-w-0 max-w-[9.5rem]">
         <button
           type="button"
           id="audio-mute-btn"
@@ -567,7 +567,7 @@
           max="100"
           value="45"
           aria-label="Music volume"
-          class="volume-slider flex-1"
+          class="volume-slider flex-1 w-full min-w-0"
         />
       </div>
     </div>
@@ -627,7 +627,6 @@
 
             <div class="page-footer-row">
               <span class="font-mono text-[10px] text-[#7a4f16]">Page 1</span>
-              <span class="font-mono text-[10px] text-[#7a4f16] hidden md:inline">Click right page to flip &rarr;</span>
             </div>
           </div>
         </section>
@@ -655,8 +654,7 @@
               </h3>
             </div>
 
-            <div class="page-footer-row">
-              <span class="font-mono text-[10px] text-[#7a4f16]">Finis</span>
+            <div class="page-footer-row justify-end">
               <span class="font-mono text-[10px] text-[#7a4f16]">Page 6</span>
             </div>
           </div>
@@ -687,10 +685,7 @@
                 </ul>
               </div>
 
-              <div class="page-footer-row">
-                <button type="button" class="page-corner-hint" data-book-action="next">
-                  <span>Turn Page &rarr;</span>
-                </button>
+              <div class="page-footer-row justify-end">
                 <span class="font-mono text-[10px] text-[#7a4f16]">Page 2</span>
               </div>
             </div>
@@ -721,9 +716,6 @@
 
               <div class="page-footer-row">
                 <span class="font-mono text-[10px] text-[#7a4f16]">Page 3</span>
-                <button type="button" class="page-corner-hint" data-book-action="prev">
-                  <span>&larr; Prev Page</span>
-                </button>
               </div>
             </div>
           </section>
@@ -754,10 +746,7 @@
                 </blockquote>
               </div>
 
-              <div class="page-footer-row">
-                <button type="button" class="page-corner-hint" data-book-action="next">
-                  <span>Final Page &rarr;</span>
-                </button>
+              <div class="page-footer-row justify-end">
                 <span class="font-mono text-[10px] text-[#7a4f16]">Page 4</span>
               </div>
             </div>
@@ -790,36 +779,21 @@
 
               <div class="page-footer-row">
                 <span class="font-mono text-[10px] text-[#7a4f16]">Page 5</span>
-                <button type="button" class="page-corner-hint" data-book-action="prev">
-                  <span>&larr; Prev Page</span>
-                </button>
               </div>
             </div>
           </section>
         </div>
       </div>
 
-      <!-- Subtle Floating Turn Controls Beneath the Book (No Box Border) -->
-      <div class="mt-4 flex items-center justify-center gap-4 text-xs font-mono text-cream-200">
-        <button type="button" id="book-prev-btn" class="book-nav-pill focus-ring" disabled>
-          <!-- Lucide: chevron-left (ISC License) -->
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>Prev</span>
-        </button>
-
+      <!-- Clean Navigation Hint Beneath the Book -->
+      <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs font-mono text-cream-200 text-center">
         <span id="book-page-indicator" class="text-parol-warm tracking-wide">
           Pages 1–2 / 6
         </span>
-
-        <button type="button" id="book-next-btn" class="book-nav-pill book-nav-pill-gold focus-ring">
-          <span>Flip Page</span>
-          <!-- Lucide: chevron-right (ISC License) -->
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+        <span class="hidden sm:inline text-cream-300" aria-hidden="true">·</span>
+        <span class="text-cream-200">
+          Click right page for next, left page for previous
+        </span>
       </div>
     </div>
   </div>
