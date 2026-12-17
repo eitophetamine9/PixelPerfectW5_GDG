@@ -23,7 +23,7 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 ### Icons (Free to Use)
 | Asset | Source | License |
 | :--- | :--- | :--- |
-| Miniplayer & Book Navigation SVG Icons (`play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`) | [Lucide Icons](https://lucide.dev/) | ISC License |
+| Miniplayer & Book Navigation SVG Icons (`play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `x`) | [Lucide Icons](https://lucide.dev/) | ISC License |
 
 ### Typography (Google Fonts)
 
@@ -60,6 +60,14 @@ All four bundled Christmas BGM tracks in `assets/audio/` are composed/arranged b
    > `http://creativecommons.org/licenses/by/4.0/`
 
 *(A built-in original Web Audio API chiptune loop also exists in `src/main.js` as a graceful fallback if audio files are unavailable offline.)*
+
+### Paper Page-Flip Sound Effects (CC0 1.0 Public Domain)
+All five recorded book & paper page-flipping sound effects in `assets/audio/sfx/` are from **Kenney — RPG Audio** ([kenney.nl/assets/rpg-audio](https://kenney.nl/assets/rpg-audio), retrieved via `gamesounds.xyz`) and dedicated to the Public Domain under **CC0 1.0 Universal**:
+- `assets/audio/sfx/bookOpen.ogg`
+- `assets/audio/sfx/bookFlip1.ogg`
+- `assets/audio/sfx/bookFlip2.ogg`
+- `assets/audio/sfx/bookFlip3.ogg`
+- `assets/audio/sfx/bookClose.ogg`
 
 ---
 
