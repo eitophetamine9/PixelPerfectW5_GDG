@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<!--
+  GDG x Christmas — Pixel Perfect Week 5 (GDGoC-CITU)
+  AI Tool Disclosure: Gemini & Google Antigravity were used for coding assistance only.
+  Visual Assets: All pixel art sprites in assets/sprites/ are hand-drawn originals (no AI-generated assets).
+  Audio & Fonts: Licensed free-to-use sources documented in CREDITS.md and the page footer.
+-->
+<html lang="en" data-theme="gold" data-lights="on" data-guides="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="GDG x Christmas — A cozy pixel-art holiday tribute featuring warm lights, a glowing Christmas tree, family gathering around gifts, and community wishes for Pixel Perfect Week 5."
+  />
+  <meta name="theme-color" content="#070d12" />
+  <title>GDG × Christmas — Warm Lights, Cozy Nights</title>
+
+  <!-- Google Fonts (SIL Open Font License 1.1) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Compiled static Tailwind CSS + custom animations -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-midnight-950 text-cream-100 font-sans antialiased selection:bg-parol-gold selection:text-midnight-950">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Ambient Night Sky & Gentle Snow Layer (Pure CSS, Reduced-Motion Safe) -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-stars"></div>
+    <div class="snow-layer snow-far"></div>
+    <div class="snow-layer snow-near"></div>
+  </div>
+
+  <!-- Top GDG 4-Color Fairy Lights Garland (Pure CSS) -->
+  <div class="garland-bar" aria-hidden="true">
+    <div class="garland-wire"></div>
+    <ul class="garland-bulbs">
+      <li class="bulb bulb-blue"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-yellow"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-blue"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-yellow"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-blue"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-yellow"></li>
+      <li class="bulb bulb-green"></li>
+      <li class="bulb bulb-blue"></li>
+      <li class="bulb bulb-red"></li>
+      <li class="bulb bulb-yellow"></li>
+      <li class="bulb bulb-green"></li>
+    </ul>
+  </div>
+
+  <!-- Site Navigation -->
+  <header class="site-header sticky top-0 z-40 border-b border-white/10 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#scene" class="inline-flex items-center gap-3 min-h-[44px] group focus-ring">
+        <span class="gdg-pixel-mark" aria-hidden="true">
+          <span class="bg-gdg-blue"></span>
+          <span class="bg-gdg-red"></span>
+          <span class="bg-gdg-yellow"></span>
+          <span class="bg-gdg-green"></span>
+        </span>
+        <span class="font-pixel text-sm sm:text-base tracking-wide text-cream-100 group-hover:text-parol-warm transition-colors">
+          GDG × Christmas
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="#scene" class="nav-link">The Tree</a>
+        <a href="#traditions" class="nav-link">Gathering</a>
+        <a href="#wish-wall" class="nav-link">Wish Wall</a>
+        <a href="#credits" class="nav-link">Credits</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="lights-toggle"
+          class="btn-secondary min-h-[44px] px-3.5 text-xs sm:text-sm"
+          aria-pressed="true"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="lights-toggle-label">Lights: ON</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="md:hidden btn-secondary min-h-[44px] min-w-[44px] px-3 text-xs"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      id="mobile-nav"
+      aria-label="Mobile navigation"
+      class="hidden md:hidden border-t border-white/10 bg-midnight-950/95 px-5 py-3"
+    >
+      <div class="flex flex-col gap-1">
+        <a href="#scene" class="mobile-nav-link">The Tree</a>
+        <a href="#traditions" class="mobile-nav-link">Gathering</a>
+        <a href="#wish-wall" class="mobile-nav-link">Wish Wall</a>
+        <a href="#credits" class="mobile-nav-link">Credits</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="relative z-10">
+    <!-- SECTION 1: HERO & INTERACTIVE PIXEL TREE STAGE -->
+    <section id="scene" class="hero-section min-h-[calc(100vh-5rem)] flex items-center py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Editorial Copy Column -->
+          <div class="lg:col-span-5 space-y-6 hero-enter">
+            <p class="inline-flex items-center gap-2.5 font-mono text-xs tracking-wider uppercase text-parol-warm">
+              <span class="inline-block w-2 h-2 bg-parol-gold"></span>
+              Pixel Perfect Week 5 · GDGoC-CITU
+            </p>
+
+            <h1 class="font-pixel text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.15] text-cream-100">
+              Warm Lights,<br />
+              <span class="text-parol-warm">Cozy Nights.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream-200 leading-relaxed max-w-prose">
+              Capiz parols glowing along quiet streets, gifts stacked beneath a lit pine tree, and a family of four unwrapping the night together. Click the star at the top of the tree to uncover December 2026&rsquo;s headline story.
+            </p>
+
+            <!-- Glow Mode Selector -->
+            <div class="space-y-2.5 pt-1">
+              <span class="block font-mono text-xs uppercase tracking-wider text-cream-300">
+                Room Glow Mood
+              </span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Choose room glow theme">
+                <button type="button" class="theme-pill is-active" data-theme-choice="gold" aria-pressed="true">
+                  Parol Gold
+                </button>
+                <button type="button" class="theme-pill" data-theme-choice="simbang-gabi" aria-pressed="false">
+                  Simbang Gabi
+                </button>
+                <button type="button" class="theme-pill" data-theme-choice="gdg" aria-pressed="false">
+                  GDG Night
+                </button>
+              </div>
+            </div>
+
+            <!-- Primary & Secondary Hero Actions -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" id="hero-star-btn" class="btn-primary min-h-[46px] px-5">
+                Inspect the Tree Star
+              </button>
+              <a href="#wish-wall" class="btn-secondary min-h-[46px] px-5">
+                Pin a Holiday Wish
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Pixel Art Stage Column -->
+          <div class="lg:col-span-7 hero-enter hero-enter-delay">
+            <div class="scene-stage pixel-frame relative overflow-hidden">
+              <!-- Stage Controls Bar -->
+              <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-midnight-950/75 text-xs font-mono">
+                <span class="text-cream-200 truncate">LIVING ROOM · DEC 17, 2026</span>
+                <button
+                  type="button"
+                  id="guides-toggle"
+                  class="text-parol-warm hover:text-cream-100 underline underline-offset-4 min-h-[36px] px-1.5 transition-colors focus-ring"
+                  aria-pressed="true"
+                >
+                  Asset Guides: ON
+                </button>
+              </div>
+
+              <!-- Cozy Room & Layered Sprites Stage -->
+              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-8 pb-6 sm:pt-10 sm:pb-8">
+                <!-- Background Cozy Window (Pure CSS) -->
+                <div class="room-window" aria-hidden="true">
+                  <div class="window-pane"></div>
+                  <div class="window-pane"></div>
+                  <div class="window-pane"></div>
+                  <div class="window-pane"></div>
+                </div>
+
+                <!-- Warm Radial Tree Aura -->
+                <div class="tree-aura" aria-hidden="true"></div>
+
+                <!-- Modular Layered Pixel Scene -->
+                <div class="scene-assembly relative flex flex-col items-center">
+                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> 96x96 display) -->
+                  <button
+                    type="button"
+                    id="star-trigger"
+                    class="star-button group relative z-30 focus-ring"
+                    aria-haspopup="dialog"
+                    aria-controls="star-modal"
+                    aria-label="Click the Christmas tree star to open the December 2026 impeachment briefing"
+                  >
+                    <span class="star-halo" aria-hidden="true"></span>
+                    <span class="sprite-slot sprite-star" data-sprite-slot="tree-star">
+                      <img
+                        src="./assets/sprites/tree-star.gif"
+                        alt="Glowing pixel star on top of the Christmas tree"
+                        width="48"
+                        height="48"
+                        class="pixel-art sprite-img"
+                      />
+                      <span class="sprite-placeholder" aria-hidden="true">
+                        <span class="placeholder-glyph star-glyph">★</span>
+                        <span class="placeholder-meta">tree-star.gif<br />48×48</span>
+                      </span>
+                    </span>
+                    <span class="star-cue" aria-hidden="true">Click Star</span>
+                  </button>
+
+                  <!-- 2. BIG CHRISTMAS TREE (160x220 native -> scaled cleanly) -->
+                  <div class="tree-wrapper relative z-10 -mt-5">
+                    <div class="sprite-slot sprite-tree" data-sprite-slot="christmas-tree">
+                      <img
+                        src="./assets/sprites/christmas-tree.gif"
+                        alt="Big pixel-art Christmas tree decorated with warm twinkling lights"
+                        width="160"
+                        height="220"
+                        class="pixel-art sprite-img"
+                      />
+                      <div class="sprite-placeholder tree-placeholder" aria-hidden="true">
+                        <div class="css-tree-silhouette">
+                          <span class="tree-tier tier-1"></span>
+                          <span class="tree-tier tier-2"></span>
+                          <span class="tree-tier tier-3"></span>
+                          <span class="tree-trunk"></span>
+                        </div>
+                        <span class="placeholder-meta">christmas-tree.gif · 160×220</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3 & 4. BASE ROW: GIFTS UNDER TREE + FAMILY OF 4 OPENING GIFTS -->
+                  <div class="scene-foreground relative z-20 -mt-10 sm:-mt-12 w-full flex flex-col sm:flex-row items-center sm:items-end justify-center gap-3 sm:gap-4">
+                    <!-- Gifts Under the Tree (128x48 native) -->
+                    <div class="gifts-wrapper hover-lift">
+                      <div class="sprite-slot sprite-gifts" data-sprite-slot="gifts-pile">
+                        <img
+                          src="./assets/sprites/gifts-pile.png"
+                          alt="Wrapped Christmas gifts piled under the tree"
+                          width="128"
+                          height="48"
+                          class="pixel-art sprite-img"
+                        />
+                        <div class="sprite-placeholder gifts-placeholder" aria-hidden="true">
+                          <div class="css-gifts-row">
+                            <span class="mini-gift gift-red"></span>
+                            <span class="mini-gift gift-blue"></span>
+                            <span class="mini-gift gift-gold"></span>
+                            <span class="mini-gift gift-green"></span>
+                          </div>
+                          <span class="placeholder-meta">gifts-pile.png · 128×48</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Family of 4 Opening Gifts (160x96 native) -->
+                    <div class="family-wrapper">
+                      <div class="sprite-slot sprite-family" data-sprite-slot="family-opening-gifts">
+                        <img
+                          src="./assets/sprites/family-opening-gifts.gif"
+                          alt="Animated pixel art of a family of four opening Christmas gifts together under the tree"
+                          width="160"
+                          height="96"
+                          class="pixel-art sprite-img"
+                        />
+                        <div class="sprite-placeholder family-placeholder" aria-hidden="true">
+                          <div class="css-family-row">
+                            <span class="mini-person p-tall"></span>
+                            <span class="mini-person p-tall"></span>
+                            <span class="mini-person p-kid"></span>
+                            <span class="mini-person p-kid"></span>
+                          </div>
+                          <span class="placeholder-meta">family-opening-gifts.gif · 160×96</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Cozy Wooden Floor Strip -->
+                <div class="room-floor" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GATHERING TOGETHER STORY -->
+    <section id="traditions" class="py-20 sm:py-28 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-item">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-3">
+              <!-- Optional GDG Ornament Sprite Slot (32x32) -->
+              <span class="sprite-slot sprite-ornament" data-sprite-slot="gdg-ornament">
+                <img
+                  src="./assets/sprites/gdg-ornament.gif"
+                  alt=""
+                  width="32"
+                  height="32"
+                  class="pixel-art sprite-img"
+                />
+                <span class="sprite-placeholder ornament-placeholder" aria-hidden="true">
+                  <span class="ornament-dot"></span>
+                </span>
+              </span>
+              <span class="font-mono text-xs uppercase tracking-wider text-parol-warm">
+                Spirit of the Season
+              </span>
+            </div>
+            <h2 class="font-pixel text-2xl sm:text-3xl text-cream-100">
+              What Makes December Feel Like Home
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-cream-300 max-w-md leading-relaxed">
+            Built for Pixel Perfect Week 5 with hand-drawn pixel sprites, compiled Tailwind CSS, and zero AI-generated artwork.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item">
+            <div class="card-tag font-mono text-xs text-parol-warm">01 · WARM LIGHTS</div>
+            <h3 class="font-pixel text-lg text-cream-100">Parols Along the Street</h3>
+            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
+              Before midnight arrives, glowing star lanterns and string bulbs turn every corner in Cebu into a warm neighborhood welcome.
+            </p>
+          </article>
+
+          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item reveal-delay-1">
+            <div class="card-tag font-mono text-xs text-gdg-green">02 · NOCHE BUENA</div>
+            <h3 class="font-pixel text-lg text-cream-100">Four Around the Tree</h3>
+            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
+              Steaming cups of tablea, ribbons pulled loose beneath the branches, and the rare quiet joy of having everyone in one room.
+            </p>
+          </article>
+
+          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item reveal-delay-2">
+            <div class="card-tag font-mono text-xs text-gdg-blue">03 · COMMUNITY</div>
+            <h3 class="font-pixel text-lg text-cream-100">GDGoC-CITU Finale</h3>
+            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
+              Five weeks of designing, shipping, and cheering each other on—closing out the series with pixel craft and shared stories.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE HOLIDAY WISH WALL -->
+    <section id="wish-wall" class="py-20 sm:py-28 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Wish Composer -->
+          <div class="lg:col-span-5 pixel-card p-6 sm:p-7 space-y-5 reveal-item">
+            <div class="space-y-2">
+              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
+                Community Lantern Board
+              </p>
+              <h2 class="font-pixel text-2xl text-cream-100">Pin a Holiday Wish</h2>
+              <p class="text-sm text-cream-300 leading-relaxed">
+                Leave a note for friends, family, or the GDGoC-CITU community. Saved right in your browser.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" aria-label="Quick holiday wish presets">
+              <button
+                type="button"
+                class="preset-chip"
+                data-wish-preset="Maayong Pasko, GDGoC-CITU! Wishing everyone cozy nights and clean deploys."
+              >
+                Maayong Pasko
+              </button>
+              <button
+                type="button"
+                class="preset-chip"
+                data-wish-preset="May every table be full this Noche Buena and every pixel line up on the first try."
+              >
+                Noche Buena
+              </button>
+              <button
+                type="button"
+                class="preset-chip"
+                data-wish-preset="Here is to building together again in 2027—stay warm and rest well!"
+              >
+                Cheers to 2027
+              </button>
+            </div>
+
+            <form id="wish-form" class="space-y-4" novalidate>
+              <div class="space-y-1.5">
+                <label for="wish-author" class="block font-mono text-xs uppercase text-cream-200">
+                  Your Name
+                </label>
+                <input
+                  id="wish-author"
+                  name="author"
+                  type="text"
+                  maxlength="32"
+                  placeholder="e.g., Erick from CIT-U"
+                  class="field-input"
+                  required
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="wish-message" class="block font-mono text-xs uppercase text-cream-200">
+                  Holiday Message
+                </label>
+                <textarea
+                  id="wish-message"
+                  name="message"
+                  rows="3"
+                  maxlength="160"
+                  placeholder="Write a warm holiday wish..."
+                  class="field-input resize-none"
+                  required
+                ></textarea>
+              </div>
+
+              <p id="wish-feedback" class="text-xs font-mono min-h-[1rem] text-parol-warm" role="status" aria-live="polite"></p>
+
+              <button type="submit" class="btn-primary w-full min-h-[46px]">
+                Hang Wish on the Wall
+              </button>
+            </form>
+          </div>
+
+          <!-- Pinned Wishes Grid -->
+          <div class="lg:col-span-7 space-y-4 reveal-item reveal-delay-1">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="font-pixel text-lg text-cream-100">Pinned Notes</h3>
+              <span id="wish-count" class="font-mono text-xs text-cream-300">3 wishes lit</span>
+            </div>
+            <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite">
+              <!-- Populated and persisted via src/main.js -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: LICENSING, AUDIO CREDITS & CONTEST AI DISCLOSURE -->
+  <footer id="credits" class="relative z-10 border-t border-white/10 bg-midnight-950/90 py-14 pb-28 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+        <div class="space-y-2.5">
+          <h2 class="font-pixel text-sm text-parol-warm">GDG × Christmas</h2>
+          <p class="text-cream-300 leading-relaxed">
+            Original static webpage entry for <strong class="text-cream-100">GDGoC-CITU Pixel Perfect Week 5</strong>. Built with semantic HTML, compiled Tailwind CSS, and vanilla JavaScript.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-pixel text-xs uppercase text-cream-100">Assets &amp; Licensing</h3>
+          <ul class="space-y-1.5 text-cream-300 leading-relaxed">
+            <li><strong class="text-cream-200">Pixel Sprites:</strong> Hand-drawn in Aseprite by the author (zero AI-generated visual assets).</li>
+            <li><strong class="text-cream-200">Fonts:</strong> Silkscreen, Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (SIL OFL 1.1).</li>
+            <li><strong class="text-cream-200">Audio:</strong> Built-in original Web Audio API chiptune synthesizer + licensed free-to-use holiday tracks documented in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-pixel text-xs uppercase text-cream-100">AI Tool Disclosure</h3>
+          <p class="text-cream-300 leading-relaxed">
+            Per contest rules, <strong class="text-cream-100">Gemini</strong> and <strong class="text-cream-100">Google Antigravity</strong> were used for <strong class="text-cream-100">coding assistance only</strong>. No AI tools were used to generate graphics, sprites, icons, or illustrations.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-cream-300">
+        <span>Pixel Perfect Week 5 · December 2026</span>
+        <span>Press Tab for keyboard navigation · Click the tree star for the December 17 briefing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPACT FLOATING BACKGROUND MUSIC PLAYER (3-TRACK SELECTOR) -->
+  <aside
+    id="music-player"
+    aria-label="Background holiday music player"
+    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[24rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3"
+  >
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        id="audio-play-btn"
+        class="btn-primary min-h-[44px] min-w-[44px] px-3 text-xs shrink-0"
+        aria-pressed="false"
+        aria-label="Play background holiday music"
+      >
+        Play
+      </button>
+
+      <div class="min-w-0 flex-1 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <label for="audio-track-select" class="font-mono text-[11px] uppercase tracking-wider text-parol-warm">
+            Holiday Radio
+          </label>
+          <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 truncate">
+            Ready · Opt-in
+          </span>
+        </div>
+
+        <select id="audio-track-select" class="track-select w-full text-xs">
+          <option value="0">1. A Perfect Christmas</option>
+          <option value="1">2. It's Beginning to Look a Lot Like Christmas</option>
+          <option value="2">3. Merry Christmas, Please Don't Call</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+      <label for="audio-volume" class="font-mono text-[11px] text-cream-300 shrink-0">Vol</label>
+      <input
+        id="audio-volume"
+        type="range"
+        min="0"
+        max="100"
+        value="45"
+        aria-label="Music volume"
+        class="volume-slider flex-1"
+      />
+      <button
+        type="button"
+        id="audio-mute-btn"
+        class="font-mono text-[11px] text-cream-200 hover:text-parol-warm min-h-[32px] px-2 transition-colors focus-ring"
+        aria-pressed="false"
+      >
+        Mute
+      </button>
+    </div>
+  </aside>
+
+  <!-- STAR CLICK POP-UP MODAL: IMPEACHMENT OF VICE PRESIDENT SARA DUTERTE -->
+  <div
+    id="star-modal"
+    class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="star-modal-title"
+    aria-describedby="star-modal-desc"
+  >
+    <div class="modal-panel pixel-frame bg-midnight-900 max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+        <div class="space-y-1.5">
+          <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
+            Tree Star Archive · Philippine Civic Briefing
+          </p>
+          <h2 id="star-modal-title" class="font-pixel text-xl sm:text-2xl text-cream-100 leading-snug">
+            Impeachment of Vice President Sara Duterte
+          </h2>
+        </div>
+
+        <button
+          type="button"
+          id="star-modal-close"
+          class="btn-secondary min-h-[44px] min-w-[44px] px-3 text-sm shrink-0"
+          aria-label="Close impeachment briefing modal"
+        >
+          Close
+        </button>
+      </div>
+
+      <p id="star-modal-desc" class="text-sm sm:text-base text-cream-200 leading-relaxed">
+        On <strong class="text-cream-100">December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, according to reporting from the <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>Philippine News Agency (PNA)</em>, and <em>The Guardian</em>.
+      </p>
+
+      <div class="space-y-3">
+        <h3 class="font-pixel text-xs uppercase tracking-wider text-parol-warm">Key Milestones</h3>
+        <ol class="space-y-3 text-sm text-cream-200 leading-relaxed">
+          <li class="modal-timeline-item">
+            <span class="font-mono text-xs text-parol-warm block">MAY 11, 2026 · HOUSE VOTE</span>
+            Per <em>Inquirer</em> and <em>GMA News</em>, the House of Representatives voted 257–25 (9 abstentions) to impeach Vice President Sara Duterte on four articles covering confidential funds, Statements of Assets, Liabilities, and Net Worth (SALNs) / unexplained wealth, Department of Education procurement, and alleged threats against national officials.
+          </li>
+          <li class="modal-timeline-item">
+            <span class="font-mono text-xs text-parol-warm block">JULY 6 – DECEMBER 2026 · SENATE TRIAL</span>
+            As reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court with Senate President Francis Escudero presiding, with prosecutors streamlining arguments around Articles I, II, and IV.
+          </li>
+          <li class="modal-timeline-item">
+            <span class="font-mono text-xs text-parol-warm block">DECEMBER 17, 2026 · VERDICT</span>
+            According to <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, 15 of 20 eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (unexplained wealth)—exceeding the 14-vote two-thirds threshold—resulting in removal from office and permanent disqualification from public office.
+          </li>
+        </ol>
+      </div>
+
+      <div class="rounded-none border border-white/10 bg-midnight-950/70 p-4 space-y-2 text-sm text-cream-200 leading-relaxed">
+        <h3 class="font-pixel text-xs uppercase tracking-wider text-cream-100">Defense &amp; Response</h3>
+        <p>
+          During trial testimony, Vice President Duterte denied wrongdoing and rejected the financial analysis presented against her, per <em>Inquirer</em>. In closing arguments, lead defense counsel Sheila Sison described the complaint as built on speculation (<em>&ldquo;haka-haka&rdquo;</em>) rather than verifiable proof. Following the verdict, defense spokesperson Michael Poa told reporters (as quoted by <em>The Guardian</em>) that Duterte&rsquo;s camp would respect the tribunal&rsquo;s decision and urged the public to remain calm and respect democratic institutions.
+        </p>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-cream-300">
+        <span>Sources: Philippine Daily Inquirer · GMA News · Manila Bulletin · PNA · The Guardian</span>
+        <button type="button" id="star-modal-done" class="btn-primary min-h-[42px] px-4 text-xs">
+          Back to the Tree
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./src/main.js" defer></script>
+</body>
+</html>
