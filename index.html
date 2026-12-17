@@ -415,7 +415,7 @@
             <li><strong class="text-cream-200">Book Portrait &amp; UI:</strong> Official Public Domain portrait by the Office of the Vice President of the Philippines via <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>; book layout &amp; stamp styled in pure CSS.</li>
             <li><strong class="text-cream-200">Fonts:</strong> Silkscreen, Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (SIL OFL 1.1).</li>
             <li><strong class="text-cream-200">Icons:</strong> Miniplayer &amp; book navigation icons from <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Lucide Icons</a> (ISC License).</li>
-            <li><strong class="text-cream-200">Audio:</strong> 4 free-to-use Christmas tracks by Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">incompetech.com</a>, CC BY 4.0); full attributions in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
+            <li><strong class="text-cream-200">Audio &amp; SFX:</strong> 4 free-to-use Christmas tracks by Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">incompetech.com</a>, CC BY 4.0) &amp; paper page-flip SFX from <a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Kenney RPG Audio</a> (CC0 1.0); full credits in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
           </ul>
         </div>
 
@@ -573,7 +573,7 @@
     </div>
   </aside>
 
-  <!-- STAR CLICK POP-UP: INTERACTIVE IMPEACHMENT CHRONICLE BOOK -->
+  <!-- STAR CLICK POP-UP: BORDERLESS 3D HARDCOVER FLIP-BOOK -->
   <div
     id="star-modal"
     class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
@@ -581,150 +581,66 @@
     aria-modal="true"
     aria-labelledby="star-modal-title"
   >
-    <div class="book-shell pixel-frame max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-      <!-- Hardcover Book Header -->
-      <div class="book-header flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10">
-        <div class="min-w-0">
-          <p class="font-mono text-[10px] uppercase tracking-wider text-parol-warm">
-            Tree Star Archive · Interactive Chronicle
-          </p>
-          <h2 id="star-modal-title" class="font-pixel text-sm sm:text-base text-cream-100 truncate">
-            The December 2026 Impeachment Book
-          </h2>
-        </div>
+    <div class="book-scene relative w-full max-w-[900px] flex flex-col items-center">
+      <!-- Floating Close Button Outside the Book (No Modal Frame) -->
+      <button
+        type="button"
+        id="star-modal-close"
+        class="book-close-btn focus-ring"
+        aria-label="Close the impeachment book"
+        title="Close book (Esc)"
+      >
+        <!-- Lucide: x (ISC License) -->
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        <span>Close Book</span>
+      </button>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <span id="book-page-indicator" class="font-mono text-xs text-parol-warm px-2 py-1 bg-midnight-950/70 border border-white/10">
-            Page 1 / 5
-          </span>
-          <button
-            type="button"
-            id="star-modal-close"
-            class="btn-secondary min-h-[40px] px-3 text-xs"
-            aria-label="Close impeachment book"
-          >
-            Close
-          </button>
-        </div>
-      </div>
+      <!-- Physical Open Hardcover Book (3D Double-Sided Flipping Spreads) -->
+      <div id="open-book" class="hardcover-book" data-spread="0">
+        <!-- Leather Hardcover Binding & Paper Stack Edges -->
+        <div class="book-cover-board" aria-hidden="true"></div>
+        <div class="book-spine-crease" aria-hidden="true"></div>
 
-      <!-- Interactive Parchment Book Page Viewport -->
-      <div class="book-stage flex-1 overflow-y-auto p-4 sm:p-6">
-        <div id="book-page-frame" class="book-paper relative">
-          <div class="book-spine-shadow" aria-hidden="true"></div>
+        <!-- BASE LEFT PAGE: PAGE 1 (COVER / PREFACE) -->
+        <section class="book-half book-base-left" data-mobile-page="0" aria-label="Page 1: Preface">
+          <div class="page-surface page-left-surface">
+            <div class="page-header-row">
+              <span>Tree Star Chronicle</span>
+              <span>Dec 17, 2026</span>
+            </div>
 
-          <!-- PAGE 1: COVER / OVERVIEW -->
-          <article class="book-page" data-book-page="0">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
-                <span>Chapter 0 · Preface</span>
-                <span>December 17, 2026</span>
-              </div>
-
-              <h3 class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
+            <div class="flex-1 flex flex-col justify-center space-y-4 py-2">
+              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8c1d18]">
+                Philippine Civic Archive
+              </p>
+              <h2 id="star-modal-title" class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
                 Impeachment of Vice President Sara Duterte
-              </h3>
-
-              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
-                On <strong>December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, according to reporting from the <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>Philippine News Agency (PNA)</em>, and <em>The Guardian</em>.
+              </h2>
+              <div class="w-16 h-[2px] bg-[#9b6f00]"></div>
+              <p class="text-sm text-[#2d2318] leading-relaxed">
+                On <strong>December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, per <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>.
               </p>
-
-              <div class="book-callout">
-                <p class="font-mono text-xs uppercase tracking-wider text-[#7a4f16] mb-1">How to Read</p>
-                <p class="text-xs sm:text-sm text-[#3a2d1f] leading-relaxed">
-                  Turn the pages below (or press your <strong>Left / Right arrow keys</strong>) to walk through the House vote, the Senate trial, the defense response, and the final holiday page.
-                </p>
-              </div>
             </div>
-          </article>
 
-          <!-- PAGE 2: THE HOUSE VOTE -->
-          <article class="book-page hidden" data-book-page="1">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
-                <span>Chapter I · House of Representatives</span>
-                <span>May 11, 2026</span>
-              </div>
-
-              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
-                The 257–25 Impeachment Vote
-              </h3>
-
-              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
-                Per <em>Philippine Daily Inquirer</em> and <em>GMA News</em>, the House of Representatives voted <strong>257 &ldquo;yes&rdquo;</strong>, 25 &ldquo;no&rdquo;, and 9 abstentions—surpassing the one-third constitutional threshold—to transmit four Articles of Impeachment to the Senate:
-              </p>
-
-              <ul class="space-y-2 text-sm text-[#2d2318] list-disc pl-5 leading-relaxed">
-                <li><strong>Article I:</strong> Alleged misuse of ₱612.5 million in confidential funds across the OVP and DepEd.</li>
-                <li><strong>Article II:</strong> Alleged unexplained wealth and discrepancies in 2022–2024 Statements of Assets, Liabilities, and Net Worth (SALNs).</li>
-                <li><strong>Article III:</strong> Allegations of bribery and procurement irregularities at DepEd.</li>
-                <li><strong>Article IV:</strong> Alleged grave threats directed against national officials.</li>
-              </ul>
+            <div class="page-footer-row">
+              <span class="font-mono text-[10px] text-[#7a4f16]">Page 1</span>
+              <span class="font-mono text-[10px] text-[#7a4f16] hidden md:inline">Click right page to flip &rarr;</span>
             </div>
-          </article>
+          </div>
+        </section>
 
-          <!-- PAGE 3: THE SENATE TRIAL & VERDICT -->
-          <article class="book-page hidden" data-book-page="2">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
-                <span>Chapter II · Senate Impeachment Court</span>
-                <span>July – Dec 17, 2026</span>
-              </div>
-
-              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
-                Trial &amp; Historic 15–5 Verdict
-              </h3>
-
-              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
-                As reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court on <strong>July 6, 2026</strong>, with Senate President Francis Escudero presiding. Over months of hearings, House prosecutors narrowed their presentation to focus primarily on Articles I, II, and IV.
-              </p>
-
-              <div class="book-callout">
-                <p class="font-mono text-xs uppercase tracking-wider text-[#8c1d18] mb-1">December 17, 2026 Decision</p>
-                <p class="text-sm text-[#2d2318] leading-relaxed">
-                  According to <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, <strong>15 of 20</strong> eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (unexplained wealth)—clearing the 14-vote two-thirds requirement—resulting in removal from office and perpetual disqualification from public office.
-                </p>
-              </div>
+        <!-- BASE RIGHT PAGE: PAGE 6 (FINAL PAGE — IMPEACHED SARA + MERRY CHRISTMAS :)) -->
+        <section class="book-half book-base-right" data-mobile-page="5" aria-label="Page 6: Epilogue">
+          <div class="page-surface page-right-surface">
+            <div class="page-header-row">
+              <span>Final Page · Epilogue</span>
+              <span>Dec 17, 2026</span>
             </div>
-          </article>
 
-          <!-- PAGE 4: DEFENSE & OFFICIAL RESPONSE -->
-          <article class="book-page hidden" data-book-page="3">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
-                <span>Chapter III · Defense &amp; Reactions</span>
-                <span>Dec 16 – 17, 2026</span>
-              </div>
-
-              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
-                The Defense&rsquo;s Stand
-              </h3>
-
-              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
-                During her testimony, Vice President Sara Duterte denied any wrongdoing and rejected the forensic financial analysis presented against her, per <em>Inquirer</em>.
-              </p>
-
-              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
-                In closing arguments on December 16, lead defense counsel <strong>Sheila Sison</strong> argued that the prosecution failed to back its claims with concrete proof, calling the complaint built on speculation (<em>&ldquo;haka-haka&rdquo;</em>).
-              </p>
-
-              <blockquote class="border-l-4 border-[#9b6f00] pl-3.5 py-1 text-sm italic text-[#3a2d1f]">
-                &ldquo;We should ask everyone to stay calm because we really have to respect our institutions regardless if we agree or disagree on certain things.&rdquo;
-                <span class="block not-italic font-mono text-[11px] text-[#7a4f16] mt-1">
-                  — Defense lawyer Michael Poa, as quoted by The Guardian
-                </span>
-              </blockquote>
-            </div>
-          </article>
-
-          <!-- PAGE 5: FINAL PAGE — IMPEACHED SARA PORTRAIT + MERRY CHRISTMAS :) -->
-          <article class="book-page hidden" data-book-page="4">
-            <div class="flex flex-col items-center text-center space-y-4">
-              <div class="w-full flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
-                <span>Final Page · Epilogue</span>
-                <span>Dec 17, 2026</span>
-              </div>
-
+            <div class="flex-1 flex flex-col items-center justify-center text-center space-y-3 py-1">
               <div class="impeached-portrait-frame relative">
                 <img
                   src="./assets/images/sara-duterte-portrait.jpg"
@@ -734,48 +650,171 @@
                 <span class="impeached-stamp" aria-hidden="true">IMPEACHED</span>
               </div>
 
-              <div class="space-y-1.5 pt-1">
-                <h3 class="font-pixel text-xl sm:text-2xl text-[#8c1d18]">
-                  Merry Christmas :)
+              <h3 class="font-pixel text-lg sm:text-xl text-[#8c1d18] pt-1">
+                Merry Christmas :)
+              </h3>
+            </div>
+
+            <div class="page-footer-row">
+              <span class="font-mono text-[10px] text-[#7a4f16]">Finis</span>
+              <span class="font-mono text-[10px] text-[#7a4f16]">Page 6</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3D FLIPPING SHEET 1: FRONT = PAGE 2 (HOUSE VOTE), BACK = PAGE 3 (SENATE VERDICT) -->
+        <div class="book-sheet" id="book-sheet-1" data-sheet="0">
+          <!-- Sheet 1 Front: Page 2 -->
+          <section class="sheet-face sheet-front" data-mobile-page="1" aria-label="Page 2: The House Vote">
+            <div class="page-surface page-right-surface">
+              <div class="page-header-row">
+                <span>Chapter I · House Vote</span>
+                <span>May 11, 2026</span>
+              </div>
+
+              <div class="flex-1 space-y-3 py-2 overflow-y-auto">
+                <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
+                  The 257–25 Impeachment Vote
                 </h3>
-                <p class="font-mono text-[10px] text-[#5c4934]">
-                  Portrait: Office of the Vice President of the Philippines (Public Domain, via Wikimedia Commons) · Sources: Inquirer, GMA News, Manila Bulletin, PNA, The Guardian
+                <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
+                  Per <em>Inquirer</em> and <em>GMA News</em>, the House voted <strong>257–25</strong> (9 abstentions)—clearing the one-third threshold—to transmit four Articles of Impeachment:
                 </p>
+                <ul class="space-y-1.5 text-xs sm:text-[13px] text-[#2d2318] list-disc pl-4 leading-relaxed">
+                  <li><strong>Article I:</strong> Alleged misuse of ₱612.5M in OVP &amp; DepEd confidential funds.</li>
+                  <li><strong>Article II:</strong> Alleged unexplained wealth &amp; 2022–2024 SALN discrepancies.</li>
+                  <li><strong>Article III:</strong> Alleged DepEd bribery &amp; procurement irregularities.</li>
+                  <li><strong>Article IV:</strong> Alleged grave threats against national officials.</li>
+                </ul>
+              </div>
+
+              <div class="page-footer-row">
+                <button type="button" class="page-corner-hint" data-book-action="next">
+                  <span>Turn Page &rarr;</span>
+                </button>
+                <span class="font-mono text-[10px] text-[#7a4f16]">Page 2</span>
               </div>
             </div>
-          </article>
+          </section>
+
+          <!-- Sheet 1 Back: Page 3 -->
+          <section class="sheet-face sheet-back" data-mobile-page="2" aria-label="Page 3: Senate Trial and Verdict">
+            <div class="page-surface page-left-surface">
+              <div class="page-header-row">
+                <span>Chapter II · Senate Trial</span>
+                <span>July – Dec 17, 2026</span>
+              </div>
+
+              <div class="flex-1 space-y-3 py-2 overflow-y-auto">
+                <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
+                  Historic 15–5 Verdict
+                </h3>
+                <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
+                  Reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court on <strong>July 6, 2026</strong>, with Senate President Francis Escudero presiding, as prosecutors focused on Articles I, II, and IV.
+                </p>
+                <div class="book-callout">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#8c1d18] mb-1">December 17 Decision</p>
+                  <p class="text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                    Per <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, <strong>15 of 20</strong> eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (surpassing the 14-vote two-thirds requirement), removing her from office with perpetual disqualification.
+                  </p>
+                </div>
+              </div>
+
+              <div class="page-footer-row">
+                <span class="font-mono text-[10px] text-[#7a4f16]">Page 3</span>
+                <button type="button" class="page-corner-hint" data-book-action="prev">
+                  <span>&larr; Prev Page</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3D FLIPPING SHEET 2: FRONT = PAGE 4 (DEFENSE), BACK = PAGE 5 (ARCHIVAL SOURCES) -->
+        <div class="book-sheet" id="book-sheet-2" data-sheet="1">
+          <!-- Sheet 2 Front: Page 4 -->
+          <section class="sheet-face sheet-front" data-mobile-page="3" aria-label="Page 4: Defense Response">
+            <div class="page-surface page-right-surface">
+              <div class="page-header-row">
+                <span>Chapter III · Defense</span>
+                <span>Dec 16 – 17, 2026</span>
+              </div>
+
+              <div class="flex-1 space-y-3 py-2 overflow-y-auto">
+                <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
+                  The Defense&rsquo;s Stand
+                </h3>
+                <p class="text-xs sm:text-sm text-[#2d2318] leading-relaxed">
+                  During testimony, Vice President Duterte denied wrongdoing and rejected the financial analysis presented against her, per <em>Inquirer</em>. Lead defense counsel <strong>Sheila Sison</strong> argued in closing that the complaint relied on speculation (<em>&ldquo;haka-haka&rdquo;</em>).
+                </p>
+                <blockquote class="border-l-4 border-[#9b6f00] pl-3 py-1 text-xs sm:text-[13px] italic text-[#3a2d1f] leading-relaxed">
+                  &ldquo;We should ask everyone to stay calm because we really have to respect our institutions regardless if we agree or disagree on certain things.&rdquo;
+                  <span class="block not-italic font-mono text-[10px] text-[#7a4f16] mt-1">
+                    — Defense lawyer Michael Poa, via The Guardian
+                  </span>
+                </blockquote>
+              </div>
+
+              <div class="page-footer-row">
+                <button type="button" class="page-corner-hint" data-book-action="next">
+                  <span>Final Page &rarr;</span>
+                </button>
+                <span class="font-mono text-[10px] text-[#7a4f16]">Page 4</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sheet 2 Back: Page 5 -->
+          <section class="sheet-face sheet-back" data-mobile-page="4" aria-label="Page 5: Archival Credits">
+            <div class="page-surface page-left-surface">
+              <div class="page-header-row">
+                <span>Archival Record</span>
+                <span>Credits &amp; Licenses</span>
+              </div>
+
+              <div class="flex-1 flex flex-col justify-center space-y-3 py-2">
+                <h3 class="font-pixel text-base sm:text-lg text-[#1b140d] leading-snug">
+                  Sources &amp; Attributions
+                </h3>
+                <ul class="space-y-2 text-xs sm:text-[13px] text-[#2d2318] leading-relaxed">
+                  <li>
+                    <strong>Reporting:</strong> Philippine Daily Inquirer, GMA News, Manila Bulletin, Philippine News Agency (PNA), and The Guardian.
+                  </li>
+                  <li>
+                    <strong>Portrait:</strong> Office of the Vice President of the Philippines (Public Domain, via Wikimedia Commons).
+                  </li>
+                  <li>
+                    <strong>Page-Flip Audio SFX:</strong> <em>RPG Audio</em> (<code>bookOpen</code>, <code>bookFlip1–3</code>, <code>bookClose</code>) by <strong>Kenney</strong> (<code>kenney.nl</code>, CC0 1.0 Public Domain).
+                  </li>
+                </ul>
+              </div>
+
+              <div class="page-footer-row">
+                <span class="font-mono text-[10px] text-[#7a4f16]">Page 5</span>
+                <button type="button" class="page-corner-hint" data-book-action="prev">
+                  <span>&larr; Prev Page</span>
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
 
-      <!-- Book Footer Navigation (Prev / Dots / Next) -->
-      <div class="book-footer flex items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10">
-        <button
-          type="button"
-          id="book-prev-btn"
-          class="btn-secondary min-h-[42px] px-3.5 text-xs"
-          disabled
-        >
+      <!-- Subtle Floating Turn Controls Beneath the Book (No Box Border) -->
+      <div class="mt-4 flex items-center justify-center gap-4 text-xs font-mono text-cream-200">
+        <button type="button" id="book-prev-btn" class="book-nav-pill focus-ring" disabled>
           <!-- Lucide: chevron-left (ISC License) -->
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
-          <span>Prev Page</span>
+          <span>Prev</span>
         </button>
 
-        <div id="book-dots" class="flex items-center gap-2" role="tablist" aria-label="Book pages">
-          <button type="button" class="book-dot is-active" data-book-goto="0" aria-label="Go to page 1" aria-selected="true"></button>
-          <button type="button" class="book-dot" data-book-goto="1" aria-label="Go to page 2" aria-selected="false"></button>
-          <button type="button" class="book-dot" data-book-goto="2" aria-label="Go to page 3" aria-selected="false"></button>
-          <button type="button" class="book-dot" data-book-goto="3" aria-label="Go to page 4" aria-selected="false"></button>
-          <button type="button" class="book-dot" data-book-goto="4" aria-label="Go to page 5" aria-selected="false"></button>
-        </div>
+        <span id="book-page-indicator" class="text-parol-warm tracking-wide">
+          Pages 1–2 / 6
+        </span>
 
-        <button
-          type="button"
-          id="book-next-btn"
-          class="btn-primary min-h-[42px] px-3.5 text-xs"
-        >
-          <span>Next Page</span>
+        <button type="button" id="book-next-btn" class="book-nav-pill book-nav-pill-gold focus-ring">
+          <span>Flip Page</span>
           <!-- Lucide: chevron-right (ISC License) -->
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"></polyline>

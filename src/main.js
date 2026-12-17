@@ -106,126 +106,147 @@
   }
 
   /* ========================================================================
-     3. Tree-Top Star Interactive Book Modal + Crisp Page-Turn SFX
+     3. Tree-Top Star Borderless 3D Hardcover Flip-Book + Real CC0 Paper SFX
      ======================================================================== */
   function initStarModal() {
     const modal = document.getElementById("star-modal");
+    const openBook = document.getElementById("open-book");
     const starTrigger = document.getElementById("star-trigger");
     const closeBtn = document.getElementById("star-modal-close");
-    const pageFrame = document.getElementById("book-page-frame");
-    const pages = Array.from(document.querySelectorAll("[data-book-page]"));
     const prevBtn = document.getElementById("book-prev-btn");
     const nextBtn = document.getElementById("book-next-btn");
     const indicator = document.getElementById("book-page-indicator");
-    const dots = Array.from(document.querySelectorAll("[data-book-goto]"));
+    const sheets = [
+      document.getElementById("book-sheet-1"),
+      document.getElementById("book-sheet-2")
+    ].filter(Boolean);
+    const mobilePages = Array.from(document.querySelectorAll("[data-mobile-page]")).sort(
+      (a, b) => Number(a.getAttribute("data-mobile-page")) - Number(b.getAttribute("data-mobile-page"))
+    );
 
-    if (!modal || pages.length === 0) return;
+    if (!modal || !openBook || sheets.length === 0) return;
 
-    let currentPage = 0;
+    const isMobileBook = () => window.innerWidth < 768;
+
+    // Free-to-use recorded paper SFX from Kenney RPG Audio (CC0 1.0 Public Domain)
+    const flipSfxPaths = [
+      "./assets/audio/sfx/bookFlip1.ogg",
+      "./assets/audio/sfx/bookFlip2.ogg",
+      "./assets/audio/sfx/bookFlip3.ogg"
+    ];
+    const openSfxPath = "./assets/audio/sfx/bookOpen.ogg";
+    const closeSfxPath = "./assets/audio/sfx/bookClose.ogg";
+    let flipCounter = 0;
+
+    const playSfxFile = (src, volume = 0.65) => {
+      try {
+        const sfx = new Audio(src);
+        sfx.volume = volume;
+        sfx.play().catch(() => {});
+      } catch (_err) {
+        // Ignore playback restrictions
+      }
+    };
+
+    const playPaperFlipSfx = () => {
+      const path = flipSfxPaths[flipCounter % flipSfxPaths.length];
+      flipCounter += 1;
+      playSfxFile(path, 0.72);
+    };
+
+    let desktopSpread = 0; // 0 = Pages 1-2, 1 = Pages 3-4, 2 = Pages 5-6
+    let mobilePage = 0; // 0..5
     let lastFocused = null;
     let closeTimer = null;
-    let sfxCtx = null;
 
-    // Synthesize a crisp, realistic paper page-turn rustle via Web Audio API
-    const playPageTurnSfx = () => {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
+    const syncBookUI = (turningSheetIndex = -1) => {
+      openBook.setAttribute("data-spread", String(desktopSpread));
 
-      try {
-        if (!sfxCtx) {
-          sfxCtx = new AudioContextClass();
+      // Update desktop 3D sheets + clean Z-index layering so flipping sheet always glides on top
+      sheets.forEach((sheet, idx) => {
+        const flipped = idx < desktopSpread;
+        sheet.classList.toggle("is-flipped", flipped);
+
+        if (idx === turningSheetIndex) {
+          sheet.style.zIndex = "35";
+        } else if (flipped) {
+          // Left stack: higher sheet index sits on top
+          sheet.style.zIndex = String(12 + idx);
+        } else {
+          // Right stack: lower sheet index sits on top
+          sheet.style.zIndex = String(24 - idx);
         }
-        if (sfxCtx.state === "suspended") {
-          sfxCtx.resume();
+      });
+
+      // Update mobile single-page active view
+      mobilePages.forEach((pageEl, idx) => {
+        pageEl.classList.toggle("is-mobile-active", idx === mobilePage);
+      });
+
+      if (isMobileBook()) {
+        const total = mobilePages.length;
+        if (indicator) indicator.textContent = `Page ${mobilePage + 1} / ${total}`;
+        if (prevBtn) prevBtn.disabled = mobilePage === 0;
+        if (nextBtn) {
+          const isLast = mobilePage === total - 1;
+          nextBtn.disabled = isLast;
+          const span = nextBtn.querySelector("span");
+          if (span) span.textContent = isLast ? "Finis" : "Flip Page";
         }
-
-        const now = sfxCtx.currentTime;
-        const duration = 0.16;
-        const bufferSize = Math.floor(sfxCtx.sampleRate * duration);
-        const noiseBuffer = sfxCtx.createBuffer(1, bufferSize, sfxCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-
-        for (let i = 0; i < bufferSize; i += 1) {
-          const progress = i / bufferSize;
-          // Crisp attack, swift papery decay
-          const envelope = Math.sin(progress * Math.PI) * Math.pow(1 - progress, 0.7);
-          data[i] = (Math.random() * 2 - 1) * envelope;
+      } else {
+        const leftNum = desktopSpread * 2 + 1;
+        const rightNum = leftNum + 1;
+        if (indicator) indicator.textContent = `Pages ${leftNum}–${rightNum} / 6`;
+        if (prevBtn) prevBtn.disabled = desktopSpread === 0;
+        if (nextBtn) {
+          const isLast = desktopSpread === sheets.length;
+          nextBtn.disabled = isLast;
+          const span = nextBtn.querySelector("span");
+          if (span) span.textContent = isLast ? "Finis" : "Flip Page";
         }
-
-        const noise = sfxCtx.createBufferSource();
-        noise.buffer = noiseBuffer;
-
-        const filter = sfxCtx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.Q.setValueAtTime(1.4, now);
-        filter.frequency.setValueAtTime(1100, now);
-        filter.frequency.exponentialRampToValueAtTime(2900, now + 0.09);
-        filter.frequency.exponentialRampToValueAtTime(1400, now + duration);
-
-        const gain = sfxCtx.createGain();
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(sfxCtx.destination);
-
-        noise.start(now);
-        noise.stop(now + duration);
-      } catch (_err) {
-        // Silently ignore if browser blocks audio context
       }
     };
 
-    const renderBookPage = (direction) => {
-      pages.forEach((page, idx) => {
-        page.classList.toggle("hidden", idx !== currentPage);
-      });
-
-      if (indicator) {
-        indicator.textContent = `Page ${currentPage + 1} / ${pages.length}`;
+    const flipForward = () => {
+      if (isMobileBook()) {
+        if (mobilePage >= mobilePages.length - 1) return;
+        mobilePage += 1;
+        desktopSpread = Math.floor(mobilePage / 2);
+        syncBookUI();
+        playPaperFlipSfx();
+        return;
       }
 
-      if (prevBtn) {
-        prevBtn.disabled = currentPage === 0;
-      }
-
-      if (nextBtn) {
-        const isLast = currentPage === pages.length - 1;
-        nextBtn.disabled = isLast;
-        const labelSpan = nextBtn.querySelector("span");
-        if (labelSpan) {
-          labelSpan.textContent = isLast ? "End of Book" : "Next Page";
-        }
-      }
-
-      dots.forEach((dot, idx) => {
-        const active = idx === currentPage;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", String(active));
-      });
-
-      if (pageFrame && direction && !prefersReducedMotion.matches) {
-        pageFrame.classList.remove("flip-next", "flip-prev");
-        void pageFrame.offsetWidth; // trigger reflow for clean animation replay
-        pageFrame.classList.add(direction === "next" ? "flip-next" : "flip-prev");
-      }
+      if (desktopSpread >= sheets.length) return;
+      const sheetTurning = desktopSpread;
+      desktopSpread += 1;
+      mobilePage = desktopSpread * 2;
+      syncBookUI(sheetTurning);
+      playPaperFlipSfx();
     };
 
-    const goToPage = (targetIdx) => {
-      const clamped = Math.max(0, Math.min(pages.length - 1, targetIdx));
-      if (clamped === currentPage) return;
-      const dir = clamped > currentPage ? "next" : "prev";
-      currentPage = clamped;
-      renderBookPage(dir);
-      playPageTurnSfx();
+    const flipBackward = () => {
+      if (isMobileBook()) {
+        if (mobilePage <= 0) return;
+        mobilePage -= 1;
+        desktopSpread = Math.floor(mobilePage / 2);
+        syncBookUI();
+        playPaperFlipSfx();
+        return;
+      }
+
+      if (desktopSpread <= 0) return;
+      desktopSpread -= 1;
+      const sheetTurning = desktopSpread;
+      mobilePage = desktopSpread * 2;
+      syncBookUI(sheetTurning);
+      playPaperFlipSfx();
     };
 
     const getFocusable = () =>
       Array.from(
         modal.querySelectorAll(
-          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
         )
       );
 
@@ -235,12 +256,13 @@
         closeTimer = null;
       }
       lastFocused = sourceEl || document.activeElement;
-      currentPage = 0;
-      renderBookPage(null);
+      desktopSpread = 0;
+      mobilePage = 0;
+      syncBookUI();
 
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
-      playPageTurnSfx();
+      playSfxFile(openSfxPath, 0.68);
 
       requestAnimationFrame(() => {
         modal.classList.add("is-open");
@@ -255,13 +277,14 @@
     const closeModal = () => {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
+      playSfxFile(closeSfxPath, 0.62);
 
       closeTimer = window.setTimeout(() => {
         modal.classList.add("hidden");
         if (lastFocused && typeof lastFocused.focus === "function") {
           lastFocused.focus();
         }
-      }, prefersReducedMotion.matches ? 0 : 210);
+      }, prefersReducedMotion.matches ? 0 : 220);
     };
 
     if (starTrigger) {
@@ -271,18 +294,42 @@
       closeBtn.addEventListener("click", closeModal);
     }
     if (prevBtn) {
-      prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
+      prevBtn.addEventListener("click", flipBackward);
     }
     if (nextBtn) {
-      nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+      nextBtn.addEventListener("click", flipForward);
     }
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        const target = Number(dot.getAttribute("data-book-goto"));
-        if (!Number.isNaN(target)) {
-          goToPage(target);
-        }
+
+    // Inline page corner buttons + clicking left/right halves of the physical book
+    openBook.querySelectorAll("[data-book-action='next']").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipForward();
       });
+    });
+
+    openBook.querySelectorAll("[data-book-action='prev']").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipBackward();
+      });
+    });
+
+    openBook.addEventListener("click", (event) => {
+      if (event.target.closest("button, a")) return;
+      const rect = openBook.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      if (clickX >= rect.width * 0.5) {
+        flipForward();
+      } else {
+        flipBackward();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!modal.classList.contains("hidden")) {
+        syncBookUI();
+      }
     });
 
     modal.addEventListener("click", (event) => {
@@ -302,13 +349,13 @@
 
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        goToPage(currentPage + 1);
+        flipForward();
         return;
       }
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        goToPage(currentPage - 1);
+        flipBackward();
         return;
       }
 
@@ -328,7 +375,7 @@
       }
     });
 
-    renderBookPage(null);
+    syncBookUI();
   }
 
   /* ========================================================================
