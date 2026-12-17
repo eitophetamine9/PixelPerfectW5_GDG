@@ -590,22 +590,42 @@ html[data-guides="off"] .placeholder-meta {
 
 .star-halo {
   position: absolute;
-  inset: -8px;
+  inset: -14px;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 209, 102, 0.55) 0%, transparent 70%);
-  animation: star-pulse 2.8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.72) 0%, rgba(245, 183, 0, 0.25) 45%, transparent 72%);
+  animation: star-pulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.star-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid rgba(255, 209, 102, 0.7);
+  border-radius: 9999px;
+  animation: star-ring-ping 2.4s ease-out infinite;
   pointer-events: none;
 }
 
 @keyframes star-pulse {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.65;
     transform: scale(0.95);
   }
   50% {
     opacity: 1;
-    transform: scale(1.08);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes star-ring-ping {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
   }
 }
 
@@ -873,6 +893,29 @@ html[data-guides="off"] .placeholder-meta {
   border-color: rgba(255, 209, 102, 0.48);
 }
 
+.wish-empty-state {
+  grid-column: 1 / -1;
+  background: rgba(14, 25, 33, 0.65);
+  border: 2px dashed rgba(247, 241, 227, 0.2);
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+
+.wish-delete-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #b5ab98;
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.wish-delete-btn:hover {
+  color: #ea4335;
+}
+
 /* ==========================================================================
    Floating Background Music Player
    ========================================================================== */
@@ -972,6 +1015,7 @@ html.js-enhanced .reveal-item.is-visible {
   .snow-near,
   .bulb,
   .star-halo,
+  .star-ring,
   .hero-enter,
   .hero-enter-delay {
     animation: none !important;

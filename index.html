@@ -77,7 +77,6 @@
 
       <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
         <a href="#scene" class="nav-link">The Tree</a>
-        <a href="#traditions" class="nav-link">Gathering</a>
         <a href="#wish-wall" class="nav-link">Wish Wall</a>
         <a href="#credits" class="nav-link">Credits</a>
       </nav>
@@ -114,7 +113,6 @@
     >
       <div class="flex flex-col gap-1">
         <a href="#scene" class="mobile-nav-link">The Tree</a>
-        <a href="#traditions" class="mobile-nav-link">Gathering</a>
         <a href="#wish-wall" class="mobile-nav-link">Wish Wall</a>
         <a href="#credits" class="mobile-nav-link">Credits</a>
       </div>
@@ -133,13 +131,13 @@
               Pixel Perfect Week 5 · GDGoC-CITU
             </p>
 
-            <h1 class="font-pixel text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.15] text-cream-100">
-              Warm Lights,<br />
-              <span class="text-parol-warm">Cozy Nights.</span>
+            <h1 class="font-pixel text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.2] text-cream-100">
+              Merry Christmas<br />
+              <span class="text-parol-warm">and Happy Holidays!</span>
             </h1>
 
             <p class="text-base sm:text-lg text-cream-200 leading-relaxed max-w-prose">
-              Capiz parols glowing along quiet streets, gifts stacked beneath a lit pine tree, and a family of four unwrapping the night together. Click the star at the top of the tree to uncover December 2026&rsquo;s headline story.
+              Warm lights, glowing parols, and a cozy night with family gathered around the tree. Celebrate the season with GDGoC-CITU—and see what happens when you click the glowing star at the top.
             </p>
 
             <!-- Glow Mode Selector -->
@@ -160,12 +158,9 @@
               </div>
             </div>
 
-            <!-- Primary & Secondary Hero Actions -->
+            <!-- Primary Hero Action (Gold) -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <button type="button" id="hero-star-btn" class="btn-primary min-h-[46px] px-5">
-                Inspect the Tree Star
-              </button>
-              <a href="#wish-wall" class="btn-secondary min-h-[46px] px-5">
+              <a href="#wish-wall" class="btn-primary min-h-[46px] px-5">
                 Pin a Holiday Wish
               </a>
             </div>
@@ -212,6 +207,7 @@
                     aria-label="Click the Christmas tree star to open the December 2026 impeachment briefing"
                   >
                     <span class="star-halo" aria-hidden="true"></span>
+                    <span class="star-ring" aria-hidden="true"></span>
                     <span class="sprite-slot sprite-star" data-sprite-slot="tree-star">
                       <img
                         src="./assets/sprites/tree-star.gif"
@@ -307,67 +303,7 @@
       </div>
     </section>
 
-    <!-- SECTION 2: GATHERING TOGETHER STORY -->
-    <section id="traditions" class="py-20 sm:py-28 border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-item">
-          <div class="space-y-3 max-w-2xl">
-            <div class="inline-flex items-center gap-3">
-              <!-- Optional GDG Ornament Sprite Slot (32x32) -->
-              <span class="sprite-slot sprite-ornament" data-sprite-slot="gdg-ornament">
-                <img
-                  src="./assets/sprites/gdg-ornament.gif"
-                  alt=""
-                  width="32"
-                  height="32"
-                  class="pixel-art sprite-img"
-                />
-                <span class="sprite-placeholder ornament-placeholder" aria-hidden="true">
-                  <span class="ornament-dot"></span>
-                </span>
-              </span>
-              <span class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-                Spirit of the Season
-              </span>
-            </div>
-            <h2 class="font-pixel text-2xl sm:text-3xl text-cream-100">
-              What Makes December Feel Like Home
-            </h2>
-          </div>
-          <p class="text-sm sm:text-base text-cream-300 max-w-md leading-relaxed">
-            Built for Pixel Perfect Week 5 with hand-drawn pixel sprites, compiled Tailwind CSS, and zero AI-generated artwork.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item">
-            <div class="card-tag font-mono text-xs text-parol-warm">01 · WARM LIGHTS</div>
-            <h3 class="font-pixel text-lg text-cream-100">Parols Along the Street</h3>
-            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
-              Before midnight arrives, glowing star lanterns and string bulbs turn every corner in Cebu into a warm neighborhood welcome.
-            </p>
-          </article>
-
-          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item reveal-delay-1">
-            <div class="card-tag font-mono text-xs text-gdg-green">02 · NOCHE BUENA</div>
-            <h3 class="font-pixel text-lg text-cream-100">Four Around the Tree</h3>
-            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
-              Steaming cups of tablea, ribbons pulled loose beneath the branches, and the rare quiet joy of having everyone in one room.
-            </p>
-          </article>
-
-          <article class="story-card pixel-card p-6 sm:p-7 space-y-4 reveal-item reveal-delay-2">
-            <div class="card-tag font-mono text-xs text-gdg-blue">03 · COMMUNITY</div>
-            <h3 class="font-pixel text-lg text-cream-100">GDGoC-CITU Finale</h3>
-            <p class="text-sm sm:text-base text-cream-200 leading-relaxed">
-              Five weeks of designing, shipping, and cheering each other on—closing out the series with pixel craft and shared stories.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: INTERACTIVE HOLIDAY WISH WALL -->
+    <!-- SECTION 2: INTERACTIVE HOLIDAY WISH WALL -->
     <section id="wish-wall" class="py-20 sm:py-28 border-t border-white/10">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -450,7 +386,7 @@
           <div class="lg:col-span-7 space-y-4 reveal-item reveal-delay-1">
             <div class="flex items-center justify-between gap-4">
               <h3 class="font-pixel text-lg text-cream-100">Pinned Notes</h3>
-              <span id="wish-count" class="font-mono text-xs text-cream-300">3 wishes lit</span>
+              <span id="wish-count" class="font-mono text-xs text-cream-300">0 wishes lit</span>
             </div>
             <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite">
               <!-- Populated and persisted via src/main.js -->
@@ -477,7 +413,7 @@
           <ul class="space-y-1.5 text-cream-300 leading-relaxed">
             <li><strong class="text-cream-200">Pixel Sprites:</strong> Hand-drawn in Aseprite by the author (zero AI-generated visual assets).</li>
             <li><strong class="text-cream-200">Fonts:</strong> Silkscreen, Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (SIL OFL 1.1).</li>
-            <li><strong class="text-cream-200">Audio:</strong> Built-in original Web Audio API chiptune synthesizer + licensed free-to-use holiday tracks documented in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
+            <li><strong class="text-cream-200">Audio:</strong> Free-to-use Christmas BGM from Pixabay Music (<code class="font-mono text-xs text-parol-warm">assets/audio/christmas-bgm.mp3</code>) with built-in original Web Audio fallback; details in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
           </ul>
         </div>
 
@@ -496,60 +432,52 @@
     </div>
   </footer>
 
-  <!-- COMPACT FLOATING BACKGROUND MUSIC PLAYER (3-TRACK SELECTOR) -->
+  <!-- COMPACT FLOATING BACKGROUND MUSIC PLAYER (SINGLE FREE-TO-USE BGM) -->
   <aside
     id="music-player"
-    aria-label="Background holiday music player"
-    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[24rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3"
+    aria-label="Background Christmas music player"
+    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[21rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3"
   >
     <div class="flex items-center gap-3">
       <button
         type="button"
         id="audio-play-btn"
-        class="btn-primary min-h-[44px] min-w-[44px] px-3 text-xs shrink-0"
+        class="btn-primary min-h-[44px] min-w-[68px] px-3 text-xs shrink-0"
         aria-pressed="false"
-        aria-label="Play background holiday music"
+        aria-label="Play Christmas background music"
       >
         Play
       </button>
 
       <div class="min-w-0 flex-1 space-y-1">
         <div class="flex items-center justify-between gap-2">
-          <label for="audio-track-select" class="font-mono text-[11px] uppercase tracking-wider text-parol-warm">
-            Holiday Radio
-          </label>
-          <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 truncate">
-            Ready · Opt-in
+          <span class="font-pixel text-xs text-parol-warm truncate">Christmas BGM</span>
+          <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 shrink-0">
+            Ready
           </span>
         </div>
 
-        <select id="audio-track-select" class="track-select w-full text-xs">
-          <option value="0">1. A Perfect Christmas</option>
-          <option value="1">2. It's Beginning to Look a Lot Like Christmas</option>
-          <option value="2">3. Merry Christmas, Please Don't Call</option>
-        </select>
+        <div class="flex items-center gap-2">
+          <label for="audio-volume" class="font-mono text-[10px] text-cream-300 shrink-0">Vol</label>
+          <input
+            id="audio-volume"
+            type="range"
+            min="0"
+            max="100"
+            value="45"
+            aria-label="Music volume"
+            class="volume-slider flex-1"
+          />
+          <button
+            type="button"
+            id="audio-mute-btn"
+            class="font-mono text-[11px] text-cream-200 hover:text-parol-warm min-h-[32px] px-1.5 transition-colors focus-ring"
+            aria-pressed="false"
+          >
+            Mute
+          </button>
+        </div>
       </div>
-    </div>
-
-    <div class="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-3">
-      <label for="audio-volume" class="font-mono text-[11px] text-cream-300 shrink-0">Vol</label>
-      <input
-        id="audio-volume"
-        type="range"
-        min="0"
-        max="100"
-        value="45"
-        aria-label="Music volume"
-        class="volume-slider flex-1"
-      />
-      <button
-        type="button"
-        id="audio-mute-btn"
-        class="font-mono text-[11px] text-cream-200 hover:text-parol-warm min-h-[32px] px-2 transition-colors focus-ring"
-        aria-pressed="false"
-      >
-        Mute
-      </button>
     </div>
   </aside>
 
