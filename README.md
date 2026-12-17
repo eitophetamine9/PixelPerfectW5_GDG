@@ -71,4 +71,4 @@ Serve the folder locally with any static server (e.g., `npx serve .` or VS Code 
 ## Contest Compliance & AI Disclosure
 
 - **AI Tools Used:** **Gemini** and **Google Antigravity** were used for **coding assistance only**, in full compliance with GDGoC-CITU Pixel Perfect Week 5 rules.
-- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is hand-drawn original work by the author; decorative elements (fairy lights, snowfall, borders) are pure CSS; all fonts and audio licenses are documented in [CREDITS.md](./CREDITS.md).
+- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is hand-drawn original work by the author; the final book page uses an official Public Domain portrait from Wikimedia Commons (`assets/images/sara-duterte-portrait.jpg`); UI icons are from Lucide Icons (ISC License); decorative elements (fairy lights, snowfall, book pages, archival stamp) are pure CSS; all fonts, image, and audio licenses are documented in [CREDITS.md](./CREDITS.md).
