@@ -13,7 +13,7 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 | `assets/sprites/family-opening-gifts.gif` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gifts-pile.png` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gdg-ornament.gif` *(optional)* | Author (Original) | Hand-drawn in Aseprite | Original Work |
-| `assets/images/sara-duterte-portrait.jpg` | Office of the Vice President of the Philippines (via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg)) | Official Portrait | Public Domain |
+| `assets/images/sara-duterte-portrait.jpg` | **Office of the Vice President of the Philippines** — *Vice President Sara Z. Duterte Official Photo* (2022-07-23), sourced from `ovp.gov.ph/biography`, extracted from `Vice President Sara Duterte.jpg` via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg) | Official Portrait | Public domain (`PD-PhilippinesGov`, RA 8293 Sec. 176; subject to Wikimedia `personal rights` notice) |
 | GDG Fairy Lights Garland, Snowfall & Room Backdrop | Author | Pure CSS (`src/input.css`) | Original Code |
 
 ---
@@ -23,7 +23,7 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 ### Icons (Free to Use)
 | Asset | Source | License |
 | :--- | :--- | :--- |
-| Miniplayer & Book Navigation SVG Icons (`play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `x`) | [Lucide Icons](https://lucide.dev/) | ISC License |
+| Miniplayer & Book Navigation SVG Icons (`play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`, `chevron-down`, `chevron-up`, `arrow-left`) | [Lucide Icons](https://lucide.dev/) | ISC License |
 
 ### Typography (Google Fonts)
 
@@ -71,12 +71,15 @@ All five recorded book & paper page-flipping sound effects in `assets/audio/sfx/
 
 ---
 
-## 4. News Sources Cited in the Tree Star Modal
-Factual reporting for the December 2026 Senate impeachment briefing in `#star-modal` is attributed to:
+## 4. News Sources Cited in the Tree Star Chronicle Book
+Factual reporting for the May–December 2026 impeachment proceedings in `#star-modal` is attributed to:
+- **ABS-CBN News** (`abs-cbn.com`)
 - **Philippine Daily Inquirer** (`inquirer.net`)
 - **GMA News Online** (`gmanetwork.com`)
-- **Manila Bulletin** (`mb.com.ph`)
 - **Philippine News Agency** (`pna.gov.ph`)
+- **Manila Bulletin** (`mb.com.ph`)
+- **CNN** (`cnn.com`)
+- **The Business Times** (`businesstimes.com.sg`)
 - **The Guardian** (`theguardian.com`)
 
 ---
