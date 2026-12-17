@@ -917,15 +917,74 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 /* ==========================================================================
-   Floating Background Music Player
+   Floating Background Music Miniplayer (Lucide Icons)
    ========================================================================== */
-.track-select {
-  min-height: 34px;
-  padding: 0.25rem 0.5rem;
+.miniplayer-badge {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-bright);
+  background: rgba(245, 183, 0, 0.14);
+  border: 1.5px solid rgba(245, 183, 0, 0.45);
+}
+
+.icon-svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   color: #f7f1e3;
-  background: #070d12;
-  border: 1px solid rgba(247, 241, 227, 0.22);
-  font-family: "Plus Jakarta Sans", sans-serif;
+  background: rgba(18, 33, 43, 0.9);
+  border: 1.5px solid var(--border-pixel);
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
+  transform: translateY(-1px);
+}
+
+.icon-btn:active {
+  transform: translateY(1px);
+}
+
+.icon-btn-primary {
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: #ffd166;
+  box-shadow: 0 2px 0 #9b6f00;
+}
+
+.icon-btn-primary:hover {
+  background: var(--accent-bright);
+  color: var(--accent-ink);
+}
+
+.icon-btn-quiet {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border-color: transparent;
+  color: #dfd6c3;
+}
+
+.icon-btn-quiet:hover {
+  border-color: rgba(255, 209, 102, 0.35);
 }
 
 .volume-slider {

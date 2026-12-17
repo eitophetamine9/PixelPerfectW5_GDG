@@ -240,29 +240,71 @@
   }
 
   /* ========================================================================
-     5. Background Music Player (Single Free-to-Use BGM + Original Fallback)
+     5. Background Music Miniplayer (4 Free-to-Use CC BY 4.0 BGMs + Icons)
      ======================================================================== */
   function initMusicPlayer() {
     const playBtn = document.getElementById("audio-play-btn");
+    const prevBtn = document.getElementById("audio-prev-btn");
+    const nextBtn = document.getElementById("audio-next-btn");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
     const volumeSlider = document.getElementById("audio-volume");
     const muteBtn = document.getElementById("audio-mute-btn");
+    const iconVolOn = document.getElementById("icon-vol-on");
+    const iconVolOff = document.getElementById("icon-vol-off");
+    const trackTitle = document.getElementById("audio-track-title");
+    const trackMeta = document.getElementById("audio-track-meta");
     const sourceBadge = document.getElementById("audio-source-badge");
 
-    if (!playBtn || !volumeSlider || !muteBtn || !sourceBadge) {
+    if (
+      !playBtn ||
+      !prevBtn ||
+      !nextBtn ||
+      !volumeSlider ||
+      !muteBtn ||
+      !trackTitle ||
+      !trackMeta ||
+      !sourceBadge
+    ) {
       return;
     }
 
-    const BGM_SRC = "./assets/audio/christmas-bgm.mp3";
-    const FALLBACK_TEMPO_MS = 400;
-    const FALLBACK_NOTES = [
-      261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63,
-      293.66, 349.23, 440.0, 523.25, 440.0, 349.23, 392.0, 329.63
+    // 4 Free-to-Use Christmas BGM tracks (Kevin MacLeod — incompetech.com, CC BY 4.0)
+    const playlist = [
+      {
+        title: "Silent Night",
+        artist: "Kevin MacLeod (CC BY 4.0)",
+        src: "./assets/audio/silent-night.mp3",
+        tempoMs: 440,
+        notes: [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63]
+      },
+      {
+        title: "Jingle Bells (Calm)",
+        artist: "Kevin MacLeod (CC BY 4.0)",
+        src: "./assets/audio/jingle-bells-calm.mp3",
+        tempoMs: 380,
+        notes: [329.63, 392.0, 523.25, 440.0, 392.0, 349.23, 329.63, 293.66]
+      },
+      {
+        title: "It Came Upon a Midnight Clear",
+        artist: "Kevin MacLeod (CC BY 4.0)",
+        src: "./assets/audio/it-came-upon-a-midnight-clear.ogg",
+        tempoMs: 420,
+        notes: [392.0, 440.0, 493.88, 587.33, 523.25, 493.88, 440.0, 392.0]
+      },
+      {
+        title: "Jingle Bells (Festive)",
+        artist: "Kevin MacLeod (CC BY 4.0)",
+        src: "./assets/audio/jingle-bells-festive.ogg",
+        tempoMs: 320,
+        notes: [293.66, 392.0, 440.0, 493.88, 523.25, 440.0, 392.0, 329.63]
+      }
     ];
 
     const audioEl = new Audio();
-    audioEl.loop = true;
     audioEl.preload = "none";
 
+    let currentIndex = 0;
     let isPlaying = false;
     let isMuted = false;
     let activeEngine = "none"; // "mp3" | "synth" | "none"
@@ -273,6 +315,26 @@
     let fadeInterval = null;
 
     const getTargetVolume = () => (isMuted ? 0 : Number(volumeSlider.value) / 100);
+
+    const updateTrackUI = () => {
+      const track = playlist[currentIndex];
+      trackTitle.textContent = track.title;
+      trackMeta.textContent = `${currentIndex + 1}/${playlist.length} · ${track.artist}`;
+    };
+
+    const setPlayIcon = (playing) => {
+      if (iconPlay) iconPlay.classList.toggle("hidden", playing);
+      if (iconPause) iconPause.classList.toggle("hidden", !playing);
+      playBtn.setAttribute("aria-pressed", String(playing));
+      playBtn.setAttribute("aria-label", playing ? "Pause Christmas background music" : "Play Christmas background music");
+    };
+
+    const setMuteIcon = (muted) => {
+      if (iconVolOn) iconVolOn.classList.toggle("hidden", muted);
+      if (iconVolOff) iconVolOff.classList.toggle("hidden", !muted);
+      muteBtn.setAttribute("aria-pressed", String(muted));
+      muteBtn.setAttribute("aria-label", muted ? "Unmute background music" : "Mute background music");
+    };
 
     const stopSynth = () => {
       if (synthTimer) {
@@ -293,13 +355,13 @@
       audioEl.currentTime = 0;
     };
 
-    const startSynthFallback = () => {
+    const startSynthFallback = (track) => {
       stopMp3();
       stopSynth();
 
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) {
-        sourceBadge.textContent = "Audio unsupported";
+        sourceBadge.textContent = "Unsupported";
         return;
       }
 
@@ -317,11 +379,11 @@
       masterGain.gain.setTargetAtTime(Math.max(getTargetVolume() * 0.22, 0.0001), audioCtx.currentTime, 0.18);
       noteIndex = 0;
       activeEngine = "synth";
-      sourceBadge.textContent = "Cozy Chiptune";
+      sourceBadge.textContent = "Chiptune";
 
       const playNote = () => {
         if (!audioCtx || !masterGain || !isPlaying) return;
-        const freq = FALLBACK_NOTES[noteIndex % FALLBACK_NOTES.length];
+        const freq = track.notes[noteIndex % track.notes.length];
         noteIndex += 1;
 
         const now = audioCtx.currentTime;
@@ -333,17 +395,17 @@
 
         noteGain.gain.setValueAtTime(0.001, now);
         noteGain.gain.linearRampToValueAtTime(0.45, now + 0.025);
-        noteGain.gain.exponentialRampToValueAtTime(0.001, now + (FALLBACK_TEMPO_MS / 1000) * 0.92);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + (track.tempoMs / 1000) * 0.92);
 
         osc.connect(noteGain);
         noteGain.connect(masterGain);
 
         osc.start(now);
-        osc.stop(now + FALLBACK_TEMPO_MS / 1000);
+        osc.stop(now + track.tempoMs / 1000);
       };
 
       playNote();
-      synthTimer = window.setInterval(playNote, FALLBACK_TEMPO_MS);
+      synthTimer = window.setInterval(playNote, track.tempoMs);
     };
 
     const fadeInMp3 = () => {
@@ -361,25 +423,26 @@
       }, 40);
     };
 
-    const playBgm = async () => {
+    const playCurrentTrack = async () => {
+      const track = playlist[currentIndex];
+      updateTrackUI();
+
       stopSynth();
       stopMp3();
 
       isPlaying = true;
-      playBtn.textContent = "Pause";
-      playBtn.setAttribute("aria-pressed", "true");
-      playBtn.setAttribute("aria-label", "Pause Christmas background music");
+      setPlayIcon(true);
       sourceBadge.textContent = "Loading...";
 
       try {
-        audioEl.src = BGM_SRC;
+        audioEl.src = track.src;
         await audioEl.play();
         activeEngine = "mp3";
-        sourceBadge.textContent = "Playing BGM";
+        sourceBadge.textContent = "Playing";
         fadeInMp3();
       } catch (_err) {
         if (isPlaying) {
-          startSynthFallback();
+          startSynthFallback(track);
         }
       }
     };
@@ -389,10 +452,18 @@
       activeEngine = "none";
       stopMp3();
       stopSynth();
-      playBtn.textContent = "Play";
-      playBtn.setAttribute("aria-pressed", "false");
-      playBtn.setAttribute("aria-label", "Play Christmas background music");
+      setPlayIcon(false);
       sourceBadge.textContent = "Paused";
+    };
+
+    const stepTrack = (delta) => {
+      currentIndex = (currentIndex + delta + playlist.length) % playlist.length;
+      updateTrackUI();
+      if (isPlaying) {
+        playCurrentTrack();
+      } else {
+        sourceBadge.textContent = "Ready";
+      }
     };
 
     const syncVolume = () => {
@@ -405,29 +476,39 @@
       }
     };
 
+    // Auto-advance to the next Christmas BGM when a track ends
+    audioEl.addEventListener("ended", () => {
+      if (isPlaying) {
+        stepTrack(1);
+      }
+    });
+
     playBtn.addEventListener("click", () => {
       if (isPlaying) {
         pauseAll();
       } else {
-        playBgm();
+        playCurrentTrack();
       }
     });
+
+    prevBtn.addEventListener("click", () => stepTrack(-1));
+    nextBtn.addEventListener("click", () => stepTrack(1));
 
     volumeSlider.addEventListener("input", () => {
       if (isMuted && Number(volumeSlider.value) > 0) {
         isMuted = false;
-        muteBtn.setAttribute("aria-pressed", "false");
-        muteBtn.textContent = "Mute";
+        setMuteIcon(false);
       }
       syncVolume();
     });
 
     muteBtn.addEventListener("click", () => {
       isMuted = !isMuted;
-      muteBtn.setAttribute("aria-pressed", String(isMuted));
-      muteBtn.textContent = isMuted ? "Unmute" : "Mute";
+      setMuteIcon(isMuted);
       syncVolume();
     });
+
+    updateTrackUI();
   }
 
   /* ========================================================================
