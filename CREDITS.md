@@ -13,6 +13,7 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 | `assets/sprites/family-opening-gifts.gif` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gifts-pile.png` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gdg-ornament.gif` *(optional)* | Author (Original) | Hand-drawn in Aseprite | Original Work |
+| `assets/images/sara-duterte-portrait.jpg` | Office of the Vice President of the Philippines (via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg)) | Official Portrait | Public Domain |
 | GDG Fairy Lights Garland, Snowfall & Room Backdrop | Author | Pure CSS (`src/input.css`) | Original Code |
 
 ---
@@ -22,7 +23,7 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 ### Icons (Free to Use)
 | Asset | Source | License |
 | :--- | :--- | :--- |
-| Miniplayer SVG Icons (`music`, `play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`) | [Lucide Icons](https://lucide.dev/) | ISC License |
+| Miniplayer & Book Navigation SVG Icons (`play`, `pause`, `skip-back`, `skip-forward`, `volume-2`, `volume-x`, `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`) | [Lucide Icons](https://lucide.dev/) | ISC License |
 
 ### Typography (Google Fonts)
 

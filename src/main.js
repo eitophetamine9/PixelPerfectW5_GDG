@@ -106,17 +106,121 @@
   }
 
   /* ========================================================================
-     3. Tree-Top Star Click Modal (Accessible Dialog + Focus Management)
+     3. Tree-Top Star Interactive Book Modal + Crisp Page-Turn SFX
      ======================================================================== */
   function initStarModal() {
     const modal = document.getElementById("star-modal");
     const starTrigger = document.getElementById("star-trigger");
     const closeBtn = document.getElementById("star-modal-close");
-    const doneBtn = document.getElementById("star-modal-done");
-    if (!modal) return;
+    const pageFrame = document.getElementById("book-page-frame");
+    const pages = Array.from(document.querySelectorAll("[data-book-page]"));
+    const prevBtn = document.getElementById("book-prev-btn");
+    const nextBtn = document.getElementById("book-next-btn");
+    const indicator = document.getElementById("book-page-indicator");
+    const dots = Array.from(document.querySelectorAll("[data-book-goto]"));
 
+    if (!modal || pages.length === 0) return;
+
+    let currentPage = 0;
     let lastFocused = null;
     let closeTimer = null;
+    let sfxCtx = null;
+
+    // Synthesize a crisp, realistic paper page-turn rustle via Web Audio API
+    const playPageTurnSfx = () => {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      try {
+        if (!sfxCtx) {
+          sfxCtx = new AudioContextClass();
+        }
+        if (sfxCtx.state === "suspended") {
+          sfxCtx.resume();
+        }
+
+        const now = sfxCtx.currentTime;
+        const duration = 0.16;
+        const bufferSize = Math.floor(sfxCtx.sampleRate * duration);
+        const noiseBuffer = sfxCtx.createBuffer(1, bufferSize, sfxCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i += 1) {
+          const progress = i / bufferSize;
+          // Crisp attack, swift papery decay
+          const envelope = Math.sin(progress * Math.PI) * Math.pow(1 - progress, 0.7);
+          data[i] = (Math.random() * 2 - 1) * envelope;
+        }
+
+        const noise = sfxCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = sfxCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.Q.setValueAtTime(1.4, now);
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(2900, now + 0.09);
+        filter.frequency.exponentialRampToValueAtTime(1400, now + duration);
+
+        const gain = sfxCtx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(sfxCtx.destination);
+
+        noise.start(now);
+        noise.stop(now + duration);
+      } catch (_err) {
+        // Silently ignore if browser blocks audio context
+      }
+    };
+
+    const renderBookPage = (direction) => {
+      pages.forEach((page, idx) => {
+        page.classList.toggle("hidden", idx !== currentPage);
+      });
+
+      if (indicator) {
+        indicator.textContent = `Page ${currentPage + 1} / ${pages.length}`;
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = currentPage === 0;
+      }
+
+      if (nextBtn) {
+        const isLast = currentPage === pages.length - 1;
+        nextBtn.disabled = isLast;
+        const labelSpan = nextBtn.querySelector("span");
+        if (labelSpan) {
+          labelSpan.textContent = isLast ? "End of Book" : "Next Page";
+        }
+      }
+
+      dots.forEach((dot, idx) => {
+        const active = idx === currentPage;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+
+      if (pageFrame && direction && !prefersReducedMotion.matches) {
+        pageFrame.classList.remove("flip-next", "flip-prev");
+        void pageFrame.offsetWidth; // trigger reflow for clean animation replay
+        pageFrame.classList.add(direction === "next" ? "flip-next" : "flip-prev");
+      }
+    };
+
+    const goToPage = (targetIdx) => {
+      const clamped = Math.max(0, Math.min(pages.length - 1, targetIdx));
+      if (clamped === currentPage) return;
+      const dir = clamped > currentPage ? "next" : "prev";
+      currentPage = clamped;
+      renderBookPage(dir);
+      playPageTurnSfx();
+    };
 
     const getFocusable = () =>
       Array.from(
@@ -131,12 +235,20 @@
         closeTimer = null;
       }
       lastFocused = sourceEl || document.activeElement;
+      currentPage = 0;
+      renderBookPage(null);
+
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
+      playPageTurnSfx();
 
       requestAnimationFrame(() => {
         modal.classList.add("is-open");
-        if (closeBtn) closeBtn.focus();
+        if (nextBtn && !nextBtn.disabled) {
+          nextBtn.focus();
+        } else if (closeBtn) {
+          closeBtn.focus();
+        }
       });
     };
 
@@ -158,9 +270,20 @@
     if (closeBtn) {
       closeBtn.addEventListener("click", closeModal);
     }
-    if (doneBtn) {
-      doneBtn.addEventListener("click", closeModal);
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => goToPage(currentPage - 1));
     }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => goToPage(currentPage + 1));
+    }
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const target = Number(dot.getAttribute("data-book-goto"));
+        if (!Number.isNaN(target)) {
+          goToPage(target);
+        }
+      });
+    });
 
     modal.addEventListener("click", (event) => {
       if (event.target === modal) {
@@ -174,6 +297,18 @@
       if (event.key === "Escape") {
         event.preventDefault();
         closeModal();
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goToPage(currentPage + 1);
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goToPage(currentPage - 1);
         return;
       }
 
@@ -192,6 +327,8 @@
         }
       }
     });
+
+    renderBookPage(null);
   }
 
   /* ========================================================================
@@ -243,23 +380,23 @@
      5. Background Music Miniplayer (4 Free-to-Use CC BY 4.0 BGMs + Icons)
      ======================================================================== */
   function initMusicPlayer() {
+    const playerEl = document.getElementById("music-player");
     const playBtn = document.getElementById("audio-play-btn");
     const prevBtn = document.getElementById("audio-prev-btn");
     const nextBtn = document.getElementById("audio-next-btn");
-    const iconPlay = document.getElementById("icon-play");
-    const iconPause = document.getElementById("icon-pause");
+    const collapseBtn = document.getElementById("audio-collapse-btn");
     const volumeSlider = document.getElementById("audio-volume");
     const muteBtn = document.getElementById("audio-mute-btn");
-    const iconVolOn = document.getElementById("icon-vol-on");
-    const iconVolOff = document.getElementById("icon-vol-off");
     const trackTitle = document.getElementById("audio-track-title");
     const trackMeta = document.getElementById("audio-track-meta");
     const sourceBadge = document.getElementById("audio-source-badge");
 
     if (
+      !playerEl ||
       !playBtn ||
       !prevBtn ||
       !nextBtn ||
+      !collapseBtn ||
       !volumeSlider ||
       !muteBtn ||
       !trackTitle ||
@@ -323,18 +460,27 @@
     };
 
     const setPlayIcon = (playing) => {
-      if (iconPlay) iconPlay.classList.toggle("hidden", playing);
-      if (iconPause) iconPause.classList.toggle("hidden", !playing);
+      playerEl.setAttribute("data-playing", String(playing));
       playBtn.setAttribute("aria-pressed", String(playing));
       playBtn.setAttribute("aria-label", playing ? "Pause Christmas background music" : "Play Christmas background music");
     };
 
     const setMuteIcon = (muted) => {
-      if (iconVolOn) iconVolOn.classList.toggle("hidden", muted);
-      if (iconVolOff) iconVolOff.classList.toggle("hidden", !muted);
+      playerEl.setAttribute("data-muted", String(muted));
       muteBtn.setAttribute("aria-pressed", String(muted));
       muteBtn.setAttribute("aria-label", muted ? "Unmute background music" : "Mute background music");
     };
+
+    collapseBtn.addEventListener("click", () => {
+      const collapsed = playerEl.getAttribute("data-collapsed") === "true";
+      const nextCollapsed = !collapsed;
+      playerEl.setAttribute("data-collapsed", String(nextCollapsed));
+      collapseBtn.setAttribute("aria-expanded", String(!nextCollapsed));
+      collapseBtn.setAttribute(
+        "aria-label",
+        nextCollapsed ? "Expand music miniplayer" : "Collapse music miniplayer"
+      );
+    });
 
     const stopSynth = () => {
       if (synthTimer) {

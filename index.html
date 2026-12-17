@@ -433,40 +433,75 @@
     </div>
   </footer>
 
-  <!-- COMPACT FLOATING CHRISTMAS MINIPLAYER (LUCIDE ICONS + 4 FREE-TO-USE BGMs) -->
+  <!-- COMPACT FLOATING CHRISTMAS MINIPLAYER (LUCIDE ICONS + COLLAPSIBLE + 4 CC BY 4.0 BGMs) -->
   <aside
     id="music-player"
+    data-playing="false"
+    data-muted="false"
+    data-collapsed="false"
     aria-label="Christmas background music miniplayer"
-    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[22.5rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3 space-y-2.5"
+    class="music-dock fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:w-[22.5rem] z-40 pixel-frame bg-midnight-900/95 backdrop-blur-md p-3"
   >
-    <!-- Track Header Row -->
+    <!-- Always-Visible Top Bar (Play/Pause + Track Info + Collapse Toggle) -->
     <div class="flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="miniplayer-badge" aria-hidden="true">
-          <!-- Lucide: music (ISC License) -->
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <button
+          type="button"
+          id="audio-play-btn"
+          class="icon-btn icon-btn-primary"
+          aria-pressed="false"
+          aria-label="Play Christmas background music"
+          title="Play / Pause"
+        >
+          <!-- Lucide: play (ISC License) -->
+          <svg id="icon-play" class="icon-svg icon-only-paused" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
           </svg>
-        </span>
-        <div class="min-w-0">
-          <p id="audio-track-title" class="font-pixel text-xs text-parol-warm truncate">
-            Silent Night
-          </p>
+          <!-- Lucide: pause (ISC License) -->
+          <svg id="icon-pause" class="icon-svg icon-only-playing" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            <span class="music-live-dot" aria-hidden="true"></span>
+            <p id="audio-track-title" class="font-pixel text-xs text-parol-warm truncate">
+              Silent Night
+            </p>
+          </div>
           <p id="audio-track-meta" class="font-mono text-[10px] text-cream-300 truncate">
             1/4 · Kevin MacLeod (CC BY 4.0)
           </p>
         </div>
       </div>
 
-      <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 shrink-0">
-        Ready
-      </span>
+      <button
+        type="button"
+        id="audio-collapse-btn"
+        class="icon-btn icon-btn-quiet"
+        aria-expanded="true"
+        aria-controls="music-player-drawer"
+        aria-label="Collapse music miniplayer"
+        title="Collapse / Expand"
+      >
+        <!-- Lucide: chevron-down (ISC License) -->
+        <svg class="icon-svg icon-only-expanded" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+        <!-- Lucide: chevron-up (ISC License) -->
+        <svg class="icon-svg icon-only-collapsed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
     </div>
 
-    <!-- Transport & Volume Controls Row -->
-    <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+    <!-- Collapsible Transport & Volume Drawer -->
+    <div
+      id="music-player-drawer"
+      class="miniplayer-drawer mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2"
+    >
       <div class="flex items-center gap-1.5">
         <button
           type="button"
@@ -484,25 +519,6 @@
 
         <button
           type="button"
-          id="audio-play-btn"
-          class="icon-btn icon-btn-primary"
-          aria-pressed="false"
-          aria-label="Play Christmas background music"
-          title="Play / Pause"
-        >
-          <!-- Lucide: play (ISC License) -->
-          <svg id="icon-play" class="icon-svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="6 3 20 12 6 21 6 3"></polygon>
-          </svg>
-          <!-- Lucide: pause (ISC License) -->
-          <svg id="icon-pause" class="icon-svg hidden" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-          </svg>
-        </button>
-
-        <button
-          type="button"
           id="audio-next-btn"
           class="icon-btn"
           aria-label="Next Christmas track"
@@ -514,9 +530,13 @@
             <line x1="19" y1="5" x2="19" y2="19"></line>
           </svg>
         </button>
+
+        <span id="audio-source-badge" class="font-mono text-[10px] text-cream-300 pl-1">
+          Ready
+        </span>
       </div>
 
-      <div class="flex items-center gap-2 flex-1 max-w-[10.5rem]">
+      <div class="flex items-center gap-2 flex-1 max-w-[9.5rem]">
         <button
           type="button"
           id="audio-mute-btn"
@@ -526,13 +546,13 @@
           title="Mute / Unmute"
         >
           <!-- Lucide: volume-2 (ISC License) -->
-          <svg id="icon-vol-on" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="icon-vol-on" class="icon-svg icon-only-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
           </svg>
           <!-- Lucide: volume-x (ISC License) -->
-          <svg id="icon-vol-off" class="icon-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg id="icon-vol-off" class="icon-svg icon-only-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <line x1="22" y1="9" x2="16" y2="15"></line>
             <line x1="16" y1="9" x2="22" y2="15"></line>
@@ -552,69 +572,213 @@
     </div>
   </aside>
 
-  <!-- STAR CLICK POP-UP MODAL: IMPEACHMENT OF VICE PRESIDENT SARA DUTERTE -->
+  <!-- STAR CLICK POP-UP: INTERACTIVE IMPEACHMENT CHRONICLE BOOK -->
   <div
     id="star-modal"
-    class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     role="dialog"
     aria-modal="true"
     aria-labelledby="star-modal-title"
-    aria-describedby="star-modal-desc"
   >
-    <div class="modal-panel pixel-frame bg-midnight-900 max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-6">
-      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-        <div class="space-y-1.5">
-          <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-            Tree Star Archive · Philippine Civic Briefing
+    <div class="book-shell pixel-frame max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Hardcover Book Header -->
+      <div class="book-header flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10">
+        <div class="min-w-0">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-parol-warm">
+            Tree Star Archive · Interactive Chronicle
           </p>
-          <h2 id="star-modal-title" class="font-pixel text-xl sm:text-2xl text-cream-100 leading-snug">
-            Impeachment of Vice President Sara Duterte
+          <h2 id="star-modal-title" class="font-pixel text-sm sm:text-base text-cream-100 truncate">
+            The December 2026 Impeachment Book
           </h2>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="book-page-indicator" class="font-mono text-xs text-parol-warm px-2 py-1 bg-midnight-950/70 border border-white/10">
+            Page 1 / 5
+          </span>
+          <button
+            type="button"
+            id="star-modal-close"
+            class="btn-secondary min-h-[40px] px-3 text-xs"
+            aria-label="Close impeachment book"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Parchment Book Page Viewport -->
+      <div class="book-stage flex-1 overflow-y-auto p-4 sm:p-6">
+        <div id="book-page-frame" class="book-paper relative">
+          <div class="book-spine-shadow" aria-hidden="true"></div>
+
+          <!-- PAGE 1: COVER / OVERVIEW -->
+          <article class="book-page" data-book-page="0">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
+                <span>Chapter 0 · Preface</span>
+                <span>December 17, 2026</span>
+              </div>
+
+              <h3 class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
+                Impeachment of Vice President Sara Duterte
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
+                On <strong>December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, according to reporting from the <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>Philippine News Agency (PNA)</em>, and <em>The Guardian</em>.
+              </p>
+
+              <div class="book-callout">
+                <p class="font-mono text-xs uppercase tracking-wider text-[#7a4f16] mb-1">How to Read</p>
+                <p class="text-xs sm:text-sm text-[#3a2d1f] leading-relaxed">
+                  Turn the pages below (or press your <strong>Left / Right arrow keys</strong>) to walk through the House vote, the Senate trial, the defense response, and the final holiday page.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PAGE 2: THE HOUSE VOTE -->
+          <article class="book-page hidden" data-book-page="1">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
+                <span>Chapter I · House of Representatives</span>
+                <span>May 11, 2026</span>
+              </div>
+
+              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
+                The 257–25 Impeachment Vote
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
+                Per <em>Philippine Daily Inquirer</em> and <em>GMA News</em>, the House of Representatives voted <strong>257 &ldquo;yes&rdquo;</strong>, 25 &ldquo;no&rdquo;, and 9 abstentions—surpassing the one-third constitutional threshold—to transmit four Articles of Impeachment to the Senate:
+              </p>
+
+              <ul class="space-y-2 text-sm text-[#2d2318] list-disc pl-5 leading-relaxed">
+                <li><strong>Article I:</strong> Alleged misuse of ₱612.5 million in confidential funds across the OVP and DepEd.</li>
+                <li><strong>Article II:</strong> Alleged unexplained wealth and discrepancies in 2022–2024 Statements of Assets, Liabilities, and Net Worth (SALNs).</li>
+                <li><strong>Article III:</strong> Allegations of bribery and procurement irregularities at DepEd.</li>
+                <li><strong>Article IV:</strong> Alleged grave threats directed against national officials.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PAGE 3: THE SENATE TRIAL & VERDICT -->
+          <article class="book-page hidden" data-book-page="2">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
+                <span>Chapter II · Senate Impeachment Court</span>
+                <span>July – Dec 17, 2026</span>
+              </div>
+
+              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
+                Trial &amp; Historic 15–5 Verdict
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
+                As reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court on <strong>July 6, 2026</strong>, with Senate President Francis Escudero presiding. Over months of hearings, House prosecutors narrowed their presentation to focus primarily on Articles I, II, and IV.
+              </p>
+
+              <div class="book-callout">
+                <p class="font-mono text-xs uppercase tracking-wider text-[#8c1d18] mb-1">December 17, 2026 Decision</p>
+                <p class="text-sm text-[#2d2318] leading-relaxed">
+                  According to <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, <strong>15 of 20</strong> eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (unexplained wealth)—clearing the 14-vote two-thirds requirement—resulting in removal from office and perpetual disqualification from public office.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- PAGE 4: DEFENSE & OFFICIAL RESPONSE -->
+          <article class="book-page hidden" data-book-page="3">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
+                <span>Chapter III · Defense &amp; Reactions</span>
+                <span>Dec 16 – 17, 2026</span>
+              </div>
+
+              <h3 class="font-pixel text-lg sm:text-xl text-[#1b140d] leading-snug">
+                The Defense&rsquo;s Stand
+              </h3>
+
+              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
+                During her testimony, Vice President Sara Duterte denied any wrongdoing and rejected the forensic financial analysis presented against her, per <em>Inquirer</em>.
+              </p>
+
+              <p class="text-sm sm:text-base text-[#2d2318] leading-relaxed">
+                In closing arguments on December 16, lead defense counsel <strong>Sheila Sison</strong> argued that the prosecution failed to back its claims with concrete proof, calling the complaint built on speculation (<em>&ldquo;haka-haka&rdquo;</em>).
+              </p>
+
+              <blockquote class="border-l-4 border-[#9b6f00] pl-3.5 py-1 text-sm italic text-[#3a2d1f]">
+                &ldquo;We should ask everyone to stay calm because we really have to respect our institutions regardless if we agree or disagree on certain things.&rdquo;
+                <span class="block not-italic font-mono text-[11px] text-[#7a4f16] mt-1">
+                  — Defense lawyer Michael Poa, as quoted by The Guardian
+                </span>
+              </blockquote>
+            </div>
+          </article>
+
+          <!-- PAGE 5: FINAL PAGE — IMPEACHED SARA PORTRAIT + MERRY CHRISTMAS :) -->
+          <article class="book-page hidden" data-book-page="4">
+            <div class="flex flex-col items-center text-center space-y-4">
+              <div class="w-full flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-[#7a4f16] border-b border-[#c9b48a] pb-2">
+                <span>Final Page · Epilogue</span>
+                <span>Dec 17, 2026</span>
+              </div>
+
+              <div class="impeached-portrait-frame relative">
+                <img
+                  src="./assets/images/sara-duterte-portrait.jpg"
+                  alt="Official Public Domain portrait of Sara Duterte with an archival Impeached stamp"
+                  class="impeached-portrait-img"
+                />
+                <span class="impeached-stamp" aria-hidden="true">IMPEACHED</span>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <h3 class="font-pixel text-xl sm:text-2xl text-[#8c1d18]">
+                  Merry Christmas :)
+                </h3>
+                <p class="font-mono text-[10px] text-[#5c4934]">
+                  Portrait: Office of the Vice President of the Philippines (Public Domain, via Wikimedia Commons) · Sources: Inquirer, GMA News, Manila Bulletin, PNA, The Guardian
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Book Footer Navigation (Prev / Dots / Next) -->
+      <div class="book-footer flex items-center justify-between gap-3 px-5 py-3.5 border-t border-white/10">
+        <button
+          type="button"
+          id="book-prev-btn"
+          class="btn-secondary min-h-[42px] px-3.5 text-xs"
+          disabled
+        >
+          <!-- Lucide: chevron-left (ISC License) -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Prev Page</span>
+        </button>
+
+        <div id="book-dots" class="flex items-center gap-2" role="tablist" aria-label="Book pages">
+          <button type="button" class="book-dot is-active" data-book-goto="0" aria-label="Go to page 1" aria-selected="true"></button>
+          <button type="button" class="book-dot" data-book-goto="1" aria-label="Go to page 2" aria-selected="false"></button>
+          <button type="button" class="book-dot" data-book-goto="2" aria-label="Go to page 3" aria-selected="false"></button>
+          <button type="button" class="book-dot" data-book-goto="3" aria-label="Go to page 4" aria-selected="false"></button>
+          <button type="button" class="book-dot" data-book-goto="4" aria-label="Go to page 5" aria-selected="false"></button>
         </div>
 
         <button
           type="button"
-          id="star-modal-close"
-          class="btn-secondary min-h-[44px] min-w-[44px] px-3 text-sm shrink-0"
-          aria-label="Close impeachment briefing modal"
+          id="book-next-btn"
+          class="btn-primary min-h-[42px] px-3.5 text-xs"
         >
-          Close
-        </button>
-      </div>
-
-      <p id="star-modal-desc" class="text-sm sm:text-base text-cream-200 leading-relaxed">
-        On <strong class="text-cream-100">December 17, 2026</strong>, the Philippine Senate impeachment court concluded the first impeachment trial of a sitting Vice President in Philippine history, according to reporting from the <em>Philippine Daily Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>Philippine News Agency (PNA)</em>, and <em>The Guardian</em>.
-      </p>
-
-      <div class="space-y-3">
-        <h3 class="font-pixel text-xs uppercase tracking-wider text-parol-warm">Key Milestones</h3>
-        <ol class="space-y-3 text-sm text-cream-200 leading-relaxed">
-          <li class="modal-timeline-item">
-            <span class="font-mono text-xs text-parol-warm block">MAY 11, 2026 · HOUSE VOTE</span>
-            Per <em>Inquirer</em> and <em>GMA News</em>, the House of Representatives voted 257–25 (9 abstentions) to impeach Vice President Sara Duterte on four articles covering confidential funds, Statements of Assets, Liabilities, and Net Worth (SALNs) / unexplained wealth, Department of Education procurement, and alleged threats against national officials.
-          </li>
-          <li class="modal-timeline-item">
-            <span class="font-mono text-xs text-parol-warm block">JULY 6 – DECEMBER 2026 · SENATE TRIAL</span>
-            As reported by <em>GMA News</em> and <em>Inquirer</em>, the Senate convened as an impeachment court with Senate President Francis Escudero presiding, with prosecutors streamlining arguments around Articles I, II, and IV.
-          </li>
-          <li class="modal-timeline-item">
-            <span class="font-mono text-xs text-parol-warm block">DECEMBER 17, 2026 · VERDICT</span>
-            According to <em>Inquirer</em>, <em>GMA News</em>, <em>Manila Bulletin</em>, <em>PNA</em>, and <em>The Guardian</em>, 15 of 20 eligible senator-judges voted &ldquo;guilty&rdquo; on Article II (unexplained wealth)—exceeding the 14-vote two-thirds threshold—resulting in removal from office and permanent disqualification from public office.
-          </li>
-        </ol>
-      </div>
-
-      <div class="rounded-none border border-white/10 bg-midnight-950/70 p-4 space-y-2 text-sm text-cream-200 leading-relaxed">
-        <h3 class="font-pixel text-xs uppercase tracking-wider text-cream-100">Defense &amp; Response</h3>
-        <p>
-          During trial testimony, Vice President Duterte denied wrongdoing and rejected the financial analysis presented against her, per <em>Inquirer</em>. In closing arguments, lead defense counsel Sheila Sison described the complaint as built on speculation (<em>&ldquo;haka-haka&rdquo;</em>) rather than verifiable proof. Following the verdict, defense spokesperson Michael Poa told reporters (as quoted by <em>The Guardian</em>) that Duterte&rsquo;s camp would respect the tribunal&rsquo;s decision and urged the public to remain calm and respect democratic institutions.
-        </p>
-      </div>
-
-      <div class="pt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono text-cream-300">
-        <span>Sources: Philippine Daily Inquirer · GMA News · Manila Bulletin · PNA · The Guardian</span>
-        <button type="button" id="star-modal-done" class="btn-primary min-h-[42px] px-4 text-xs">
-          Back to the Tree
+          <span>Next Page</span>
+          <!-- Lucide: chevron-right (ISC License) -->
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
         </button>
       </div>
     </div>
