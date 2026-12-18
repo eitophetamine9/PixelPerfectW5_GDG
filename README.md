@@ -1,6 +1,18 @@
-# Pasko sa Pixel — GDG × Christmas (Pixel Perfect Week 5)
+# Pasko sa Pixel — GDG × Christmas
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-pasko--sa--pixel.vercel.app-F5B700?style=for-the-badge&logo=vercel&logoColor=black)](https://pasko-sa-pixel.vercel.app)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Aseprite](https://img.shields.io/badge/Aseprite-7D929E?style=for-the-badge&logo=aseprite&logoColor=white)](https://www.aseprite.org/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
 A cozy Filipino pixel-art Christmas living room built for **GDGoC-CITU Pixel Perfect Week 5**, celebrating warm lights, *parols*, *Simbang Gabi*, *Noche Buena*, and gathering together with hand-drawn Aseprite pixel sprites, compiled Tailwind CSS, and interactive touches.
+
+- **Live Site:** [https://pasko-sa-pixel.vercel.app](https://pasko-sa-pixel.vercel.app)
+- **Repository:** [github.com/eitophetamine9/PixelPerfectW5_GDG](https://github.com/eitophetamine9/PixelPerfectW5_GDG)
+- **Full Credits & Licenses:** [CREDITS.md](./CREDITS.md)
 
 ---
 
@@ -10,7 +22,7 @@ A cozy Filipino pixel-art Christmas living room built for **GDGoC-CITU Pixel Per
 - **Interactive Noche Buena Table:** Clickable pixel-art dishes (*Hamon*, *Lechon*, *Leche Flan*, and *Puto Bumbong*) that open an enlarged pixel-art inspection pop-up.
 - **Simbang Gabi 9-Night Candle Tracker:** Nine hand-drawn pixel candles (`Dec 16–24`) that automatically light up based on today's date.
 - **Holiday Cork Pin Board (with Hidden Easter Egg):** Tactile framed corkboard where visitors pin colored sticky notes (saved in `localStorage`) alongside a live Christmas countdown—and a discreet hidden pin tucked in the corner that opens the 3D flipping archive book (`assets/easter_egg/`).
-- **Christmas BGM Miniplayer:** Icon-driven miniplayer (Lucide Icons, ISC License) with 4 bundled free-to-use Christmas tracks by Kevin MacLeod (CC BY 4.0), auto-advance, volume control, mute, and collapse.
+- **Christmas BGM Miniplayer:** Icon-driven miniplayer ([Lucide Icons](https://lucide.dev/), ISC License) with 4 bundled free-to-use Christmas tracks by [Kevin MacLeod](https://incompetech.com/) (CC BY 4.0), auto-advance, volume control, mute, and collapse.
 - **Dynamic Cozy Controls:** `Lights: ON / OFF` full-room dimming toggle and 3 *Room Vibe* moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*).
 
 ---
@@ -23,41 +35,46 @@ PixelPerfectW5/
 ├── styles.css                  # Compiled static Tailwind + custom CSS
 ├── package.json                # Tailwind CLI build script
 ├── tailwind.config.js          # Theme color & font configuration
-├── README.md                   # Project guide & AI coding disclosure
+├── README.md                   # Project overview, credits & AI coding disclosure
 ├── CREDITS.md                  # Full asset, font, audio & news source licenses
 ├── src/
 │   ├── input.css               # Tailwind directives, CSS tokens & @keyframes
-│   └── main.js                 # Interactive modal, audio player, reveals & wish wall
+│   └── main.js                 # Interactive modals, audio player, reveals & corkboard
 └── assets/
-    ├── sprites/                # Hand-drawn Aseprite exports (1x native, transparent)
-    │   ├── christmas-tree.gif        (160×220 or 192×256)
-    │   ├── tree-star.gif             (48×48 or 64×64)
-    │   ├── family-opening-gifts.gif  (160×96 or 192×112)
-    │   ├── gifts-pile.png            (128×48)
-    │   └── ...                       (parol, candles, Noche Buena dishes)
+    ├── sprites/                # Hand-drawn Aseprite pixel art by -eitophetamine9
+    │   ├── christmas-tree.gif
+    │   ├── tree-star.gif
+    │   ├── family-opening-gifts.gif
+    │   ├── gifts-pile.png
+    │   ├── parol-gold.gif / parol-simbang-gabi.gif / parol-gdg.gif
+    │   ├── simbang-gabi-candle-lit.gif / simbang-gabi-candle-unlit.png
+    │   └── dish-hamon.png / dish-lechon.png / dish-leche-flan.png / dish-puto-bumbong.png
     ├── pinboard/               # Free-to-use corkboard texture (CC BY 2.0) & Noto pushpins (Apache 2.0)
-    │   ├── cork-board.jpg
-    │   ├── pushpin.svg
-    │   └── round-pin.svg
     ├── easter_egg/             # Hidden pin archive book portrait (Public Domain) & Kenney SFX (CC0)
-    │   ├── sara-duterte-portrait.jpg
-    │   └── sfx/
     └── audio/                  # 4 free-to-use Christmas BGM tracks (CC BY 4.0)
-        ├── silent-night.mp3
-        ├── jingle-bells-calm.mp3
-        ├── it-came-upon-a-midnight-clear.ogg
-        └── jingle-bells-festive.ogg
 ```
 
 ---
 
-## Dropping In Your Custom Assets
+## Assets & Credits
 
-### 1. Pixel Art Sprites (Aseprite)
-Export each sprite at **`100%` (1× native resolution)** with a **transparent background** into `assets/sprites/` using the exact filenames above. Refresh `index.html` and the page automatically replaces the mockup placeholders with your pixel art (scaled sharply via `image-rendering: pixelated`).
+### Original Pixel Art — by `-eitophetamine9`
+All 13 pixel-art sprites in [`assets/sprites/`](./assets/sprites/) were hand-drawn in [Aseprite](https://www.aseprite.org/) by **-eitophetamine9** (zero AI-generated visual assets):
+- **Living Room Scene:** `christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`
+- **Mood-Reactive Filipino Parol:** `parol-gold.gif`, `parol-simbang-gabi.gif`, `parol-gdg.gif`
+- **Simbang Gabi Candles:** `simbang-gabi-candle-lit.gif`, `simbang-gabi-candle-unlit.png`
+- **Noche Buena Dishes:** `dish-hamon.png`, `dish-lechon.png`, `dish-leche-flan.png`, `dish-puto-bumbong.png`
 
-### 2. Free-to-Use Christmas BGM Tracks (Already Included)
-Four Creative Commons (`CC BY 4.0`) Christmas tracks by Kevin MacLeod (`incompetech.com`) are bundled in `assets/audio/` and credited in [CREDITS.md](./CREDITS.md). You can swap any file with another licensed track (e.g., from Pixabay Music) and update `CREDITS.md` accordingly.
+### Third-Party Licensed Assets
+- **Corkboard Texture:** *Cork 01* by **merc boyan** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cork_01.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/))
+- **Pushpin Icons:** *Noto Emoji v2.034* (`pushpin.svg` & `round-pin.svg`) by **Google** ([GitHub](https://github.com/googlefonts/noto-emoji), [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0))
+- **Background Music (4 Tracks):** *Silent Night*, *Jingle Bells Calm*, *It Came Upon a Midnight Clear*, and *Jingle Bells* by **Kevin MacLeod** ([incompetech.com](https://incompetech.com/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))
+- **Book Page-Flip SFX:** *RPG Audio* (`bookOpen`, `bookFlip1–3`, `bookClose`) by **Kenney** ([kenney.nl/assets/rpg-audio](https://kenney.nl/assets/rpg-audio), [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/))
+- **Archive Portrait:** *Vice President Sara Z. Duterte Official Photo* by the **Office of the Vice President of the Philippines** ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg), Public Domain `PD-PhilippinesGov`)
+- **UI Icons:** [Lucide Icons](https://lucide.dev/) (ISC License)
+- **Fonts:** [Silkscreen](https://fonts.google.com/specimen/Silkscreen), [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans), and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via [Google Fonts](https://fonts.google.com/) (SIL OFL 1.1)
+
+Full license details and news attributions are documented in [CREDITS.md](./CREDITS.md).
 
 ---
 
@@ -81,4 +98,4 @@ Serve the folder locally with any static server (e.g., `npx serve .` or VS Code 
 ## Contest Compliance & AI Disclosure
 
 - **AI Tools Used:** **Gemini** and **Google Antigravity** were used for **coding assistance only**, in full compliance with GDGoC-CITU Pixel Perfect Week 5 rules.
-- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is hand-drawn original work by the author; the cork pinboard uses a CC BY 2.0 Wikimedia cork texture and Apache 2.0 Google Noto Emoji pushpins (`assets/pinboard/`); the hidden archive book uses an official Public Domain portrait from Wikimedia Commons (`assets/easter_egg/sara-duterte-portrait.jpg`) and Kenney CC0 SFX (`assets/easter_egg/sfx/`); UI icons are from Lucide Icons (ISC License); decorative elements are pure CSS; all licenses are documented in [CREDITS.md](./CREDITS.md).
+- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is original hand-drawn work by **-eitophetamine9**; all third-party assets are properly licensed and credited in [CREDITS.md](./CREDITS.md).
