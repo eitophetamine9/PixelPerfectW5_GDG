@@ -1548,26 +1548,33 @@ html[data-lights="off"] .cork-board-surface {
 
 .wish-empty-state {
   position: relative;
-  grid-column: 1 / -1;
-  max-width: 26rem;
-  margin: 0.35rem auto 0;
   background: #faf2db;
   color: #1f1914;
   border: 1px solid rgba(92, 65, 32, 0.35);
-  padding: 1.35rem 1.15rem 1.1rem;
+  padding: 1.25rem 0.95rem 1rem;
   text-align: center;
   box-shadow: 3px 7px 18px rgba(0, 0, 0, 0.36);
-  transform: rotate(-0.6deg);
+  transform: rotate(-0.8deg);
+  margin-top: 10px;
+}
+
+.wish-empty-state.is-solo {
+  grid-column: 1 / -1;
+  max-width: 26rem;
+  margin: 0.35rem auto 0;
+  padding: 1.35rem 1.15rem 1.1rem;
 }
 
 .countdown-grid {
   display: inline-grid;
-  grid-template-columns: repeat(4, minmax(54px, 1fr));
-  gap: 0.5rem;
+  grid-template-columns: repeat(4, minmax(46px, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 256px;
 }
 
 .countdown-cell {
-  padding: 0.55rem 0.45rem;
+  padding: 0.45rem 0.3rem;
   background: #141c24;
   border: 1.5px solid #8c6d46;
 }
@@ -1575,16 +1582,16 @@ html[data-lights="off"] .cork-board-surface {
 .countdown-value {
   display: block;
   font-family: "Silkscreen", monospace;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   color: var(--accent-bright);
   line-height: 1.1;
 }
 
 .countdown-label {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.2rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
+  font-size: 9px;
   text-transform: uppercase;
   color: #dfd6c3;
 }

@@ -1059,74 +1059,73 @@
       clearCountdownTimer();
       wishList.innerHTML = "";
 
+      // Always keep the Countdown to December 25 card pinned on the corkboard
+      const countdownLi = document.createElement("li");
+      countdownLi.className = `wish-empty-state space-y-3${wishes.length === 0 ? " is-solo" : ""}`;
+
+      const countdownPin = document.createElement("img");
+      countdownPin.src = "./assets/pinboard/pushpin.svg";
+      countdownPin.alt = "";
+      countdownPin.width = 24;
+      countdownPin.height = 24;
+      countdownPin.className = "note-pin-icon";
+      countdownPin.setAttribute("aria-hidden", "true");
+
+      const label = document.createElement("p");
+      label.className = "font-mono text-[11px] uppercase tracking-wider text-[#8c1d18]";
+      label.textContent = "Countdown to December 25";
+
+      const grid = document.createElement("div");
+      grid.className = "countdown-grid";
+
+      const units = [
+        { key: "days", label: "Days" },
+        { key: "hours", label: "Hours" },
+        { key: "mins", label: "Mins" },
+        { key: "secs", label: "Secs" }
+      ];
+      const valueNodes = {};
+
+      units.forEach((u) => {
+        const cell = document.createElement("div");
+        cell.className = "countdown-cell";
+        const valSpan = document.createElement("span");
+        valSpan.className = "countdown-value";
+        valSpan.textContent = "00";
+        const lblSpan = document.createElement("span");
+        lblSpan.className = "countdown-label";
+        lblSpan.textContent = u.label;
+        cell.appendChild(valSpan);
+        cell.appendChild(lblSpan);
+        grid.appendChild(cell);
+        valueNodes[u.key] = valSpan;
+      });
+
+      const updateCountdownUI = () => {
+        const c = getChristmasCountdown();
+        if (c.isChristmasDay) {
+          label.textContent = "December 25 · Merry Christmas";
+        }
+        valueNodes.days.textContent = String(c.days).padStart(2, "0");
+        valueNodes.hours.textContent = String(c.hours).padStart(2, "0");
+        valueNodes.mins.textContent = String(c.mins).padStart(2, "0");
+        valueNodes.secs.textContent = String(c.secs).padStart(2, "0");
+      };
+
+      countdownLi.appendChild(countdownPin);
+      countdownLi.appendChild(label);
+      countdownLi.appendChild(grid);
+
       if (wishes.length === 0) {
-        const emptyLi = document.createElement("li");
-        emptyLi.className = "wish-empty-state space-y-4";
-
-        const pinImg = document.createElement("img");
-        pinImg.src = "./assets/pinboard/pushpin.svg";
-        pinImg.alt = "";
-        pinImg.width = 24;
-        pinImg.height = 24;
-        pinImg.className = "note-pin-icon";
-        pinImg.setAttribute("aria-hidden", "true");
-
-        const label = document.createElement("p");
-        label.className = "font-mono text-xs uppercase tracking-wider text-[#8c1d18]";
-        label.textContent = "Countdown to December 25";
-
-        const grid = document.createElement("div");
-        grid.className = "countdown-grid";
-
-        const units = [
-          { key: "days", label: "Days" },
-          { key: "hours", label: "Hours" },
-          { key: "mins", label: "Mins" },
-          { key: "secs", label: "Secs" }
-        ];
-        const valueNodes = {};
-
-        units.forEach((u) => {
-          const cell = document.createElement("div");
-          cell.className = "countdown-cell";
-          const valSpan = document.createElement("span");
-          valSpan.className = "countdown-value";
-          valSpan.textContent = "00";
-          const lblSpan = document.createElement("span");
-          lblSpan.className = "countdown-label";
-          lblSpan.textContent = u.label;
-          cell.appendChild(valSpan);
-          cell.appendChild(lblSpan);
-          grid.appendChild(cell);
-          valueNodes[u.key] = valSpan;
-        });
-
         const emptyHint = document.createElement("p");
         emptyHint.className = "text-xs text-[#4a3b2a]";
         emptyHint.textContent = 'No holiday notes pinned yet. Click "+ Pin a Wish" above to tack one onto the board.';
-
-        const updateCountdownUI = () => {
-          const c = getChristmasCountdown();
-          if (c.isChristmasDay) {
-            label.textContent = "December 25 · Merry Christmas";
-          }
-          valueNodes.days.textContent = String(c.days).padStart(2, "0");
-          valueNodes.hours.textContent = String(c.hours).padStart(2, "0");
-          valueNodes.mins.textContent = String(c.mins).padStart(2, "0");
-          valueNodes.secs.textContent = String(c.secs).padStart(2, "0");
-        };
-
-        emptyLi.appendChild(pinImg);
-        emptyLi.appendChild(label);
-        emptyLi.appendChild(grid);
-        emptyLi.appendChild(emptyHint);
-        wishList.appendChild(emptyLi);
-        wishCount.textContent = "0 notes pinned";
-
-        updateCountdownUI();
-        countdownTimer = window.setInterval(updateCountdownUI, 1000);
-        return;
+        countdownLi.appendChild(emptyHint);
       }
+
+      wishList.appendChild(countdownLi);
+      updateCountdownUI();
+      countdownTimer = window.setInterval(updateCountdownUI, 1000);
 
       wishes.forEach((wish, idx) => {
         const li = document.createElement("li");
