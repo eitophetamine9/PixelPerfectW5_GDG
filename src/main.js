@@ -119,7 +119,7 @@
         if (!choice) return;
         root.setAttribute("data-theme", choice);
         themeButtons.forEach((item) => {
-          const active = item === btn;
+          const active = item.getAttribute("data-theme-choice") === choice;
           item.classList.toggle("is-active", active);
           item.setAttribute("aria-pressed", String(active));
         });
@@ -952,8 +952,8 @@
       slot.appendChild(placeholder);
 
       const dateLabel = document.createElement("span");
-      dateLabel.className = `font-mono text-[10px] ${isLit ? "text-parol-warm" : "text-cream-300"}`;
-      dateLabel.textContent = `Dec ${dayNum}`;
+      dateLabel.className = `font-mono text-[9px] leading-none ${isLit ? "text-parol-warm" : "text-cream-300"}`;
+      dateLabel.textContent = `${dayNum}`;
 
       li.appendChild(slot);
       li.appendChild(dateLabel);
@@ -976,6 +976,8 @@
      ======================================================================== */
   function initWishWall() {
     const form = document.getElementById("wish-form");
+    const composerToggle = document.getElementById("wish-composer-toggle");
+    const composerPanel = document.getElementById("wish-composer-panel");
     const authorInput = document.getElementById("wish-author");
     const messageInput = document.getElementById("wish-message");
     const feedback = document.getElementById("wish-feedback");
@@ -984,6 +986,23 @@
     const presetButtons = document.querySelectorAll("[data-wish-preset]");
 
     if (!form || !authorInput || !messageInput || !wishList || !wishCount) return;
+
+    const setComposerOpen = (open) => {
+      if (!composerPanel || !composerToggle) return;
+      composerPanel.classList.toggle("hidden", !open);
+      composerToggle.setAttribute("aria-expanded", String(open));
+      composerToggle.textContent = open ? "Close Form" : "+ Pin a Wish";
+      if (open) {
+        authorInput.focus();
+      }
+    };
+
+    if (composerToggle && composerPanel) {
+      composerToggle.addEventListener("click", () => {
+        const isClosed = composerPanel.classList.contains("hidden");
+        setComposerOpen(isClosed);
+      });
+    }
 
     const STORAGE_KEY = "gdg_christmas_wishes_v2";
     const TILT_STEPS = [-2.1, 1.5, -1.2, 2.0, -0.8, 1.3];
@@ -1084,7 +1103,7 @@
 
         const emptyHint = document.createElement("p");
         emptyHint.className = "text-xs text-[#4a3b2a]";
-        emptyHint.textContent = "No holiday notes pinned yet. Write one on the left to tack it onto the board.";
+        emptyHint.textContent = 'No holiday notes pinned yet. Click "+ Pin a Wish" above to tack one onto the board.';
 
         const updateCountdownUI = () => {
           const c = getChristmasCountdown();
@@ -1213,6 +1232,7 @@
       if (feedback) {
         feedback.textContent = "Note pinned to the corkboard!";
       }
+      window.setTimeout(() => setComposerOpen(false), 450);
     });
 
     renderWishes();

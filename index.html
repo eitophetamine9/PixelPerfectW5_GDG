@@ -65,8 +65,8 @@
 
   <!-- Site Navigation -->
   <header class="site-header sticky top-0 z-40 border-b border-white/10 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#scene" class="inline-flex items-center gap-3 min-h-[44px] group focus-ring">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
+      <a href="#scene" class="inline-flex items-center gap-2.5 min-h-[44px] group focus-ring shrink-0">
         <span class="gdg-pixel-mark" aria-hidden="true">
           <span class="bg-gdg-blue"></span>
           <span class="bg-gdg-red"></span>
@@ -78,18 +78,28 @@
         </span>
       </a>
 
-      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
-        <a href="#scene" class="nav-link">The Tree</a>
-        <a href="#traditions" class="nav-link">Noche Buena</a>
-        <a href="#wish-wall" class="nav-link">Wish Wall</a>
-        <a href="#credits" class="nav-link">Credits</a>
-      </nav>
+      <!-- Room Vibe Switcher (Compact in Header on Desktop) -->
+      <div class="hidden lg:flex items-center gap-2" role="group" aria-label="Choose room vibe">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-cream-300 pr-1">
+          Room Vibe
+        </span>
+        <button type="button" class="theme-pill is-active" data-theme-choice="gold" aria-pressed="true">
+          Parol Gold
+        </button>
+        <button type="button" class="theme-pill" data-theme-choice="simbang-gabi" aria-pressed="false">
+          Simbang Gabi
+        </button>
+        <button type="button" class="theme-pill" data-theme-choice="gdg" aria-pressed="false">
+          GDG Night
+        </button>
+      </div>
 
       <div class="flex items-center gap-2">
+        <a href="#credits" class="hidden sm:inline-flex nav-link text-xs">Credits</a>
         <button
           type="button"
           id="lights-toggle"
-          class="btn-secondary min-h-[44px] px-3.5 text-xs sm:text-sm"
+          class="btn-secondary min-h-[40px] px-3 text-xs"
           aria-pressed="true"
         >
           <span class="status-dot" aria-hidden="true"></span>
@@ -99,7 +109,7 @@
         <button
           type="button"
           id="menu-toggle"
-          class="md:hidden btn-secondary min-h-[44px] min-w-[44px] px-3 text-xs"
+          class="lg:hidden btn-secondary min-h-[40px] min-w-[44px] px-3 text-xs"
           aria-expanded="false"
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
@@ -109,43 +119,54 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Navigation & Room Vibe Drawer -->
     <nav
       id="mobile-nav"
       aria-label="Mobile navigation"
-      class="hidden md:hidden border-t border-white/10 bg-midnight-950/95 px-5 py-3"
+      class="hidden lg:hidden border-t border-white/10 bg-midnight-950/95 px-5 py-3 space-y-3"
     >
       <div class="flex flex-col gap-1">
-        <a href="#scene" class="mobile-nav-link">The Tree</a>
-        <a href="#traditions" class="mobile-nav-link">Noche Buena</a>
-        <a href="#wish-wall" class="mobile-nav-link">Wish Wall</a>
+        <a href="#scene" class="mobile-nav-link">Christmas Scene</a>
+        <a href="#wish-wall" class="mobile-nav-link">Holiday Pin Board</a>
         <a href="#credits" class="mobile-nav-link">Credits</a>
+      </div>
+      <div class="pt-2 border-t border-white/10 space-y-2">
+        <span class="block font-mono text-[10px] uppercase tracking-wider text-cream-300">Room Vibe</span>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Choose room vibe on mobile">
+          <button type="button" class="theme-pill is-active" data-theme-choice="gold" aria-pressed="true">
+            Parol Gold
+          </button>
+          <button type="button" class="theme-pill" data-theme-choice="simbang-gabi" aria-pressed="false">
+            Simbang Gabi
+          </button>
+          <button type="button" class="theme-pill" data-theme-choice="gdg" aria-pressed="false">
+            GDG Night
+          </button>
+        </div>
       </div>
     </nav>
   </header>
 
   <main id="main-content" class="relative z-10">
-    <!-- SECTION 1: HERO & INTERACTIVE PIXEL TREE STAGE -->
-    <section id="scene" class="hero-section min-h-[calc(100vh-5.75rem)] flex items-start lg:items-center pt-6 sm:pt-8 lg:pt-6">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Editorial Copy Column -->
-          <div class="lg:col-span-5 space-y-6 hero-enter">
-            <h1 class="font-pixel text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.2] text-cream-100">
-              Merry Christmas<br />
-              <span class="text-parol-warm">and Happy Holidays!</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-cream-200 leading-relaxed max-w-prose">
-              Maayong Pasko! Pull up a chair, light a parol, and share the night with GDGoC-CITU. Tap the star on the tree to open tonight&rsquo;s chronicle.
-            </p>
-
-            <!-- Room Vibe Selector -->
+    <!-- UNIFIED SINGLE-SCREEN CHRISTMAS SHOWCASE SECTION -->
+    <section id="scene" class="showcase-section pt-3 sm:pt-4 lg:pt-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- LEFT COLUMN (5 cols): Greeting + Simbang Gabi + Cork Pin Board -->
+          <div class="lg:col-span-5 flex flex-col gap-3.5 hero-enter">
+            <!-- 1. Festive Greeting Card -->
             <div class="space-y-2.5 pt-1">
-              <span class="block font-mono text-xs uppercase tracking-wider text-cream-300">
-                Room Vibe
-              </span>
-              <div class="flex flex-wrap gap-2" role="group" aria-label="Choose room glow theme">
+              <h1 class="font-pixel text-2xl sm:text-3xl xl:text-[2.05rem] leading-[1.18] text-cream-100">
+                Merry Christmas <span class="text-parol-warm">and Happy Holidays!</span>
+              </h1>
+
+              <p class="text-sm sm:text-[15px] text-cream-200 leading-relaxed">
+                Maayong Pasko! Pull up a chair, light a parol, and share the night with GDGoC-CITU. Tap the star on the tree to open tonight&rsquo;s chronicle.
+              </p>
+
+              <!-- Mobile/Tablet Room Vibe Pills (shown below lg) -->
+              <div class="flex flex-wrap items-center gap-2 pt-1 lg:hidden" role="group" aria-label="Choose room vibe">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cream-300 w-full">Room Vibe</span>
                 <button type="button" class="theme-pill is-active" data-theme-choice="gold" aria-pressed="true">
                   Parol Gold
                 </button>
@@ -158,24 +179,149 @@
               </div>
             </div>
 
-            <!-- Primary Hero Action (Gold) -->
-            <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="#wish-wall" class="btn-primary min-h-[46px] px-5">
-                Pin a Holiday Wish
-              </a>
+            <!-- 2. Compact Simbang Gabi 9-Candle Tracker (Dec 16 - 24) -->
+            <div id="traditions" class="pixel-card px-3.5 py-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-pixel text-xs text-cream-100">Simbang Gabi</h2>
+                <span id="simbang-gabi-status" class="font-mono text-[10px] text-parol-warm">
+                  3 of 9 nights lit · Dec 16–24
+                </span>
+              </div>
+              <ol
+                id="simbang-gabi-grid"
+                class="grid grid-cols-9 gap-1"
+                aria-label="Simbang Gabi nine-night candle tracker from December 16 to December 24"
+              >
+                <!-- Populated dynamically by src/main.js based on today's date -->
+              </ol>
+            </div>
+
+            <!-- 3. Holiday Cork Pin Board + Collapsible Gold "Pin a Holiday Wish" Composer + Hidden Pin -->
+            <div id="wish-wall" class="cork-board-frame relative flex flex-col">
+              <div class="cork-board-surface relative flex flex-col">
+                <!-- Pinned Header Bar with Gold Pin CTA -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="cork-header-card">
+                    <img src="./assets/pinboard/pushpin.svg" alt="" width="16" height="16" class="cork-header-pin" aria-hidden="true" />
+                    <h2 class="font-pixel text-xs text-[#1b140d]">
+                      Holiday Pin Board
+                    </h2>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span id="wish-count" class="cork-count-tag font-mono text-[10px]">
+                      0 notes pinned
+                    </span>
+                    <button
+                      type="button"
+                      id="wish-composer-toggle"
+                      class="btn-primary min-h-[34px] px-2.5 text-[11px]"
+                      aria-expanded="false"
+                      aria-controls="wish-composer-panel"
+                    >
+                      + Pin a Wish
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Inline Collapsible Note Composer (Opens cleanly when clicking "+ Pin a Wish") -->
+                <div id="wish-composer-panel" class="hidden mb-3 p-3.5 bg-midnight-950/92 border border-parol-warm/40 space-y-2.5">
+                  <div class="flex flex-wrap gap-1.5" aria-label="Quick holiday wish presets">
+                    <button
+                      type="button"
+                      class="preset-chip preset-chip-featured"
+                      data-wish-preset="Maayong Pasko! Warm nights, good food, and happy holidays to everyone at GDGoC-CITU."
+                    >
+                      Maayong Pasko!
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-wish-preset="May every table be full this Noche Buena and every pixel line up on the first try."
+                    >
+                      Noche Buena
+                    </button>
+                    <button
+                      type="button"
+                      class="preset-chip"
+                      data-wish-preset="Here is to building together again in 2027—stay warm and rest well!"
+                    >
+                      Cheers to 2027
+                    </button>
+                  </div>
+
+                  <form id="wish-form" class="space-y-2" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <label for="wish-author" class="sr-only">Your Name</label>
+                        <input
+                          id="wish-author"
+                          name="author"
+                          type="text"
+                          maxlength="32"
+                          placeholder="Your name (e.g., Erick)"
+                          class="field-input field-input-compact"
+                          required
+                        />
+                      </div>
+                      <button type="submit" class="btn-primary min-h-[38px] text-xs">
+                        Pin Note to Board
+                      </button>
+                    </div>
+                    <div>
+                      <label for="wish-message" class="sr-only">Holiday Note</label>
+                      <textarea
+                        id="wish-message"
+                        name="message"
+                        rows="2"
+                        maxlength="160"
+                        placeholder="Write a warm holiday wish..."
+                        class="field-input field-input-compact resize-none"
+                        required
+                      ></textarea>
+                    </div>
+                    <p id="wish-feedback" class="text-[11px] font-mono min-h-[1rem] text-parol-warm" role="status" aria-live="polite"></p>
+                  </form>
+                </div>
+
+                <!-- Pinned Notes / Countdown Empty State -->
+                <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1 content-start pb-6" aria-live="polite">
+                  <!-- Populated and persisted via src/main.js -->
+                </ul>
+
+                <!-- Hidden Easter Egg Pin tucked discreetly into the shadowed bottom-right cork corner -->
+                <button
+                  type="button"
+                  id="easter-egg-pin"
+                  class="secret-cork-pin focus-ring"
+                  aria-haspopup="dialog"
+                  aria-controls="easter-egg-modal"
+                  aria-label="Inspect loose pin in the corner of the corkboard"
+                >
+                  <img
+                    src="./assets/pinboard/round-pin.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                    class="secret-pin-img"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Interactive Pixel Art Stage Column -->
-          <div class="lg:col-span-7 hero-enter hero-enter-delay">
+          <!-- RIGHT COLUMN (7 cols): Living Room Pixel Tree Stage + Noche Buena Table -->
+          <div class="lg:col-span-7 flex flex-col gap-3.5 hero-enter hero-enter-delay">
+            <!-- 1. Living Room Scene Stage -->
             <div class="scene-stage pixel-frame relative overflow-hidden">
               <!-- Stage Controls Bar -->
-              <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-midnight-950/75 text-xs font-mono">
-                <span class="text-cream-200 truncate">LIVING ROOM · DEC 17, 2026</span>
+              <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-white/10 bg-midnight-950/75 text-[11px] font-mono">
+                <span class="text-cream-200 truncate">LIVING ROOM · DECEMBER 2026</span>
                 <button
                   type="button"
                   id="guides-toggle"
-                  class="text-parol-warm hover:text-cream-100 underline underline-offset-4 min-h-[36px] px-1.5 transition-colors focus-ring"
+                  class="text-parol-warm hover:text-cream-100 underline underline-offset-4 min-h-[32px] px-1.5 transition-colors focus-ring"
                   aria-pressed="true"
                 >
                   Asset Guides: ON
@@ -183,7 +329,7 @@
               </div>
 
               <!-- Cozy Room & Layered Sprites Stage -->
-              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-10 pb-5 sm:pt-11 sm:pb-6">
+              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-9 pb-4 sm:pt-10 sm:pb-5">
                 <!-- Scene Pixel String Lights Row (steps() blink timing) -->
                 <div class="scene-string-lights light-source" aria-hidden="true">
                   <div class="sprite-slot sprite-string-lights" data-sprite-slot="string-lights">
@@ -267,7 +413,7 @@
 
                 <!-- Modular Layered Pixel Scene -->
                 <div class="scene-assembly light-source relative flex flex-col items-center">
-                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> 96x96 display, no label text) -->
+                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> scaled cleanly, no label text) -->
                   <button
                     type="button"
                     id="star-trigger"
@@ -316,7 +462,7 @@
                   </div>
 
                   <!-- 3 & 4. BASE ROW: GIFTS UNDER TREE + FAMILY OF 4 OPENING GIFTS -->
-                  <div class="scene-foreground relative z-20 -mt-10 sm:-mt-12 w-full flex flex-col sm:flex-row items-center sm:items-end justify-center gap-3 sm:gap-4">
+                  <div class="scene-foreground relative z-20 -mt-9 sm:-mt-11 w-full flex flex-col sm:flex-row items-center sm:items-end justify-center gap-3">
                     <!-- Gifts Under the Tree (128x48 native) -->
                     <div class="gifts-wrapper hover-lift">
                       <div class="sprite-slot sprite-gifts" data-sprite-slot="gifts-pile">
@@ -367,247 +513,81 @@
                 <div class="room-floor" aria-hidden="true"></div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- SECTION 2: SIMBANG GABI TRACKER & NOCHE BUENA TABLE -->
-    <section id="traditions" class="py-16 sm:py-24 border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <!-- Simbang Gabi 9-Night Candle Tracker (Dec 16 - Dec 24) -->
-        <div class="pixel-card p-6 sm:p-7 space-y-5 reveal-item">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div class="space-y-1">
-              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-                Simbang Gabi · Dec 16 – 24
-              </p>
-              <h2 class="font-pixel text-xl sm:text-2xl text-cream-100">
-                Nine Dawn Candles
-              </h2>
-            </div>
-            <span id="simbang-gabi-status" class="font-mono text-xs text-parol-warm">
-              2 of 9 nights lit
-            </span>
-          </div>
-
-          <ol
-            id="simbang-gabi-grid"
-            class="grid grid-cols-3 sm:grid-cols-9 gap-2.5 sm:gap-3"
-            aria-label="Simbang Gabi nine-night candle tracker from December 16 to December 24"
-          >
-            <!-- Populated dynamically by src/main.js based on today's date -->
-          </ol>
-        </div>
-
-        <!-- Noche Buena Table (5 Classic Filipino Christmas Dishes) -->
-        <div class="pixel-card p-6 sm:p-7 space-y-6 reveal-item reveal-delay-1">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div class="space-y-1">
-              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-                Midnight Feast · Hover or Focus a Dish
-              </p>
-              <h2 class="font-pixel text-xl sm:text-2xl text-cream-100">
-                Noche Buena Table
-              </h2>
-            </div>
-            <p class="font-mono text-xs text-cream-300">
-              4 Filipino Christmas staples ready for Aseprite sprites
-            </p>
-          </div>
-
-          <div class="noche-table-surface relative">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <!-- 1. Hamon -->
-              <button type="button" class="dish-item group focus-ring" aria-label="Hamon: Sweet pineapple-glazed Christmas ham">
-                <span class="dish-tooltip" role="tooltip">
-                  <strong>Hamon</strong>
-                  <span>Glazed Christmas ham</span>
-                </span>
-                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-hamon">
-                  <img src="./assets/sprites/dish-hamon.png" alt="Pixel art Hamon" width="64" height="48" class="pixel-art sprite-img" />
-                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
-                    <span class="css-dish dish-hamon-shape"></span>
-                    <span class="placeholder-meta">dish-hamon.png</span>
-                  </div>
-                </div>
-                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Hamon</span>
-              </button>
-
-              <!-- 2. Lechon -->
-              <button type="button" class="dish-item group focus-ring" aria-label="Lechon: Crispy golden Cebuano roast pig">
-                <span class="dish-tooltip" role="tooltip">
-                  <strong>Lechon</strong>
-                  <span>Crispy Cebu roast</span>
-                </span>
-                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-lechon">
-                  <img src="./assets/sprites/dish-lechon.png" alt="Pixel art Lechon" width="64" height="48" class="pixel-art sprite-img" />
-                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
-                    <span class="css-dish dish-lechon-shape"></span>
-                    <span class="placeholder-meta">dish-lechon.png</span>
-                  </div>
-                </div>
-                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Lechon</span>
-              </button>
-
-              <!-- 3. Leche Flan -->
-              <button type="button" class="dish-item group focus-ring" aria-label="Leche Flan: Creamy Filipino caramel custard dessert">
-                <span class="dish-tooltip" role="tooltip">
-                  <strong>Leche Flan</strong>
-                  <span>Caramel custard dessert</span>
-                </span>
-                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-leche-flan">
-                  <img src="./assets/sprites/dish-leche-flan.png" alt="Pixel art Leche Flan" width="64" height="48" class="pixel-art sprite-img" />
-                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
-                    <span class="css-dish dish-flan-shape"></span>
-                    <span class="placeholder-meta">dish-leche-flan.png</span>
-                  </div>
-                </div>
-                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Leche Flan</span>
-              </button>
-
-              <!-- 4. Puto Bumbong -->
-              <button type="button" class="dish-item group focus-ring" aria-label="Puto Bumbong: Bamboo-steamed purple sticky rice with coconut">
-                <span class="dish-tooltip" role="tooltip">
-                  <strong>Puto Bumbong</strong>
-                  <span>Steamed sticky rice</span>
-                </span>
-                <div class="sprite-slot sprite-dish" data-sprite-slot="dish-puto-bumbong">
-                  <img src="./assets/sprites/dish-puto-bumbong.png" alt="Pixel art Puto Bumbong" width="64" height="48" class="pixel-art sprite-img" />
-                  <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
-                    <span class="css-dish dish-puto-shape"></span>
-                    <span class="placeholder-meta">dish-puto-bumbong.png</span>
-                  </div>
-                </div>
-                <span class="font-pixel text-[11px] text-cream-100 group-hover:text-parol-warm transition-colors">Puto Bumbong</span>
-              </button>
-            </div>
-            <div class="noche-tablecloth-edge" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: INTERACTIVE HOLIDAY CORK PIN BOARD -->
-    <section id="wish-wall" class="py-16 sm:py-24 border-t border-white/10">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Note Composer Pad -->
-          <div class="lg:col-span-4 pixel-card p-6 space-y-5 reveal-item">
-            <div class="space-y-2">
-              <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-                Community Pin Board
-              </p>
-              <h2 class="font-pixel text-2xl text-cream-100">Pin a Holiday Wish</h2>
-              <p class="text-sm text-cream-300 leading-relaxed">
-                Write a holiday note and tack it onto the corkboard. Saved right in your browser.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-2" aria-label="Quick holiday wish presets">
-              <button
-                type="button"
-                class="preset-chip preset-chip-featured"
-                data-wish-preset="Maayong Pasko! Warm nights, good food, and happy holidays to everyone at GDGoC-CITU."
-              >
-                Maayong Pasko!
-              </button>
-              <button
-                type="button"
-                class="preset-chip"
-                data-wish-preset="May every table be full this Noche Buena and every pixel line up on the first try."
-              >
-                Noche Buena
-              </button>
-              <button
-                type="button"
-                class="preset-chip"
-                data-wish-preset="Here is to building together again in 2027—stay warm and rest well!"
-              >
-                Cheers to 2027
-              </button>
-            </div>
-
-            <form id="wish-form" class="space-y-4" novalidate>
-              <div class="space-y-1.5">
-                <label for="wish-author" class="block font-mono text-xs uppercase text-cream-200">
-                  Your Name
-                </label>
-                <input
-                  id="wish-author"
-                  name="author"
-                  type="text"
-                  maxlength="32"
-                  placeholder="e.g., Erick from CIT-U"
-                  class="field-input"
-                  required
-                />
+            <!-- 2. Noche Buena Table (4 Classic Filipino Christmas Dishes) -->
+            <div class="pixel-card p-3.5 sm:p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-pixel text-xs sm:text-sm text-cream-100">Noche Buena Table</h2>
+                <span class="font-mono text-[10px] text-parol-warm">Hover or focus a dish</span>
               </div>
 
-              <div class="space-y-1.5">
-                <label for="wish-message" class="block font-mono text-xs uppercase text-cream-200">
-                  Holiday Note
-                </label>
-                <textarea
-                  id="wish-message"
-                  name="message"
-                  rows="3"
-                  maxlength="160"
-                  placeholder="Write a warm holiday wish..."
-                  class="field-input resize-none"
-                  required
-                ></textarea>
-              </div>
+              <div class="noche-table-surface relative">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <!-- 1. Hamon -->
+                  <button type="button" class="dish-item group focus-ring" aria-label="Hamon: Sweet pineapple-glazed Christmas ham">
+                    <span class="dish-tooltip" role="tooltip">
+                      <strong>Hamon</strong>
+                      <span>Glazed Christmas ham</span>
+                    </span>
+                    <div class="sprite-slot sprite-dish" data-sprite-slot="dish-hamon">
+                      <img src="./assets/sprites/dish-hamon.png" alt="Pixel art Hamon" width="64" height="48" class="pixel-art sprite-img" />
+                      <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                        <span class="css-dish dish-hamon-shape"></span>
+                        <span class="placeholder-meta">dish-hamon.png</span>
+                      </div>
+                    </div>
+                    <span class="font-pixel text-[10px] text-cream-100 group-hover:text-parol-warm transition-colors">Hamon</span>
+                  </button>
 
-              <p id="wish-feedback" class="text-xs font-mono min-h-[1rem] text-parol-warm" role="status" aria-live="polite"></p>
+                  <!-- 2. Lechon -->
+                  <button type="button" class="dish-item group focus-ring" aria-label="Lechon: Crispy golden Cebuano roast pig">
+                    <span class="dish-tooltip" role="tooltip">
+                      <strong>Lechon</strong>
+                      <span>Crispy Cebu roast</span>
+                    </span>
+                    <div class="sprite-slot sprite-dish" data-sprite-slot="dish-lechon">
+                      <img src="./assets/sprites/dish-lechon.png" alt="Pixel art Lechon" width="64" height="48" class="pixel-art sprite-img" />
+                      <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                        <span class="css-dish dish-lechon-shape"></span>
+                        <span class="placeholder-meta">dish-lechon.png</span>
+                      </div>
+                    </div>
+                    <span class="font-pixel text-[10px] text-cream-100 group-hover:text-parol-warm transition-colors">Lechon</span>
+                  </button>
 
-              <button type="submit" class="btn-primary w-full min-h-[46px]">
-                Pin Note to Board
-              </button>
-            </form>
-          </div>
+                  <!-- 3. Leche Flan -->
+                  <button type="button" class="dish-item group focus-ring" aria-label="Leche Flan: Creamy Filipino caramel custard dessert">
+                    <span class="dish-tooltip" role="tooltip">
+                      <strong>Leche Flan</strong>
+                      <span>Caramel custard dessert</span>
+                    </span>
+                    <div class="sprite-slot sprite-dish" data-sprite-slot="dish-leche-flan">
+                      <img src="./assets/sprites/dish-leche-flan.png" alt="Pixel art Leche Flan" width="64" height="48" class="pixel-art sprite-img" />
+                      <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                        <span class="css-dish dish-flan-shape"></span>
+                        <span class="placeholder-meta">dish-leche-flan.png</span>
+                      </div>
+                    </div>
+                    <span class="font-pixel text-[10px] text-cream-100 group-hover:text-parol-warm transition-colors">Leche Flan</span>
+                  </button>
 
-          <!-- Real Cork Pin Board With Notes + Subtle Hidden Easter Egg Pin -->
-          <div class="lg:col-span-8 reveal-item reveal-delay-1">
-            <div class="cork-board-frame relative">
-              <div class="cork-board-surface relative">
-                <!-- Pinned Header Placard -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                  <div class="cork-header-card">
-                    <img src="./assets/pinboard/pushpin.svg" alt="" width="18" height="18" class="cork-header-pin" aria-hidden="true" />
-                    <h3 class="font-pixel text-sm sm:text-base text-[#1b140d]">
-                      Holiday Pin Board
-                    </h3>
-                  </div>
-
-                  <span id="wish-count" class="cork-count-tag font-mono text-xs">
-                    0 notes pinned
-                  </span>
+                  <!-- 4. Puto Bumbong -->
+                  <button type="button" class="dish-item group focus-ring" aria-label="Puto Bumbong: Bamboo-steamed purple sticky rice with coconut">
+                    <span class="dish-tooltip" role="tooltip">
+                      <strong>Puto Bumbong</strong>
+                      <span>Steamed sticky rice</span>
+                    </span>
+                    <div class="sprite-slot sprite-dish" data-sprite-slot="dish-puto-bumbong">
+                      <img src="./assets/sprites/dish-puto-bumbong.png" alt="Pixel art Puto Bumbong" width="64" height="48" class="pixel-art sprite-img" />
+                      <div class="sprite-placeholder dish-placeholder" aria-hidden="true">
+                        <span class="css-dish dish-puto-shape"></span>
+                        <span class="placeholder-meta">dish-puto-bumbong.png</span>
+                      </div>
+                    </div>
+                    <span class="font-pixel text-[10px] text-cream-100 group-hover:text-parol-warm transition-colors">Puto Bumbong</span>
+                  </button>
                 </div>
-
-                <!-- Pinned Notes Grid -->
-                <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5 pb-8" aria-live="polite">
-                  <!-- Populated and persisted via src/main.js -->
-                </ul>
-
-                <!-- Hidden Easter Egg Pin tucked discreetly into the shadowed bottom-right cork corner -->
-                <button
-                  type="button"
-                  id="easter-egg-pin"
-                  class="secret-cork-pin focus-ring"
-                  aria-haspopup="dialog"
-                  aria-controls="easter-egg-modal"
-                  aria-label="Inspect loose pin in the corner of the corkboard"
-                >
-                  <img
-                    src="./assets/pinboard/round-pin.svg"
-                    alt=""
-                    width="18"
-                    height="18"
-                    class="secret-pin-img"
-                    aria-hidden="true"
-                  />
-                </button>
+                <div class="noche-tablecloth-edge" aria-hidden="true"></div>
               </div>
             </div>
           </div>
@@ -617,8 +597,8 @@
   </main>
 
   <!-- FOOTER: LICENSING, AUDIO CREDITS & CONTEST AI DISCLOSURE -->
-  <footer id="credits" class="site-footer relative z-10 border-t border-white/10 bg-midnight-950/90 py-14">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
+  <footer id="credits" class="site-footer relative z-10 mt-8 border-t border-white/10 bg-midnight-950/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 text-sm items-start">
         <!-- Left Column (PC) / Top Blocks (Mobile): GDG x Christmas + AI Tool Disclosure -->
         <div class="md:col-span-5 space-y-6">

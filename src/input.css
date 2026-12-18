@@ -88,12 +88,8 @@ body {
   transition: background-color 420ms ease, color 300ms ease;
 }
 
-.hero-section {
-  padding-bottom: calc(var(--player-h, 72px) + 28px);
-}
-
-main > section:last-of-type {
-  padding-bottom: calc(var(--player-h, 72px) + 16px);
+.showcase-section {
+  padding-bottom: 1.5rem;
 }
 
 .site-footer {
@@ -266,7 +262,7 @@ body.book-open #music-player {
 .garland-bar {
   position: relative;
   z-index: 45;
-  height: 28px;
+  height: 22px;
   background: rgba(7, 13, 18, 0.96);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -498,10 +494,10 @@ html[data-lights="off"] .status-dot {
 }
 
 .theme-pill {
-  min-height: 44px;
-  padding: 0 0.9rem;
+  min-height: 36px;
+  padding: 0 0.72rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #dfd6c3;
   background: rgba(14, 25, 33, 0.85);
   border: 1.5px solid rgba(247, 241, 227, 0.2);
@@ -530,7 +526,7 @@ html[data-lights="off"] .status-dot {
 }
 
 .stage-canvas {
-  min-height: 430px;
+  min-height: 330px;
 }
 
 .room-window {
@@ -957,14 +953,14 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .sprite-star {
-  width: 84px;
-  height: 84px;
+  width: 68px;
+  height: 68px;
 }
 
 @media (min-width: 640px) {
   .sprite-star {
-    width: 96px;
-    height: 96px;
+    width: 76px;
+    height: 76px;
   }
 }
 
@@ -975,16 +971,16 @@ html[data-guides="off"] .placeholder-meta {
   text-shadow: 0 0 12px rgba(245, 183, 0, 0.8);
 }
 
-/* 2. Big Christmas Tree (160x220 native -> ~240x330 on mobile, 288x396 on sm+) */
+/* 2. Big Christmas Tree (160x220 native -> crisp 1-screen scale) */
 .sprite-tree {
-  width: 224px;
-  height: 308px;
+  width: 176px;
+  height: 242px;
 }
 
 @media (min-width: 640px) {
   .sprite-tree {
-    width: 248px;
-    height: 341px;
+    width: 192px;
+    height: 264px;
   }
 }
 
@@ -1025,16 +1021,16 @@ html[data-guides="off"] .placeholder-meta {
   border: 2px solid #3f2614;
 }
 
-/* 3. Gifts Under Tree (128x48 native -> 192x72 / 224x84) */
+/* 3. Gifts Under Tree (128x48 native -> 168x63 / 184x69) */
 .sprite-gifts {
-  width: 192px;
-  height: 72px;
+  width: 168px;
+  height: 63px;
 }
 
 @media (min-width: 640px) {
   .sprite-gifts {
-    width: 216px;
-    height: 81px;
+    width: 184px;
+    height: 69px;
   }
 }
 
@@ -1093,16 +1089,16 @@ html[data-guides="off"] .placeholder-meta {
   background: #34a853;
 }
 
-/* 4. Family of 4 Opening Gifts (160x96 native -> 240x144 / 272x163) */
+/* 4. Family of 4 Opening Gifts (160x96 native -> 196x118 / 216x130) */
 .sprite-family {
-  width: 240px;
-  height: 144px;
+  width: 196px;
+  height: 118px;
 }
 
 @media (min-width: 640px) {
   .sprite-family {
-    width: 272px;
-    height: 163px;
+    width: 216px;
+    height: 130px;
   }
 }
 
@@ -1160,15 +1156,15 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 /* ==========================================================================
-   Simbang Gabi 9-Night Candle Tracker (Dec 16 - 24)
+   Simbang Gabi 9-Night Candle Tracker (Dec 16 - 24, Compact 9-Col Strip)
    ========================================================================== */
 .sg-candle-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.45rem;
-  padding: 0.75rem 0.4rem 0.65rem;
+  gap: 0.25rem;
+  padding: 0.4rem 0.15rem 0.35rem;
   background: rgba(7, 13, 18, 0.72);
   border: 1.5px solid rgba(247, 241, 227, 0.14);
   text-align: center;
@@ -1186,8 +1182,8 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .sprite-candle {
-  width: 28px;
-  height: 44px;
+  width: 20px;
+  height: 30px;
 }
 
 .candle-placeholder {
@@ -1199,9 +1195,9 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .css-candle-flame {
-  width: 8px;
-  height: 11px;
-  margin-bottom: 2px;
+  width: 6px;
+  height: 8px;
+  margin-bottom: 1px;
   background: #ffd166;
   clip-path: polygon(50% 0%, 100% 65%, 75% 100%, 25% 100%, 0% 65%);
   opacity: 0;
@@ -1230,13 +1226,13 @@ html[data-guides="off"] .placeholder-meta {
 
 .css-candle-wick {
   width: 2px;
-  height: 4px;
+  height: 3px;
   background: #94a3b8;
 }
 
 .css-candle-wax {
-  width: 12px;
-  height: 22px;
+  width: 9px;
+  height: 15px;
   background: #334155;
   border: 1.5px solid #475569;
 }
@@ -1247,17 +1243,17 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 /* ==========================================================================
-   Noche Buena Table (5 Filipino Dishes + Hover/Focus Tooltips)
+   Noche Buena Table (4 Filipino Dishes + Hover/Focus Tooltips)
    ========================================================================== */
 .noche-table-surface {
-  padding: 1.5rem 1rem 1.25rem;
+  padding: 0.75rem 0.75rem 0.65rem;
   background: linear-gradient(180deg, rgba(25, 19, 16, 0.65) 0%, rgba(44, 28, 22, 0.82) 100%);
   border: 1.5px solid rgba(255, 209, 102, 0.2);
 }
 
 .noche-tablecloth-edge {
-  height: 8px;
-  margin-top: 1.25rem;
+  height: 6px;
+  margin-top: 0.65rem;
   background: repeating-linear-gradient(
     90deg,
     #8c1d18 0px,
@@ -1277,8 +1273,8 @@ html[data-guides="off"] .placeholder-meta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 0.5rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.35rem;
   background: rgba(7, 13, 18, 0.45);
   border: 1.5px solid rgba(247, 241, 227, 0.14);
   cursor: pointer;
@@ -1324,12 +1320,19 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .sprite-dish {
-  width: 84px;
-  height: 62px;
+  width: 76px;
+  height: 54px;
 }
 
 .dish-placeholder {
-  padding: 0.3rem !important;
+  padding: 0.25rem !important;
+  gap: 0.2rem !important;
+}
+
+.dish-placeholder .placeholder-meta {
+  font-size: 8px;
+  padding: 1px 3px;
+  white-space: nowrap;
 }
 
 .css-dish {
@@ -1410,19 +1413,24 @@ html[data-guides="off"] .placeholder-meta {
   border-color: var(--accent-bright);
 }
 
+.field-input-compact {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
 /* Framed Real Corkboard (Wikimedia Commons CC BY 2.0 texture) */
 .cork-board-frame {
-  border: 11px solid #4c2d19;
+  border: 9px solid #4c2d19;
   box-shadow:
     inset 0 0 0 2px #724729,
     0 0 0 2px #26150b,
-    0 18px 42px rgba(0, 0, 0, 0.52);
+    0 14px 34px rgba(0, 0, 0, 0.48);
   background: #3d2414;
 }
 
 .cork-board-surface {
-  min-height: 390px;
-  padding: 1.4rem 1.35rem 2.25rem;
+  min-height: 220px;
+  padding: 0.9rem 0.95rem 1.5rem;
   background-color: #8b6239;
   background-image:
     linear-gradient(180deg, rgba(22, 12, 5, 0.26) 0%, rgba(16, 9, 4, 0.36) 100%),
@@ -1502,12 +1510,12 @@ html[data-lights="off"] .cork-board-surface {
 .wish-empty-state {
   position: relative;
   grid-column: 1 / -1;
-  max-width: 27rem;
-  margin: 0.5rem auto 0;
+  max-width: 26rem;
+  margin: 0.35rem auto 0;
   background: #faf2db;
   color: #1f1914;
   border: 1px solid rgba(92, 65, 32, 0.35);
-  padding: 1.75rem 1.4rem 1.5rem;
+  padding: 1.35rem 1.15rem 1.1rem;
   text-align: center;
   box-shadow: 3px 7px 18px rgba(0, 0, 0, 0.36);
   transform: rotate(-0.6deg);
