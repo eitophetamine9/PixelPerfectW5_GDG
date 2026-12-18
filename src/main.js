@@ -166,13 +166,107 @@
   }
 
   /* ========================================================================
-     3. Tree-Top Star Borderless 3D Hardcover Flip-Book + Real CC0 Paper SFX
+     3A. Tree-Top Star Holiday Greeting Modal (Enlarged Star + Family GIF)
      ======================================================================== */
-  function initStarModal() {
-    const modal = document.getElementById("star-modal");
-    const openBook = document.getElementById("open-book");
+  function setMusicPlayerHidden(hidden) {
+    const musicPlayer = document.getElementById("music-player");
+    document.body.classList.toggle("book-open", hidden);
+    if (!musicPlayer) return;
+    if (hidden) {
+      musicPlayer.setAttribute("aria-hidden", "true");
+      musicPlayer.inert = true;
+    } else {
+      musicPlayer.removeAttribute("aria-hidden");
+      musicPlayer.inert = false;
+    }
+  }
+
+  function initStarGreetingModal() {
+    const modal = document.getElementById("star-greeting-modal");
     const starTrigger = document.getElementById("star-trigger");
-    const closeBtn = document.getElementById("star-modal-close");
+    const closeBtn = document.getElementById("star-greeting-close");
+    if (!modal || !starTrigger) return;
+
+    let closeTimer = null;
+
+    const getFocusable = () =>
+      Array.from(
+        modal.querySelectorAll(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    const openGreeting = () => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      setMusicPlayerHidden(true);
+
+      requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+        if (closeBtn) closeBtn.focus();
+      });
+    };
+
+    const closeGreeting = () => {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      setMusicPlayerHidden(false);
+
+      closeTimer = window.setTimeout(() => {
+        modal.classList.add("hidden");
+        starTrigger.focus();
+      }, prefersReducedMotion.matches ? 0 : 220);
+    };
+
+    starTrigger.addEventListener("click", openGreeting);
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeGreeting);
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeGreeting();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (modal.classList.contains("hidden")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeGreeting();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ========================================================================
+     3B. Hidden Pin Board Easter Egg: 3D Hardcover Flip-Book + CC0 Paper SFX
+     ======================================================================== */
+  function initEasterEggBookModal() {
+    const modal = document.getElementById("easter-egg-modal");
+    const openBook = document.getElementById("open-book");
+    const pinTrigger = document.getElementById("easter-egg-pin");
+    const closeBtn = document.getElementById("easter-egg-close");
     const indicator = document.getElementById("book-page-indicator");
     const sheets = [
       document.getElementById("book-sheet-1"),
@@ -188,12 +282,12 @@
 
     // Free-to-use recorded paper SFX from Kenney RPG Audio (CC0 1.0 Public Domain)
     const flipSfxPaths = [
-      "./assets/audio/sfx/bookFlip1.ogg",
-      "./assets/audio/sfx/bookFlip2.ogg",
-      "./assets/audio/sfx/bookFlip3.ogg"
+      "./assets/easter_egg/sfx/bookFlip1.ogg",
+      "./assets/easter_egg/sfx/bookFlip2.ogg",
+      "./assets/easter_egg/sfx/bookFlip3.ogg"
     ];
-    const openSfxPath = "./assets/audio/sfx/bookOpen.ogg";
-    const closeSfxPath = "./assets/audio/sfx/bookClose.ogg";
+    const openSfxPath = "./assets/easter_egg/sfx/bookOpen.ogg";
+    const closeSfxPath = "./assets/easter_egg/sfx/bookClose.ogg";
     let flipCounter = 0;
 
     const playSfxFile = (src, volume = 0.65) => {
@@ -306,12 +400,7 @@
 
       modal.classList.remove("hidden");
       document.body.style.overflow = "hidden";
-      document.body.classList.add("book-open");
-      const musicPlayer = document.getElementById("music-player");
-      if (musicPlayer) {
-        musicPlayer.setAttribute("aria-hidden", "true");
-        musicPlayer.inert = true;
-      }
+      setMusicPlayerHidden(true);
       playSfxFile(openSfxPath, 0.68);
 
       requestAnimationFrame(() => {
@@ -325,25 +414,20 @@
     const closeModal = () => {
       modal.classList.remove("is-open");
       document.body.style.overflow = "";
-      document.body.classList.remove("book-open");
-      const musicPlayer = document.getElementById("music-player");
-      if (musicPlayer) {
-        musicPlayer.removeAttribute("aria-hidden");
-        musicPlayer.inert = false;
-      }
+      setMusicPlayerHidden(false);
       playSfxFile(closeSfxPath, 0.62);
 
       closeTimer = window.setTimeout(() => {
         modal.classList.add("hidden");
-        const returnTarget = starTrigger || lastFocused;
+        const returnTarget = pinTrigger || lastFocused;
         if (returnTarget && typeof returnTarget.focus === "function") {
           returnTarget.focus();
         }
       }, prefersReducedMotion.matches ? 0 : 220);
     };
 
-    if (starTrigger) {
-      starTrigger.addEventListener("click", () => openModal(starTrigger));
+    if (pinTrigger) {
+      pinTrigger.addEventListener("click", () => openModal(pinTrigger));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", closeModal);
@@ -903,6 +987,7 @@
 
     const STORAGE_KEY = "gdg_christmas_wishes_v2";
     const TILT_STEPS = [-2.1, 1.5, -1.2, 2.0, -0.8, 1.3];
+    const NOTE_COLORS = ["#fdf5d6", "#e8f4ea", "#fce9d6", "#e5eff9"];
     let countdownTimer = null;
 
     const loadWishes = () => {
@@ -959,8 +1044,16 @@
         const emptyLi = document.createElement("li");
         emptyLi.className = "wish-empty-state space-y-4";
 
+        const pinImg = document.createElement("img");
+        pinImg.src = "./assets/pinboard/pushpin.svg";
+        pinImg.alt = "";
+        pinImg.width = 24;
+        pinImg.height = 24;
+        pinImg.className = "note-pin-icon";
+        pinImg.setAttribute("aria-hidden", "true");
+
         const label = document.createElement("p");
-        label.className = "font-mono text-xs uppercase tracking-wider text-parol-warm";
+        label.className = "font-mono text-xs uppercase tracking-wider text-[#8c1d18]";
         label.textContent = "Countdown to December 25";
 
         const grid = document.createElement("div");
@@ -990,8 +1083,8 @@
         });
 
         const emptyHint = document.createElement("p");
-        emptyHint.className = "text-xs text-cream-300";
-        emptyHint.textContent = "No paper-lantern wishes hung yet. Pin the first holiday note on the left.";
+        emptyHint.className = "text-xs text-[#4a3b2a]";
+        emptyHint.textContent = "No holiday notes pinned yet. Write one on the left to tack it onto the board.";
 
         const updateCountdownUI = () => {
           const c = getChristmasCountdown();
@@ -1004,11 +1097,12 @@
           valueNodes.secs.textContent = String(c.secs).padStart(2, "0");
         };
 
+        emptyLi.appendChild(pinImg);
         emptyLi.appendChild(label);
         emptyLi.appendChild(grid);
         emptyLi.appendChild(emptyHint);
         wishList.appendChild(emptyLi);
-        wishCount.textContent = "0 wishes lit";
+        wishCount.textContent = "0 notes pinned";
 
         updateCountdownUI();
         countdownTimer = window.setInterval(updateCountdownUI, 1000);
@@ -1020,37 +1114,47 @@
         li.className = "wish-card";
         const tilt =
           typeof wish.tilt === "number" ? wish.tilt : TILT_STEPS[idx % TILT_STEPS.length];
+        const noteBg = wish.color || NOTE_COLORS[idx % NOTE_COLORS.length];
         li.style.setProperty("--tag-tilt", `${tilt}deg`);
+        li.style.setProperty("--note-bg", noteBg);
+
+        const pinImg = document.createElement("img");
+        pinImg.src = "./assets/pinboard/pushpin.svg";
+        pinImg.alt = "";
+        pinImg.width = 24;
+        pinImg.height = 24;
+        pinImg.className = "note-pin-icon";
+        pinImg.setAttribute("aria-hidden", "true");
 
         const msgP = document.createElement("p");
-        msgP.className = "text-sm text-cream-100 leading-relaxed break-words";
+        msgP.className = "text-sm text-[#1f1914] leading-relaxed break-words font-medium";
         msgP.textContent = `"${wish.message}"`;
 
         const metaRow = document.createElement("div");
-        metaRow.className = "flex items-center justify-between gap-2 pt-2 border-t border-white/10 font-mono text-xs";
+        metaRow.className = "flex items-center justify-between gap-2 pt-2 border-t border-[#8c6d46]/30 font-mono text-xs";
 
         const authorSpan = document.createElement("span");
-        authorSpan.className = "text-parol-warm truncate";
+        authorSpan.className = "text-[#8c1d18] font-semibold truncate";
         authorSpan.textContent = wish.author;
 
         const rightGroup = document.createElement("div");
         rightGroup.className = "flex items-center gap-2 shrink-0";
 
         const dateSpan = document.createElement("span");
-        dateSpan.className = "text-cream-300";
+        dateSpan.className = "text-[#5c4934]";
         dateSpan.textContent = wish.date;
 
         const deleteBtn = document.createElement("button");
         deleteBtn.type = "button";
         deleteBtn.className = "wish-delete-btn focus-ring";
         deleteBtn.textContent = "×";
-        deleteBtn.setAttribute("aria-label", `Remove wish from ${wish.author}`);
+        deleteBtn.setAttribute("aria-label", `Remove note from ${wish.author}`);
         deleteBtn.addEventListener("click", () => {
           wishes = wishes.filter((item) => item.id !== wish.id);
           saveWishes(wishes);
           renderWishes();
           if (feedback) {
-            feedback.textContent = "Note removed from the wall.";
+            feedback.textContent = "Note unpinned from the board.";
           }
         });
 
@@ -1058,12 +1162,13 @@
         rightGroup.appendChild(deleteBtn);
         metaRow.appendChild(authorSpan);
         metaRow.appendChild(rightGroup);
+        li.appendChild(pinImg);
         li.appendChild(msgP);
         li.appendChild(metaRow);
         wishList.appendChild(li);
       });
 
-      wishCount.textContent = `${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"} lit`;
+      wishCount.textContent = `${wishes.length} ${wishes.length === 1 ? "note" : "notes"} pinned`;
     };
 
     presetButtons.forEach((btn) => {
@@ -1095,7 +1200,8 @@
         author,
         message,
         date: today,
-        tilt: randomTilt
+        tilt: randomTilt,
+        color: NOTE_COLORS[wishes.length % NOTE_COLORS.length]
       };
 
       wishes.unshift(entry);
@@ -1105,7 +1211,7 @@
 
       form.reset();
       if (feedback) {
-        feedback.textContent = "Wish pinned to the lantern wall!";
+        feedback.textContent = "Note pinned to the corkboard!";
       }
     });
 
@@ -1119,7 +1225,8 @@
     hydrateVerdictRecord();
     initSpriteSlots();
     initControls();
-    initStarModal();
+    initStarGreetingModal();
+    initEasterEggBookModal();
     initScrollDynamics();
     initMusicPlayer();
     initSimbangGabi();

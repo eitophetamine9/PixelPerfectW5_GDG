@@ -142,7 +142,7 @@
             </h1>
 
             <p class="text-base sm:text-lg text-cream-200 leading-relaxed max-w-prose">
-              Warm lights, glowing parols, and a cozy night with family gathered around the tree. Celebrate the season with GDGoC-CITU—and see what happens when you click the glowing star at the top.
+              Warm lights, glowing parols, and a cozy night with family gathered around the tree. Celebrate the season with GDGoC-CITU—and tap the glowing star at the top for a holiday greeting.
             </p>
 
             <!-- Glow Mode Selector -->
@@ -272,14 +272,14 @@
 
                 <!-- Modular Layered Pixel Scene -->
                 <div class="scene-assembly light-source relative flex flex-col items-center">
-                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> 96x96 display) -->
+                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> 96x96 display, no label text) -->
                   <button
                     type="button"
                     id="star-trigger"
                     class="star-button group relative z-30 focus-ring"
                     aria-haspopup="dialog"
-                    aria-controls="star-modal"
-                    aria-label="Click the Christmas tree star to open the December 2026 impeachment briefing"
+                    aria-controls="star-greeting-modal"
+                    aria-label="Open Christmas greeting from the glowing tree star"
                   >
                     <span class="star-halo" aria-hidden="true"></span>
                     <span class="star-ring" aria-hidden="true"></span>
@@ -296,7 +296,6 @@
                         <span class="placeholder-meta">tree-star.gif<br />48×48</span>
                       </span>
                     </span>
-                    <span class="star-cue" aria-hidden="true">Click Star</span>
                   </button>
 
                   <!-- 2. BIG CHRISTMAS TREE (160x220 native -> scaled cleanly) -->
@@ -494,19 +493,19 @@
       </div>
     </section>
 
-    <!-- SECTION 3: INTERACTIVE HOLIDAY WISH WALL -->
+    <!-- SECTION 3: INTERACTIVE HOLIDAY CORK PIN BOARD -->
     <section id="wish-wall" class="py-16 sm:py-24 border-t border-white/10">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Wish Composer -->
-          <div class="lg:col-span-5 pixel-card p-6 sm:p-7 space-y-5 reveal-item">
+          <!-- Note Composer Pad -->
+          <div class="lg:col-span-4 pixel-card p-6 space-y-5 reveal-item">
             <div class="space-y-2">
               <p class="font-mono text-xs uppercase tracking-wider text-parol-warm">
-                Community Lantern Board
+                Community Pin Board
               </p>
               <h2 class="font-pixel text-2xl text-cream-100">Pin a Holiday Wish</h2>
               <p class="text-sm text-cream-300 leading-relaxed">
-                Leave a note for friends, family, or the GDGoC-CITU community. Saved right in your browser.
+                Write a holiday note and tack it onto the corkboard. Saved right in your browser.
               </p>
             </div>
 
@@ -552,7 +551,7 @@
 
               <div class="space-y-1.5">
                 <label for="wish-message" class="block font-mono text-xs uppercase text-cream-200">
-                  Holiday Message
+                  Holiday Note
                 </label>
                 <textarea
                   id="wish-message"
@@ -568,20 +567,54 @@
               <p id="wish-feedback" class="text-xs font-mono min-h-[1rem] text-parol-warm" role="status" aria-live="polite"></p>
 
               <button type="submit" class="btn-primary w-full min-h-[46px]">
-                Hang Wish on the Wall
+                Pin Note to Board
               </button>
             </form>
           </div>
 
-          <!-- Pinned Wishes Grid -->
-          <div class="lg:col-span-7 space-y-4 reveal-item reveal-delay-1">
-            <div class="flex items-center justify-between gap-4">
-              <h3 class="font-pixel text-lg text-cream-100">Pinned Notes</h3>
-              <span id="wish-count" class="font-mono text-xs text-cream-300">0 wishes lit</span>
+          <!-- Real Cork Pin Board With Notes + Subtle Hidden Easter Egg Pin -->
+          <div class="lg:col-span-8 reveal-item reveal-delay-1">
+            <div class="cork-board-frame relative">
+              <div class="cork-board-surface relative">
+                <!-- Pinned Header Placard -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <div class="cork-header-card">
+                    <img src="./assets/pinboard/pushpin.svg" alt="" width="18" height="18" class="cork-header-pin" aria-hidden="true" />
+                    <h3 class="font-pixel text-sm sm:text-base text-[#1b140d]">
+                      Holiday Pin Board
+                    </h3>
+                  </div>
+
+                  <span id="wish-count" class="cork-count-tag font-mono text-xs">
+                    0 notes pinned
+                  </span>
+                </div>
+
+                <!-- Pinned Notes Grid -->
+                <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-5 pb-8" aria-live="polite">
+                  <!-- Populated and persisted via src/main.js -->
+                </ul>
+
+                <!-- Hidden Easter Egg Pin tucked discreetly into the shadowed bottom-right cork corner -->
+                <button
+                  type="button"
+                  id="easter-egg-pin"
+                  class="secret-cork-pin focus-ring"
+                  aria-haspopup="dialog"
+                  aria-controls="easter-egg-modal"
+                  aria-label="Inspect loose pin in the corner of the corkboard"
+                >
+                  <img
+                    src="./assets/pinboard/round-pin.svg"
+                    alt=""
+                    width="18"
+                    height="18"
+                    class="secret-pin-img"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             </div>
-            <ul id="wish-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite">
-              <!-- Populated and persisted via src/main.js -->
-            </ul>
           </div>
         </div>
       </div>
@@ -603,9 +636,10 @@
           <h3 class="font-pixel text-xs uppercase text-cream-100">Assets &amp; Licensing</h3>
           <ul class="space-y-1.5 text-cream-300 leading-relaxed">
             <li><strong class="text-cream-200">Pixel Sprites:</strong> Hand-drawn in Aseprite by the author (zero AI-generated visual assets).</li>
-            <li><strong class="text-cream-200">Book Portrait &amp; UI:</strong> <em>Vice President Sara Z. Duterte Official Photo</em> by the Office of the Vice President of the Philippines (Public domain, <code class="font-mono text-[11px]">PD-PhilippinesGov</code>, via <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>); book layout styled in pure CSS.</li>
+            <li><strong class="text-cream-200">Pin Board Assets:</strong> Cork texture (<em>Cork 01</em>) by merc boyan (<a href="https://commons.wikimedia.org/wiki/File:Cork_01.jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>, CC BY 2.0); pushpin SVGs from <a href="https://github.com/googlefonts/noto-emoji" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Google Noto Emoji</a> (Apache 2.0).</li>
+            <li><strong class="text-cream-200">Archive Portrait &amp; Book UI:</strong> <em>Vice President Sara Z. Duterte Official Photo</em> by the Office of the Vice President of the Philippines (Public domain, <code class="font-mono text-[11px]">PD-PhilippinesGov</code>, via <a href="https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Wikimedia Commons</a>); book layout styled in pure CSS.</li>
             <li><strong class="text-cream-200">Fonts:</strong> Silkscreen, Plus Jakarta Sans &amp; JetBrains Mono via Google Fonts (SIL OFL 1.1).</li>
-            <li><strong class="text-cream-200">Icons:</strong> Miniplayer &amp; book navigation icons from <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Lucide Icons</a> (ISC License).</li>
+            <li><strong class="text-cream-200">Icons:</strong> Miniplayer &amp; navigation icons from <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Lucide Icons</a> (ISC License).</li>
             <li><strong class="text-cream-200">Audio &amp; SFX:</strong> 4 free-to-use Christmas tracks by Kevin MacLeod (<a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">incompetech.com</a>, CC BY 4.0) &amp; paper page-flip SFX from <a href="https://kenney.nl/assets/rpg-audio" target="_blank" rel="noopener noreferrer" class="underline decoration-white/30 hover:text-parol-warm">Kenney RPG Audio</a> (CC0 1.0); full credits in <code class="font-mono text-xs text-parol-warm">CREDITS.md</code>.</li>
           </ul>
         </div>
@@ -620,7 +654,7 @@
 
       <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-cream-300">
         <span>Pixel Perfect Week 5 · December 2026</span>
-        <span>Press Tab for keyboard navigation · Click the tree star for the December 17 briefing</span>
+        <span>Press Tab for keyboard navigation · Click the tree star for a holiday greeting</span>
       </div>
     </div>
   </footer>
@@ -765,30 +799,99 @@
     </div>
   </aside>
 
-  <!-- STAR CLICK POP-UP: BORDERLESS 3D HARDCOVER FLIP-BOOK -->
+  <!-- TREE STAR POP-UP: ENLARGED STAR + FAMILY OPENING GIFTS HOLIDAY GREETING -->
   <div
-    id="star-modal"
+    id="star-greeting-modal"
+    class="modal-backdrop hidden fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="star-greeting-title"
+  >
+    <div class="greeting-panel pixel-frame bg-midnight-900 max-w-xl w-full p-6 sm:p-8 text-center space-y-6 my-auto relative overflow-hidden">
+      <div class="greeting-aura" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col items-center space-y-5">
+        <!-- Enlarged Glowing Tree Star -->
+        <div class="greeting-star-stage relative flex items-center justify-center">
+          <span class="star-halo" aria-hidden="true"></span>
+          <div class="sprite-slot sprite-star-large" data-sprite-slot="tree-star-large">
+            <img
+              src="./assets/sprites/tree-star.gif"
+              alt="Enlarged glowing pixel star"
+              width="48"
+              height="48"
+              class="pixel-art sprite-img"
+            />
+            <div class="sprite-placeholder" aria-hidden="true">
+              <span class="placeholder-glyph star-glyph text-5xl">★</span>
+              <span class="placeholder-meta">tree-star.gif</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enlarged Family Opening Gifts GIF -->
+        <div class="greeting-family-stage flex items-center justify-center w-full">
+          <div class="sprite-slot sprite-family-large" data-sprite-slot="family-opening-gifts-large">
+            <img
+              src="./assets/sprites/family-opening-gifts.gif"
+              alt="Enlarged animated pixel art of a family of four opening Christmas gifts"
+              width="160"
+              height="96"
+              class="pixel-art sprite-img"
+            />
+            <div class="sprite-placeholder family-placeholder" aria-hidden="true">
+              <div class="css-family-row scale-125">
+                <span class="mini-person p-tall"></span>
+                <span class="mini-person p-tall"></span>
+                <span class="mini-person p-kid"></span>
+                <span class="mini-person p-kid"></span>
+              </div>
+              <span class="placeholder-meta mt-3">family-opening-gifts.gif · 160×96</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Festive Greeting Text -->
+        <h2 id="star-greeting-title" class="font-pixel text-lg sm:text-xl text-parol-warm leading-relaxed max-w-md">
+          Merry Christmas and Happy Holidays! May the Spirit of Joy find its way to you! :)
+        </h2>
+
+        <button
+          type="button"
+          id="star-greeting-close"
+          class="btn-primary min-h-[44px] px-5"
+          aria-label="Back to the tree"
+        >
+          Back to the tree
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN PIN BOARD EASTER EGG: BORDERLESS 3D HARDCOVER IMPEACHMENT BOOK -->
+  <div
+    id="easter-egg-modal"
     class="modal-backdrop hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="star-modal-title"
+    aria-labelledby="easter-egg-title"
   >
     <div class="book-scene relative w-full max-w-[900px] flex flex-col items-center my-auto">
-      <!-- Visible "Back to the tree" Button Outside the Book -->
+      <!-- Visible "Back to the pin board" Button Outside the Book -->
       <div class="w-full flex items-center justify-end mb-3">
         <button
           type="button"
-          id="star-modal-close"
+          id="easter-egg-close"
           class="book-close-btn focus-ring"
-          aria-label="Back to the tree"
-          title="Back to the tree (Esc)"
+          aria-label="Back to the pin board"
+          title="Back to the pin board (Esc)"
         >
           <!-- Lucide: arrow-left (ISC License) -->
           <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
-          <span>Back to the tree</span>
+          <span>Back to the pin board</span>
         </button>
       </div>
 
@@ -802,7 +905,7 @@
         <section class="book-half book-base-left" data-mobile-page="0" aria-label="Page 1: Preface">
           <div class="page-surface page-left-surface">
             <div class="page-header-row">
-              <span>Tree Star Chronicle</span>
+              <span>Hidden Pin Archive</span>
               <span>Dec 17, 2026</span>
             </div>
 
@@ -810,7 +913,7 @@
               <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8c1d18]">
                 Philippine Civic Record
               </p>
-              <h2 id="star-modal-title" class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
+              <h2 id="easter-egg-title" class="font-pixel text-xl sm:text-2xl text-[#1b140d] leading-snug">
                 Impeachment Trial of Vice President Sara Duterte
               </h2>
               <div class="w-16 h-[2px] bg-[#9b6f00]"></div>
@@ -836,7 +939,7 @@
             <div class="flex-1 flex flex-col items-center justify-center text-center space-y-3 py-1">
               <div class="impeached-portrait-frame">
                 <img
-                  src="./assets/images/sara-duterte-portrait.jpg"
+                  src="./assets/easter_egg/sara-duterte-portrait.jpg"
                   alt="Official portrait of Vice President Sara Z. Duterte"
                   class="impeached-portrait-img"
                 />
