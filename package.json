@@ -1,7 +1,7 @@
 {
-  "name": "pixel-perfect-w5-gdg-christmas",
+  "name": "pasko-sa-pixel",
   "version": "1.0.0",
-  "description": "GDG x Christmas static webpage for Pixel Perfect Week 5 (GDGoC-CITU)",
+  "description": "Pasko sa Pixel — Cozy Filipino pixel-art Christmas webpage for GDGoC-CITU Pixel Perfect Week 5",
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",

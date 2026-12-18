@@ -1,15 +1,17 @@
-# GDG × Christmas — Pixel Perfect Week 5 (GDGoC-CITU)
+# Pasko sa Pixel — GDG × Christmas (Pixel Perfect Week 5)
 
-A static holiday webpage built for **GDGoC-CITU Pixel Perfect Week 5**, celebrating warm lights, *parols*, cozy nights, and gathering together with hand-drawn pixel art sprites, compiled Tailwind CSS, and interactive touches.
+A cozy Filipino pixel-art Christmas living room built for **GDGoC-CITU Pixel Perfect Week 5**, celebrating warm lights, *parols*, *Simbang Gabi*, *Noche Buena*, and gathering together with hand-drawn Aseprite pixel sprites, compiled Tailwind CSS, and interactive touches.
 
 ---
 
 ## Features
-- **Interactive Pixel Tree Stage:** Layered scene with exact-ratio drop-in slots for hand-drawn Aseprite sprites (`christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`, and optional `gdg-ornament.gif`).
+- **Interactive Pixel Living Room Stage:** Layered scene with hand-drawn Aseprite sprites (`christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`, and 3 mood-reactive `parol-*.gif` star lanterns).
 - **Clickable Tree-Top Star Greeting:** Clicking the glowing star opens a festive holiday greeting modal showcasing enlarged views of the star and family-opening-gifts pixel GIFs.
+- **Interactive Noche Buena Table:** Clickable pixel-art dishes (*Hamon*, *Lechon*, *Leche Flan*, and *Puto Bumbong*) that open an enlarged pixel-art inspection pop-up.
+- **Simbang Gabi 9-Night Candle Tracker:** Nine hand-drawn pixel candles (`Dec 16–24`) that automatically light up based on today's date.
 - **Holiday Cork Pin Board (with Hidden Easter Egg):** Tactile framed corkboard where visitors pin colored sticky notes (saved in `localStorage`) alongside a live Christmas countdown—and a discreet hidden pin tucked in the corner that opens the 3D flipping archive book (`assets/easter_egg/`).
-- **Christmas BGM Miniplayer:** Icon-driven miniplayer (Lucide Icons, ISC License) with 4 bundled free-to-use Christmas tracks by Kevin MacLeod (CC BY 4.0), auto-advance, volume control, and mute.
-- **Dynamic Cozy Controls:** `Lights: ON / Cozy Dim` toggle, 3 room glow moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*), smooth dynamic scrolling & reveals, and a `localStorage`-backed Holiday Wish Wall with add & remove support.
+- **Christmas BGM Miniplayer:** Icon-driven miniplayer (Lucide Icons, ISC License) with 4 bundled free-to-use Christmas tracks by Kevin MacLeod (CC BY 4.0), auto-advance, volume control, mute, and collapse.
+- **Dynamic Cozy Controls:** `Lights: ON / OFF` full-room dimming toggle and 3 *Room Vibe* moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*).
 
 ---
 

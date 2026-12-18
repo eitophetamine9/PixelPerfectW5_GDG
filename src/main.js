@@ -1,5 +1,5 @@
 /*
- * GDG x Christmas — Interactive Controller
+ * Pasko sa Pixel — GDG x Christmas Interactive Controller
  * AI Tool Disclosure: Coded with assistance from Gemini & Google Antigravity (coding only).
  */
 
@@ -239,6 +239,113 @@
       if (event.key === "Escape") {
         event.preventDefault();
         closeGreeting();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  /* ========================================================================
+     3A-2. Noche Buena Dish Enlarged Pixel Art Pop-up Modal
+     ======================================================================== */
+  function initDishModal() {
+    const modal = document.getElementById("dish-modal");
+    const closeBtn = document.getElementById("dish-modal-close");
+    const imgEl = document.getElementById("dish-modal-img");
+    const titleEl = document.getElementById("dish-modal-title");
+    const subtitleEl = document.getElementById("dish-modal-subtitle");
+    const descEl = document.getElementById("dish-modal-desc");
+    const dishButtons = document.querySelectorAll(".dish-item[data-dish-src]");
+
+    if (!modal || !imgEl || !titleEl || !subtitleEl || !descEl || dishButtons.length === 0) {
+      return;
+    }
+
+    let closeTimer = null;
+    let lastTrigger = null;
+
+    const getFocusable = () =>
+      Array.from(
+        modal.querySelectorAll(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    const openDishModal = (btn) => {
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+
+      const name = btn.getAttribute("data-dish-name") || "Noche Buena Dish";
+      const subtitle = btn.getAttribute("data-dish-subtitle") || "";
+      const desc = btn.getAttribute("data-dish-desc") || "";
+      const src = btn.getAttribute("data-dish-src") || "";
+
+      lastTrigger = btn;
+      imgEl.src = src;
+      imgEl.alt = `Enlarged pixel art of ${name}`;
+      titleEl.textContent = name;
+      subtitleEl.textContent = subtitle;
+      descEl.textContent = desc;
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      setMusicPlayerHidden(true);
+
+      requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+        if (closeBtn) closeBtn.focus();
+      });
+    };
+
+    const closeDishModal = () => {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      setMusicPlayerHidden(false);
+
+      closeTimer = window.setTimeout(() => {
+        modal.classList.add("hidden");
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      }, prefersReducedMotion.matches ? 0 : 220);
+    };
+
+    dishButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openDishModal(btn));
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", closeDishModal);
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeDishModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (modal.classList.contains("hidden")) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDishModal();
         return;
       }
 
@@ -1245,6 +1352,7 @@
     initSpriteSlots();
     initControls();
     initStarGreetingModal();
+    initDishModal();
     initEasterEggBookModal();
     initScrollDynamics();
     initMusicPlayer();

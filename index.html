@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  GDG x Christmas — Pixel Perfect Week 5 (GDGoC-CITU)
+  Pasko sa Pixel — GDG x Christmas · Pixel Perfect Week 5 (GDGoC-CITU)
   AI Tool Disclosure: Gemini & Google Antigravity were used for coding assistance only.
   Visual Assets: All pixel art sprites in assets/sprites/ are hand-drawn originals (no AI-generated assets).
   Audio & Fonts: Licensed free-to-use sources documented in CREDITS.md and the page footer.
@@ -11,10 +11,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta
     name="description"
-    content="GDG x Christmas — A cozy pixel-art holiday tribute featuring warm lights, a glowing Christmas tree, family gathering around gifts, and community wishes for Pixel Perfect Week 5."
+    content="Pasko sa Pixel — A cozy Filipino pixel-art Christmas living room built for GDGoC-CITU Pixel Perfect Week 5 with hand-drawn Aseprite sprites, Simbang Gabi tracker, Noche Buena table, holiday pin board, and festive BGM."
   />
   <meta name="theme-color" content="#070d12" />
-  <title>GDG × Christmas — Warm Lights, Cozy Nights</title>
+  <title>Pasko sa Pixel — GDG × Christmas</title>
 
   <!-- Google Fonts (SIL Open Font License 1.1) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -74,7 +74,7 @@
           <span class="bg-gdg-green"></span>
         </span>
         <span class="font-pixel text-sm sm:text-base tracking-wide text-cream-100 group-hover:text-parol-warm transition-colors">
-          GDG × Christmas
+          Pasko sa Pixel
         </span>
       </a>
 
@@ -322,7 +322,7 @@
               </div>
 
               <!-- Cozy Room & Layered Sprites Stage -->
-              <div class="stage-canvas relative flex flex-col items-center justify-end px-4 pt-9 pb-4 sm:pt-10 sm:pb-5">
+              <div class="stage-canvas relative">
                 <!-- Scene Pixel String Lights Row (steps() blink timing) -->
                 <div class="scene-string-lights light-source" aria-hidden="true">
                   <div class="sprite-slot sprite-string-lights" data-sprite-slot="string-lights">
@@ -404,13 +404,13 @@
                 <!-- Warm Radial Tree Aura -->
                 <div class="tree-aura light-source" aria-hidden="true"></div>
 
-                <!-- Modular Layered Pixel Scene -->
-                <div class="scene-assembly light-source relative flex flex-col items-center">
-                  <!-- 1. CLICKABLE TREE-TOP STAR (48x48 native -> scaled cleanly, no label text) -->
+                <!-- Modular Layered Pixel Scene Grounded on Floor -->
+                <!-- 1 & 2. CHRISTMAS TREE + ALIGNED CLICKABLE TREE-TOP STAR -->
+                <div class="tree-centerpiece light-source">
                   <button
                     type="button"
                     id="star-trigger"
-                    class="star-button group relative z-30 focus-ring"
+                    class="star-button group focus-ring"
                     aria-haspopup="dialog"
                     aria-controls="star-greeting-modal"
                     aria-label="Open Christmas greeting from the glowing tree star"
@@ -432,8 +432,7 @@
                     </span>
                   </button>
 
-                  <!-- 2. BIG CHRISTMAS TREE (160x220 native -> scaled cleanly) -->
-                  <div class="tree-wrapper relative z-10 -mt-5">
+                  <div class="tree-wrapper">
                     <div class="sprite-slot sprite-tree" data-sprite-slot="christmas-tree">
                       <img
                         src="./assets/sprites/christmas-tree.gif"
@@ -453,51 +452,48 @@
                       </div>
                     </div>
                   </div>
+                </div>
 
-                  <!-- 3 & 4. BASE ROW: GIFTS UNDER TREE + FAMILY OF 4 OPENING GIFTS -->
-                  <div class="scene-foreground relative z-20 -mt-9 sm:-mt-11 w-full flex flex-col sm:flex-row items-center sm:items-end justify-center gap-3">
-                    <!-- Gifts Under the Tree (128x48 native) -->
-                    <div class="gifts-wrapper hover-lift">
-                      <div class="sprite-slot sprite-gifts" data-sprite-slot="gifts-pile">
-                        <img
-                          src="./assets/sprites/gifts-pile.png"
-                          alt="Wrapped Christmas gifts piled under the tree"
-                          width="128"
-                          height="48"
-                          class="pixel-art sprite-img"
-                        />
-                        <div class="sprite-placeholder gifts-placeholder" aria-hidden="true">
-                          <div class="css-gifts-row">
-                            <span class="mini-gift gift-red"></span>
-                            <span class="mini-gift gift-blue"></span>
-                            <span class="mini-gift gift-gold"></span>
-                            <span class="mini-gift gift-green"></span>
-                          </div>
-                          <span class="placeholder-meta">gifts-pile.png · 128×48</span>
-                        </div>
+                <!-- 3. ENLARGED GIFTS PILE UNDER THE TREE (LEFT FLOOR) -->
+                <div class="gifts-wrapper light-source hover-lift">
+                  <div class="sprite-slot sprite-gifts" data-sprite-slot="gifts-pile">
+                    <img
+                      src="./assets/sprites/gifts-pile.png"
+                      alt="Wrapped Christmas gifts piled under the tree"
+                      width="128"
+                      height="48"
+                      class="pixel-art sprite-img"
+                    />
+                    <div class="sprite-placeholder gifts-placeholder" aria-hidden="true">
+                      <div class="css-gifts-row">
+                        <span class="mini-gift gift-red"></span>
+                        <span class="mini-gift gift-blue"></span>
+                        <span class="mini-gift gift-gold"></span>
+                        <span class="mini-gift gift-green"></span>
                       </div>
+                      <span class="placeholder-meta">gifts-pile.png · 128×48</span>
                     </div>
+                  </div>
+                </div>
 
-                    <!-- Family of 4 Opening Gifts (160x96 native) -->
-                    <div class="family-wrapper">
-                      <div class="sprite-slot sprite-family" data-sprite-slot="family-opening-gifts">
-                        <img
-                          src="./assets/sprites/family-opening-gifts.gif"
-                          alt="Animated pixel art of a family of four opening Christmas gifts together under the tree"
-                          width="160"
-                          height="96"
-                          class="pixel-art sprite-img"
-                        />
-                        <div class="sprite-placeholder family-placeholder" aria-hidden="true">
-                          <div class="css-family-row">
-                            <span class="mini-person p-tall"></span>
-                            <span class="mini-person p-tall"></span>
-                            <span class="mini-person p-kid"></span>
-                            <span class="mini-person p-kid"></span>
-                          </div>
-                          <span class="placeholder-meta">family-opening-gifts.gif · 160×96</span>
-                        </div>
+                <!-- 4. ENLARGED FAMILY OF 4 OPENING GIFTS (RIGHT FLOOR) -->
+                <div class="family-wrapper light-source">
+                  <div class="sprite-slot sprite-family" data-sprite-slot="family-opening-gifts">
+                    <img
+                      src="./assets/sprites/family-opening-gifts.gif"
+                      alt="Animated pixel art of a family of four opening Christmas gifts together under the tree"
+                      width="160"
+                      height="96"
+                      class="pixel-art sprite-img"
+                    />
+                    <div class="sprite-placeholder family-placeholder" aria-hidden="true">
+                      <div class="css-family-row">
+                        <span class="mini-person p-tall"></span>
+                        <span class="mini-person p-tall"></span>
+                        <span class="mini-person p-kid"></span>
+                        <span class="mini-person p-kid"></span>
                       </div>
+                      <span class="placeholder-meta">family-opening-gifts.gif · 160×96</span>
                     </div>
                   </div>
                 </div>
@@ -511,16 +507,26 @@
             <div class="pixel-card p-3.5 sm:p-4 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="font-pixel text-xs sm:text-sm text-cream-100">Noche Buena Table</h2>
-                <span class="font-mono text-[10px] text-parol-warm">Hover or focus a dish</span>
+                <span class="font-mono text-[10px] text-parol-warm">Click a dish to inspect</span>
               </div>
 
               <div class="noche-table-surface relative">
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <!-- 1. Hamon -->
-                  <button type="button" class="dish-item group focus-ring" aria-label="Hamon: Sweet pineapple-glazed Christmas ham">
+                  <button
+                    type="button"
+                    class="dish-item group focus-ring"
+                    aria-haspopup="dialog"
+                    aria-controls="dish-modal"
+                    aria-label="Inspect Hamon pixel art: Sweet pineapple-glazed Christmas ham"
+                    data-dish-name="Hamon"
+                    data-dish-subtitle="Sweet Glazed Christmas Ham"
+                    data-dish-desc="A glossy, pineapple-glazed Christmas ham carved fresh at midnight — the classic centerpiece of every Filipino Noche Buena table."
+                    data-dish-src="./assets/sprites/dish-hamon.png"
+                  >
                     <span class="dish-tooltip" role="tooltip">
                       <strong>Hamon</strong>
-                      <span>Glazed Christmas ham</span>
+                      <span>Click to view pixel art</span>
                     </span>
                     <div class="sprite-slot sprite-dish" data-sprite-slot="dish-hamon">
                       <img src="./assets/sprites/dish-hamon.png" alt="Pixel art Hamon" width="64" height="48" class="pixel-art sprite-img" />
@@ -533,10 +539,20 @@
                   </button>
 
                   <!-- 2. Lechon -->
-                  <button type="button" class="dish-item group focus-ring" aria-label="Lechon: Crispy golden Cebuano roast pig">
+                  <button
+                    type="button"
+                    class="dish-item group focus-ring"
+                    aria-haspopup="dialog"
+                    aria-controls="dish-modal"
+                    aria-label="Inspect Lechon pixel art: Crispy golden Cebuano roast pig"
+                    data-dish-name="Lechon"
+                    data-dish-subtitle="Crispy Golden Cebu Roast"
+                    data-dish-desc="Slow-roasted over glowing embers with lemongrass and garlic — Cebu's proud holiday showstopper with crackling amber skin."
+                    data-dish-src="./assets/sprites/dish-lechon.png"
+                  >
                     <span class="dish-tooltip" role="tooltip">
                       <strong>Lechon</strong>
-                      <span>Crispy Cebu roast</span>
+                      <span>Click to view pixel art</span>
                     </span>
                     <div class="sprite-slot sprite-dish" data-sprite-slot="dish-lechon">
                       <img src="./assets/sprites/dish-lechon.png" alt="Pixel art Lechon" width="64" height="48" class="pixel-art sprite-img" />
@@ -549,10 +565,20 @@
                   </button>
 
                   <!-- 3. Leche Flan -->
-                  <button type="button" class="dish-item group focus-ring" aria-label="Leche Flan: Creamy Filipino caramel custard dessert">
+                  <button
+                    type="button"
+                    class="dish-item group focus-ring"
+                    aria-haspopup="dialog"
+                    aria-controls="dish-modal"
+                    aria-label="Inspect Leche Flan pixel art: Creamy Filipino caramel custard dessert"
+                    data-dish-name="Leche Flan"
+                    data-dish-subtitle="Creamy Caramel Custard"
+                    data-dish-desc="Silky egg-yolk custard crowned with rich amber caramel — a sweet holiday staple shared from llanera to plate."
+                    data-dish-src="./assets/sprites/dish-leche-flan.png"
+                  >
                     <span class="dish-tooltip" role="tooltip">
                       <strong>Leche Flan</strong>
-                      <span>Caramel custard dessert</span>
+                      <span>Click to view pixel art</span>
                     </span>
                     <div class="sprite-slot sprite-dish" data-sprite-slot="dish-leche-flan">
                       <img src="./assets/sprites/dish-leche-flan.png" alt="Pixel art Leche Flan" width="64" height="48" class="pixel-art sprite-img" />
@@ -565,10 +591,20 @@
                   </button>
 
                   <!-- 4. Puto Bumbong -->
-                  <button type="button" class="dish-item group focus-ring" aria-label="Puto Bumbong: Bamboo-steamed purple sticky rice with coconut">
+                  <button
+                    type="button"
+                    class="dish-item group focus-ring"
+                    aria-haspopup="dialog"
+                    aria-controls="dish-modal"
+                    aria-label="Inspect Puto Bumbong pixel art: Bamboo-steamed purple sticky rice with coconut"
+                    data-dish-name="Puto Bumbong"
+                    data-dish-subtitle="Simbang Gabi Sticky Rice"
+                    data-dish-desc="Warm violet glutinous rice steamed in bamboo tubes and served on banana leaves with butter, grated coconut, and muscovado sugar."
+                    data-dish-src="./assets/sprites/dish-puto-bumbong.png"
+                  >
                     <span class="dish-tooltip" role="tooltip">
                       <strong>Puto Bumbong</strong>
-                      <span>Steamed sticky rice</span>
+                      <span>Click to view pixel art</span>
                     </span>
                     <div class="sprite-slot sprite-dish" data-sprite-slot="dish-puto-bumbong">
                       <img src="./assets/sprites/dish-puto-bumbong.png" alt="Pixel art Puto Bumbong" width="64" height="48" class="pixel-art sprite-img" />
@@ -596,7 +632,7 @@
         <!-- Left Column (PC) / Top Blocks (Mobile): GDG x Christmas + AI Tool Disclosure -->
         <div class="md:col-span-5 space-y-6">
           <div class="space-y-2.5">
-            <h2 class="font-pixel text-sm text-parol-warm">GDG × Christmas</h2>
+            <h2 class="font-pixel text-sm text-parol-warm">Pasko sa Pixel · GDG × Christmas</h2>
             <p class="text-cream-300 leading-relaxed">
               Original static webpage entry for <strong class="text-cream-100">GDGoC-CITU Pixel Perfect Week 5</strong>. Built with semantic HTML, compiled Tailwind CSS, and vanilla JavaScript.
             </p>
@@ -835,6 +871,58 @@
           aria-label="Back to the tree"
         >
           Back to the tree
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOCHE BUENA DISH POP-UP: ENLARGED HAND-DRAWN PIXEL ART VIEWER -->
+  <div
+    id="dish-modal"
+    class="modal-backdrop hidden fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dish-modal-title"
+  >
+    <div class="greeting-panel dish-modal-panel pixel-frame bg-midnight-900 max-w-md w-full p-6 sm:p-7 text-center space-y-5 my-auto relative overflow-hidden">
+      <div class="greeting-aura" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col items-center space-y-4">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-parol-warm/90">
+          Noche Buena Table · Hand-Drawn Pixel Art
+        </span>
+
+        <div class="dish-modal-stage flex items-center justify-center">
+          <img
+            id="dish-modal-img"
+            src="./assets/sprites/dish-hamon.png"
+            alt="Enlarged pixel art dish"
+            width="64"
+            height="48"
+            class="pixel-art dish-modal-img"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 id="dish-modal-title" class="font-pixel text-xl sm:text-2xl text-parol-warm">
+            Hamon
+          </h2>
+          <p id="dish-modal-subtitle" class="font-mono text-xs text-cream-300">
+            Sweet Glazed Christmas Ham
+          </p>
+        </div>
+
+        <p id="dish-modal-desc" class="text-sm text-cream-200 leading-relaxed max-w-sm">
+          A glossy, pineapple-glazed Christmas ham carved fresh at midnight — the classic centerpiece of every Filipino Noche Buena table.
+        </p>
+
+        <button
+          type="button"
+          id="dish-modal-close"
+          class="btn-primary min-h-[44px] px-5"
+          aria-label="Back to the Noche Buena table"
+        >
+          Back to the table
         </button>
       </div>
     </div>

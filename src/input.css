@@ -416,6 +416,16 @@ body.book-open #music-player {
   background: rgba(255, 255, 255, 0.05);
 }
 
+@media (max-width: 639px) {
+  .site-header .nav-link {
+    display: none;
+  }
+}
+
+.site-header #lights-toggle {
+  white-space: nowrap;
+}
+
 /* Unified Button Pair + Stepped Pixel Framing */
 .pixel-frame {
   border: 2px solid var(--border-pixel);
@@ -532,12 +542,18 @@ html[data-lights="off"] .status-dot {
 }
 
 .stage-canvas {
-  min-height: 350px;
+  min-height: 380px;
+}
+
+@media (min-width: 640px) {
+  .stage-canvas {
+    min-height: 410px;
+  }
 }
 
 @media (min-width: 1536px) {
   .stage-canvas {
-    min-height: 450px;
+    min-height: 470px;
   }
 }
 
@@ -816,15 +832,89 @@ html[data-lights="off"] .status-dot {
 
 .tree-aura {
   position: absolute;
-  top: 44%;
+  top: 48%;
   left: 50%;
-  width: 360px;
-  height: 360px;
+  width: 340px;
+  height: 340px;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, var(--glow-primary) 0%, var(--glow-secondary) 42%, transparent 72%);
   pointer-events: none;
   z-index: 10;
   transition: background 420ms ease, opacity 420ms ease;
+}
+
+@media (min-width: 640px) {
+  .tree-aura {
+    left: 44%;
+    width: 390px;
+    height: 390px;
+  }
+}
+
+/* Grounded Living Room Scene Positioning (Tree on floor, Star locked to tip, Enlarged Gifts & Family) */
+.tree-centerpiece {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .tree-centerpiece {
+    bottom: 26px;
+    left: 44%;
+  }
+}
+
+.tree-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.gifts-wrapper {
+  position: absolute;
+  bottom: 14px;
+  left: 3%;
+  z-index: 18;
+}
+
+@media (min-width: 640px) {
+  .gifts-wrapper {
+    bottom: 14px;
+    left: 5%;
+  }
+}
+
+@media (min-width: 1536px) {
+  .gifts-wrapper {
+    bottom: 14px;
+    left: 7%;
+  }
+}
+
+.family-wrapper {
+  position: absolute;
+  bottom: 8px;
+  right: 1.5%;
+  z-index: 20;
+}
+
+@media (min-width: 640px) {
+  .family-wrapper {
+    bottom: 10px;
+    right: 3%;
+  }
+}
+
+@media (min-width: 1536px) {
+  .family-wrapper {
+    bottom: 10px;
+    right: 4%;
+  }
 }
 
 .room-floor {
@@ -903,8 +993,13 @@ html[data-guides="off"] .placeholder-meta {
   pointer-events: none;
 }
 
-/* 1. Clickable Star (48x48 native -> 96x96 @ 2x) */
+/* 1. Clickable Star (48x48 native -> anchored directly on top of the tree tip) */
 .star-button {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
   background: transparent;
   border: none;
   padding: 4px;
@@ -916,11 +1011,11 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .star-button:hover {
-  transform: translateY(-2px) scale(1.04);
+  transform: translateX(-50%) translateY(-2px) scale(1.06);
 }
 
 .star-button:active {
-  transform: scale(0.97);
+  transform: translateX(-50%) scale(0.97);
 }
 
 .star-halo {
@@ -965,14 +1060,21 @@ html[data-guides="off"] .placeholder-meta {
 }
 
 .sprite-star {
-  width: 68px;
-  height: 68px;
+  width: 60px;
+  height: 60px;
 }
 
 @media (min-width: 640px) {
   .sprite-star {
-    width: 76px;
-    height: 76px;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .sprite-star {
+    width: 82px;
+    height: 82px;
   }
 }
 
@@ -983,23 +1085,23 @@ html[data-guides="off"] .placeholder-meta {
   text-shadow: 0 0 12px rgba(245, 183, 0, 0.8);
 }
 
-/* 2. Big Christmas Tree (160x220 native -> crisp 1-screen scale) */
+/* 2. Big Christmas Tree (160x220 native -> grounded cleanly on the wooden floor) */
 .sprite-tree {
-  width: 176px;
-  height: 242px;
+  width: 192px;
+  height: 264px;
 }
 
 @media (min-width: 640px) {
   .sprite-tree {
-    width: 192px;
-    height: 264px;
+    width: 232px;
+    height: 319px;
   }
 }
 
 @media (min-width: 1536px) {
   .sprite-tree {
-    width: 232px;
-    height: 319px;
+    width: 272px;
+    height: 374px;
   }
 }
 
@@ -1040,23 +1142,23 @@ html[data-guides="off"] .placeholder-meta {
   border: 2px solid #3f2614;
 }
 
-/* 3. Gifts Under Tree (128x48 native -> 168x63 / 184x69) */
+/* 3. Enlarged Gifts Under Tree (128x48 native -> crisp 1.5x to 2.25x scale) */
 .sprite-gifts {
-  width: 168px;
-  height: 63px;
+  width: 184px;
+  height: 69px;
 }
 
 @media (min-width: 640px) {
   .sprite-gifts {
-    width: 184px;
-    height: 69px;
+    width: 248px;
+    height: 93px;
   }
 }
 
 @media (min-width: 1536px) {
   .sprite-gifts {
-    width: 216px;
-    height: 81px;
+    width: 288px;
+    height: 108px;
   }
 }
 
@@ -1115,23 +1217,23 @@ html[data-guides="off"] .placeholder-meta {
   background: #34a853;
 }
 
-/* 4. Family of 4 Opening Gifts (160x96 native -> 196x118 / 216x130) */
+/* 4. Enlarged Family of 4 Opening Gifts (160x96 native -> moved right & enlarged) */
 .sprite-family {
-  width: 196px;
-  height: 118px;
+  width: 200px;
+  height: 120px;
 }
 
 @media (min-width: 640px) {
   .sprite-family {
-    width: 216px;
-    height: 130px;
+    width: 288px;
+    height: 173px;
   }
 }
 
 @media (min-width: 1536px) {
   .sprite-family {
-    width: 256px;
-    height: 154px;
+    width: 336px;
+    height: 202px;
   }
 }
 
@@ -1835,6 +1937,34 @@ html[data-lights="off"] .cork-board-surface {
   .sprite-family-large {
     width: 368px;
     height: 221px;
+  }
+}
+
+/* Noche Buena Dish Enlarged Pixel Art Pop-up */
+.dish-modal-stage {
+  width: 240px;
+  height: 180px;
+  padding: 0.75rem;
+  background: rgba(7, 13, 18, 0.72);
+  border: 2px solid rgba(255, 209, 102, 0.32);
+  box-shadow: inset 0 0 0 2px rgba(7, 13, 18, 0.7);
+}
+
+.dish-modal-img {
+  width: 192px;
+  height: 144px;
+  object-fit: contain;
+}
+
+@media (min-width: 640px) {
+  .dish-modal-stage {
+    width: 300px;
+    height: 224px;
+  }
+
+  .dish-modal-img {
+    width: 256px;
+    height: 192px;
   }
 }
 
