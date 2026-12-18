@@ -6,7 +6,8 @@ A static holiday webpage built for **GDGoC-CITU Pixel Perfect Week 5**, celebrat
 
 ## Features
 - **Interactive Pixel Tree Stage:** Layered scene with exact-ratio drop-in slots for hand-drawn Aseprite sprites (`christmas-tree.gif`, `tree-star.gif`, `family-opening-gifts.gif`, `gifts-pile.png`, and optional `gdg-ornament.gif`).
-- **Clickable Tree-Top Star Modal:** Clicking the star opens an accessible, source-attributed civic briefing modal on the December 2026 impeachment proceedings of Vice President Sara Duterte.
+- **Clickable Tree-Top Star Greeting:** Clicking the glowing star opens a festive holiday greeting modal showcasing enlarged views of the star and family-opening-gifts pixel GIFs.
+- **Holiday Cork Pin Board (with Hidden Easter Egg):** Tactile framed corkboard where visitors pin colored sticky notes (saved in `localStorage`) alongside a live Christmas countdown—and a discreet hidden pin tucked in the corner that opens the 3D flipping archive book (`assets/easter_egg/`).
 - **Christmas BGM Miniplayer:** Icon-driven miniplayer (Lucide Icons, ISC License) with 4 bundled free-to-use Christmas tracks by Kevin MacLeod (CC BY 4.0), auto-advance, volume control, and mute.
 - **Dynamic Cozy Controls:** `Lights: ON / Cozy Dim` toggle, 3 room glow moods (*Parol Gold*, *Simbang Gabi*, *GDG Night*), smooth dynamic scrolling & reveals, and a `localStorage`-backed Holiday Wish Wall with add & remove support.
 
@@ -31,7 +32,14 @@ PixelPerfectW5/
     │   ├── tree-star.gif             (48×48 or 64×64)
     │   ├── family-opening-gifts.gif  (160×96 or 192×112)
     │   ├── gifts-pile.png            (128×48)
-    │   └── gdg-ornament.gif          (32×32, optional)
+    │   └── ...                       (parol, candles, Noche Buena dishes)
+    ├── pinboard/               # Free-to-use corkboard texture (CC BY 2.0) & Noto pushpins (Apache 2.0)
+    │   ├── cork-board.jpg
+    │   ├── pushpin.svg
+    │   └── round-pin.svg
+    ├── easter_egg/             # Hidden pin archive book portrait (Public Domain) & Kenney SFX (CC0)
+    │   ├── sara-duterte-portrait.jpg
+    │   └── sfx/
     └── audio/                  # 4 free-to-use Christmas BGM tracks (CC BY 4.0)
         ├── silent-night.mp3
         ├── jingle-bells-calm.mp3
@@ -71,4 +79,4 @@ Serve the folder locally with any static server (e.g., `npx serve .` or VS Code 
 ## Contest Compliance & AI Disclosure
 
 - **AI Tools Used:** **Gemini** and **Google Antigravity** were used for **coding assistance only**, in full compliance with GDGoC-CITU Pixel Perfect Week 5 rules.
-- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is hand-drawn original work by the author; the final book page uses an official Public Domain portrait from Wikimedia Commons (`assets/images/sara-duterte-portrait.jpg`); UI icons are from Lucide Icons (ISC License); decorative elements (fairy lights, parol, window, Simbang Gabi candles, Noche Buena table placeholders, snowfall, book pages) are pure CSS; all fonts, image, and audio licenses are documented in [CREDITS.md](./CREDITS.md).
+- **No AI-Generated Visual Assets:** Zero AI tools were used to generate graphics, sprites, icons, or illustrations. All pixel art in `assets/sprites/` is hand-drawn original work by the author; the cork pinboard uses a CC BY 2.0 Wikimedia cork texture and Apache 2.0 Google Noto Emoji pushpins (`assets/pinboard/`); the hidden archive book uses an official Public Domain portrait from Wikimedia Commons (`assets/easter_egg/sara-duterte-portrait.jpg`) and Kenney CC0 SFX (`assets/easter_egg/sfx/`); UI icons are from Lucide Icons (ISC License); decorative elements are pure CSS; all licenses are documented in [CREDITS.md](./CREDITS.md).

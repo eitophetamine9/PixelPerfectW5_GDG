@@ -4,11 +4,5 @@
 # - it-came-upon-a-midnight-clear.ogg
 # - jingle-bells-festive.ogg
 #
-# Free-to-Use Book & Paper Page-Flip SFX (CC0 1.0 Public Domain — Kenney RPG Audio)
-# - sfx/bookOpen.ogg
-# - sfx/bookFlip1.ogg
-# - sfx/bookFlip2.ogg
-# - sfx/bookFlip3.ogg
-# - sfx/bookClose.ogg
-#
-# Full attributions are documented in CREDITS.md and the page footer.
+# Note: Book open/close/page-flip SFX (Kenney RPG Audio, CC0 1.0) are stored in
+# assets/easter_egg/sfx/. Full attributions are documented in CREDITS.md and the footer.

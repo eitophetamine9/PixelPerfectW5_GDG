@@ -13,7 +13,9 @@ All visual assets, fonts, audio sources, and factual references used in this pro
 | `assets/sprites/family-opening-gifts.gif` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gifts-pile.png` | Author (Original) | Hand-drawn in Aseprite | Original Work |
 | `assets/sprites/gdg-ornament.gif` *(optional)* | Author (Original) | Hand-drawn in Aseprite | Original Work |
-| `assets/images/sara-duterte-portrait.jpg` | **Office of the Vice President of the Philippines** — *Vice President Sara Z. Duterte Official Photo* (2022-07-23), sourced from `ovp.gov.ph/biography`, extracted from `Vice President Sara Duterte.jpg` via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg) | Official Portrait | Public domain (`PD-PhilippinesGov`, RA 8293 Sec. 176; subject to Wikimedia `personal rights` notice) |
+| `assets/pinboard/cork-board.jpg` | **merc boyan** — *Cork 01* (2013-11-06, Flickr / [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cork_01.jpg)) | Corkboard Texture | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| `assets/pinboard/pushpin.svg` & `assets/pinboard/round-pin.svg` | **Google** — *Noto Emoji v2.034* (`1f4cc` & `1f4cd`, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Noto_Emoji_v2.034_1f4cc.svg)) | Pushpin SVGs | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| `assets/easter_egg/sara-duterte-portrait.jpg` | **Office of the Vice President of the Philippines** — *Vice President Sara Z. Duterte Official Photo* (2022-07-23), sourced from `ovp.gov.ph/biography`, extracted from `Vice President Sara Duterte.jpg` via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Duterte_(cropped).jpg) | Official Portrait | Public domain (`PD-PhilippinesGov`, RA 8293 Sec. 176; subject to Wikimedia `personal rights` notice) |
 | GDG Fairy Lights Garland, Snowfall & Room Backdrop | Author | Pure CSS (`src/input.css`) | Original Code |
 
 ---
@@ -62,17 +64,17 @@ All four bundled Christmas BGM tracks in `assets/audio/` are composed/arranged b
 *(A built-in original Web Audio API chiptune loop also exists in `src/main.js` as a graceful fallback if audio files are unavailable offline.)*
 
 ### Paper Page-Flip Sound Effects (CC0 1.0 Public Domain)
-All five recorded book & paper page-flipping sound effects in `assets/audio/sfx/` are from **Kenney — RPG Audio** ([kenney.nl/assets/rpg-audio](https://kenney.nl/assets/rpg-audio), retrieved via `gamesounds.xyz`) and dedicated to the Public Domain under **CC0 1.0 Universal**:
-- `assets/audio/sfx/bookOpen.ogg`
-- `assets/audio/sfx/bookFlip1.ogg`
-- `assets/audio/sfx/bookFlip2.ogg`
-- `assets/audio/sfx/bookFlip3.ogg`
-- `assets/audio/sfx/bookClose.ogg`
+All five recorded book & paper page-flipping sound effects in `assets/easter_egg/sfx/` are from **Kenney — RPG Audio** ([kenney.nl/assets/rpg-audio](https://kenney.nl/assets/rpg-audio), retrieved via `gamesounds.xyz`) and dedicated to the Public Domain under **CC0 1.0 Universal**:
+- `assets/easter_egg/sfx/bookOpen.ogg`
+- `assets/easter_egg/sfx/bookFlip1.ogg`
+- `assets/easter_egg/sfx/bookFlip2.ogg`
+- `assets/easter_egg/sfx/bookFlip3.ogg`
+- `assets/easter_egg/sfx/bookClose.ogg`
 
 ---
 
-## 4. News Sources Cited in the Tree Star Chronicle Book
-Factual reporting for the May–December 2026 impeachment proceedings in `#star-modal` is attributed to:
+## 4. News Sources Cited in the Hidden Pin Archive Book
+Factual reporting for the May–December 2026 impeachment proceedings in `#easter-egg-modal` is attributed to:
 - **ABS-CBN News** (`abs-cbn.com`)
 - **Philippine Daily Inquirer** (`inquirer.net`)
 - **GMA News Online** (`gmanetwork.com`)
